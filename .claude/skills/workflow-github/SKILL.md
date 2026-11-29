@@ -19,12 +19,13 @@ description: Workflow git et GitHub de Dramatoons (Release-Driven) - branches fe
 
 ## Repères
 - Tableau de bord : projet GitHub **Dramatoons** (n° 4, propriétaire `remi-leconte`), commun aux dépôts `dramatoons-api`, `dramatoons-front` et `dramatoons-browser-extension`.
-- Version d'un ticket : champ **Release** du projet (commun aux 4 dépôts).
+- Version d'un ticket : champ **Release** du projet (commun aux 3 dépôts).
 - Type technique d'un ticket : champ **Technical label** du projet, une seule valeur parmi `feature`, `fix`, `refactor`, `infra`, `docs`, `tests`. Il donne le préfixe de la branche.
 - Domaine fonctionnel d'un ticket : champ **Functional labels** du projet (plusieurs valeurs possibles).
 - Les labels propres à chaque dépôt (`bug`, `enhancement`…) ne sont plus utilisés.
 - Numéro de version : `vX.Y.Z`. Une release s'appelle `vX.Y.0` (exemple : `v2.4.0`) ; un hotfix incrémente le dernier chiffre (exemple : `v2.3.1`).
-- L'API et le front ont toujours la même version `X.Y`. Si l'un des deux doit avancer sans l'autre, on saute une version pour les réaligner.
+- Une version (`v2.7.0`) est commune aux 3 dépôts, mais un dépôt n'est livré dans une version que s'il a des tickets dans celle-ci : sans ticket, il ne change pas et garde sa version. La version d'un dépôt a donc des trous (exemple : l'API passe de `v2.5.0` à `v2.7.0` si la `v2.6.0` ne concernait que le front), sans commit artificiel ni livraison de code inchangé.
+- Le pied de page du site affiche la version du front, pas celle de l'API.
 - L'extension (`dramatoons-browser-extension`) suit ce workflow sans branche `release/*` : voir « Extension navigateur ».
 - Le dépôt espace de travail (`dramatoons-workspace`, la racine) ne suit pas ce workflow : il n'a qu'une branche `main`, sur laquelle on commite directement. Il ne nécessite pas de ticket : Claude peut y commiter et pousser sans ticket associé.
 - Environnements : local, staging (`api-staging.dramatoons.ovh`) et production.
@@ -99,7 +100,7 @@ Noms exacts : `Backlog` → `In Progress` → `In Review` → `In QA` → `Ready
 
 ## Développement d'un ticket
 1. Vérifier que le ticket porte la version de la release en cours (champ Release) et un Technical label. Dans un dépôt autre que celui du ticket principal, travailler avec le sous-ticket de ce dépôt.
-2. Créer `<technical label>/#<id>-<description>` depuis `release/vX.Y.Z`, puis passer le ticket en `In Progress` et l'attribuer à `remi-leconte`.
+2. Créer `<technical label>/#<id>-<description>` depuis `release/vX.Y.Z` ; si cette release n'existe pas encore dans le dépôt (premier ticket de la version dans ce dépôt), Claude la crée d'abord depuis `main` et la pousse. Puis passer le ticket en `In Progress` et l'attribuer à `remi-leconte`.
 3. Développer et commiter sur cette branche.
 4. Ouvrir une PR de cette branche vers `release/vX.Y.Z`, puis passer le ticket en `In Review`.
 5. Si la PR est refusée : corriger les retours, puis ouvrir une nouvelle PR, jusqu'à ce qu'elle soit acceptée.
@@ -154,17 +155,17 @@ Sur « mets le ticket xxx de côté » (valant validation de ce commit), Claude 
 3. Quand la recette est bonne, l'utilisateur dit « je valide la recette ». C'est sa demande explicite de fusionner la release dans `main`. Claude :
    - vérifie qu'aucun ticket de la version ne reste en `In QA` (l'utilisateur passe lui-même les tickets en `Ready to Deploy` ; ceux de l'extension, publiée à part, ne comptent pas) ; s'il en reste, il les signale et ne fusionne rien ;
    - vérifie que la release contient déjà tout `main` (sinon, le signaler : il faut fusionner `main` dans la release et recetter), car la livraison s'arrête si `main` diffère du dernier commit recetté ;
-   - ouvre la PR `release/vX.Y.Z` → `main` dans chaque dépôt concerné (API et front), attend ses checks (`gh pr checks --watch`) et la fusionne (« Create a merge commit »). Ne pas poser de tag : la livraison le pose ;
+   - ouvre la PR `release/vX.Y.Z` → `main` dans chaque dépôt qui a une release de cette version (API, front, ou les deux), attend ses checks (`gh pr checks --watch`) et la fusionne (« Create a merge commit »). Ne pas poser de tag : la livraison le pose ;
    - suit les runs « Livraison » jusqu'à ce que le job « Déploiement production » attende l'approbation, puis dit à l'utilisateur que tout est prêt pour la mise en production.
 4. La fusion lance le workflow `livraison.yml` (section « Livraison » du `CLAUDE.md` de l'API et du front) : tag `vX.Y.Z`, image recettée réétiquetée `vX.Y.Z` sans reconstruction. La recette n'est pas redéployée : elle tourne déjà sur cette image.
 5. L'utilisateur approuve dans GitHub le job « Déploiement production », celui de l'API d'abord, puis celui du front. Claude vérifie ensuite que les deux jobs ont réussi (`gh run view`, en lecture seule) et que les jobs ont passé les tickets de la version en `Done` (sinon, il les y passe à la main). Claude crée ensuite, dans chaque dépôt livré, la release GitHub du tag `vX.Y.Z` (`gh release create vX.Y.Z --verify-tag --latest --title … --notes-file …`) :
    - titre : `vX.Y.Z : <évolutions majeures>`, seulement les plus grosses ;
-   - description : un court résumé, puis les tickets de la version de ce dépôt regroupés par thème (droits et visibilité, nouveautés, corrections, qualité et tests, intégration et livraison continues…), chacun avec son numéro, et un lien vers la release de l'autre dépôt ;
+   - description : un court résumé, puis les tickets de la version de ce dépôt regroupés par thème (droits et visibilité, nouveautés, corrections, qualité et tests, intégration et livraison continues…), chacun avec son numéro, et un lien vers la release de l'autre dépôt s'il est livré dans la même version (sinon, préciser qu'il n'a pas changé et garde sa version) ;
    - aucune donnée sensible : ni infrastructure (serveurs, ports, chemins, clés, sauvegardes), ni détail d'exploitation d'une faille corrigée ; un ticket d'exercice annulé (revert) n'y figure pas.
    Si la version ne doit finalement pas partir en production : l'utilisateur rejette le job « Déploiement production » (sinon le run en attente bloque la livraison suivante), puis le problème se corrige par un hotfix (voir « Hotfix »).
 6. Après une mise en production réussie, Claude prépare la version suivante :
-   - si elle n'est pas commencée : créer `release/vX.Y.0` suivante depuis `main` ;
-   - si elle est déjà commencée : fusionner `main` dans sa branche `release/*`, par une PR `main` → `release/vX.Y.0` : sa relecture IA passe sans relire, ce code étant déjà relu et livré.
+   - dans un dépôt où elle n'est pas commencée : ne rien créer ; sa `release/vX.Y.0` est créée par son premier ticket (« Développement d'un ticket ») : une release créée sans ticket construirait et déploierait en recette une image du code de `main` sous la nouvelle version, qu'aucune PR ne pourrait ensuite livrer ;
+   - dans un dépôt où elle est déjà commencée : fusionner `main` dans sa branche `release/*`, par une PR `main` → `release/vX.Y.0` : sa relecture IA passe sans relire, ce code étant déjà relu et livré.
 
 ## Extension navigateur
 L'extension (`dramatoons-browser-extension`) n'a ni recette ni déploiement automatiques : elle est publiée à la main sur les stores, par l'utilisateur.
