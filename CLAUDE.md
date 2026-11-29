@@ -11,6 +11,8 @@ La racine est le dépôt `remi-leconte/dramatoons-workspace` : il ne contient qu
 
 **Workflow git/GitHub** (branches, PR, statuts des tickets, releases, hotfix, déploiement) : charger le skill `workflow-github` avant toute action git ou GitHub dans un des dépôts de code.
 
+**CI, relecture IA, publication, livraison, retour arrière** (workflows GitHub Actions des 3 dépôts) : charger le skill `ci-livraison` avant de toucher à un workflow, un Dockerfile ou un compose de production, de livrer ou de revenir en arrière.
+
 **Cycle d'un ticket** (détail dans le skill `workflow-github`) :
 1. on discute du ticket, sans rien créer, en vérifiant sa taille (découpage proposé au besoin) ;
 2. l'utilisateur valide : Claude crée le ticket, écrit le code et ses tests sans commiter, fait vérifier par l'agent `testeur` que les tests couvrent le ticket et passent (corrige et relance jusqu'au verdict `VALIDÉ`), puis résume ce qu'il a fait ;
