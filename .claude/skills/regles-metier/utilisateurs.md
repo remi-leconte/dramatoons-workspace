@@ -14,6 +14,8 @@
 
 ### utilisateur - mot de passe oublié
 1. L'utilisateur saisit son email et reçoit un lien, valable 1 h, pour choisir un nouveau mot de passe. Si l'email est inconnu, le site ne le signale pas.
+   - Un compte ne reçoit pas plus d'un lien toutes les 20 minutes : une demande plus rapprochée reçoit la même réponse, sans email.
+   - Un lien ne sert qu'une fois : choisir un nouveau mot de passe rend inutilisables tous les liens déjà envoyés au compte.
 2. Le nouveau mot de passe doit faire au moins 6 caractères.
 3. Le lien de mot de passe oublié et le lien de vérification de l'email sont indépendants : chacun ne sert qu'à son usage, et demander l'un n'invalide pas l'autre.
 
