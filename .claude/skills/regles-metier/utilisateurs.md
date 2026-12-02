@@ -10,6 +10,8 @@
 
 ### utilisateur - vérification de l'email
 1. Un lien de vérification, valable 1 h, est envoyé à l'inscription et à chaque changement d'email. Après un changement d'email, le compte repasse à « non vérifié ».
+   - Le lien reste valable 1 h, même après avoir servi ou après l'envoi d'un autre lien : le réutiliser redit que l'email est vérifié.
+   - Un changement d'email rend inutilisables les liens envoyés à l'ancienne adresse.
 2. L'utilisateur peut redemander un lien depuis son profil. La réponse est la même, que l'email soit inconnu, déjà vérifié ou non : le site ne révèle pas si une adresse a un compte.
 
 ### utilisateur - mot de passe oublié
