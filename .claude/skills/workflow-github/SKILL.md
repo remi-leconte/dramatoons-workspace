@@ -53,6 +53,7 @@ Format, inspiré de la convention *Conventional Commits* :
 - Un commit = un changement cohérent. Ne pas mélanger deux sujets dans un même commit.
 - Dans le dépôt espace de travail (`dramatoons-workspace`), les commits n'ont pas de ticket : seulement `<résumé>`, avec les mêmes règles d'écriture.
 - Pas de ligne `Co-Authored-By` ni d'autre signature dans les commits.
+- Le hook git `.githooks/commit-msg` du workspace refuse un commit qui enfreint ces règles : résumé de plus de 72 caractères (comptés en caractères, pas en octets), préfixe `<technical label>(#<id>): ` absent dans un dépôt de code ou présent dans le workspace, ligne `Co-Authored-By`. Les messages produits par git (`Merge …`, `Revert …`) y échappent. `clone-all.sh` le branche sur les 4 dépôts (`core.hooksPath`). Un commit refusé n'est pas créé : corriger le message et recommencer, sans contourner le hook (`--no-verify`).
 - Les commits portent l'identité git locale de l'utilisateur (nom `Rick-dev`), et non son compte GitHub `remi-leconte` : c'est le même auteur. Une contribution extérieure se reconnaît à l'auteur de la PR ou à une branche venue d'un fork, que le workflow de relecture contrôle, et non au nom des commits.
 
 ## Pull requests
