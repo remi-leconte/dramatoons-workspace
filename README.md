@@ -33,7 +33,7 @@ Chaque dépôt de code a en plus son propre `CLAUDE.md`, pour ce qui ne concerne
 
 - **Un ticket par développement**, suivi dans un projet GitHub commun aux dépôts, et regroupé par version (`release/vX.Y.0`).
 - **Le développeur décide, Claude Code exécute** : chaque ticket est discuté avant d'être codé. Le code et ses tests restent non commités jusqu'à la validation du développeur.
-- **Deux contrôles par IA** : l'agent `testeur` vérifie, avant le commit, que les règles métier du ticket sont couvertes par des tests qui passent ; dans GitHub, la relecture IA relit chaque pull request, en priorité sur la sécurité et les règles métier, et la moindre remarque la bloque.
+- **Deux contrôles par IA** : l'agent `testeur` vérifie, avant le commit, que les règles métier du ticket sont couvertes par des tests qui passent ; dans GitHub, la relecture IA relit chaque pull request, en priorité sur la sécurité et les règles métier : toute remarque bloquante la bloque, et les remarques mineures pendant 2 tours seulement.
 - **Intégration et livraison continues** (GitHub Actions) : vérifications et tests sur chaque pull request, image Docker publiée et recette mise à jour à chaque fusion dans la release. À la fusion de la release dans `main`, l'image recettée est livrée telle quelle, et la mise en production attend l'approbation du développeur.
 
 ## Démarrer
