@@ -75,6 +75,8 @@ Les numéros de ticket sont propres à chaque dépôt : le ticket #12 du front e
 | l'extension seulement | `dramatoons-browser-extension` | aucun |
 
 - Un ticket est créé par défaut dans `dramatoons-front`, puis déplacé dans le bon dépôt s'il ne concerne pas le front. Quand Claude crée un ticket dont le dépôt est connu (ex. : API seulement), il le crée directement dans ce dépôt.
+- Le front l'emporte toujours : dès qu'un ticket touche le front, son ticket principal est dans `dramatoons-front`, même si le changement vient de l'API et que le front ne fait que le suivre. La ligne « l'API, et l'extension pour en suivre le changement » ne vaut que sans le front.
+- Un ticket existant qui s'étend, en discussion, à un dépôt où il devrait être principal (le front) y devient sous-ticket : Claude crée le ticket principal dans ce dépôt et y rattache l'existant, au lieu de rattacher le nouveau sous l'existant.
 - Un ticket créé est ajouté au projet Dramatoons, avec sa Release et son Technical label.
 - Le dépôt du ticket principal travaille avec le ticket principal. Chaque autre dépôt travaille avec son sous-ticket : branche, commits et PR portent le numéro du sous-ticket.
 - Claude remplit toujours la Release et le Technical label de chaque sous-ticket, comme pour le ticket principal : les jobs qui posent les statuts lisent la Release du ticket lui-même. Pour un autre champ vide du sous-ticket, on reprend la valeur du ticket principal.
