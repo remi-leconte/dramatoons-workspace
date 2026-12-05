@@ -37,7 +37,7 @@ if any(re.match(r"\s*co-authored-by:", ligne, re.IGNORECASE) for ligne in lignes
     erreurs.append("pas de ligne Co-Authored-By")
 
 if erreurs:
-    print("Commit refusé (skill workflow-github, « Messages de commit ») :", file=sys.stderr)
+    print("Commit refusé (skill workflow-github, « Branches, commits et PR ») :", file=sys.stderr)
     for erreur in erreurs:
         print(f"  - {erreur}", file=sys.stderr)
     print(f"  Résumé : {resume}", file=sys.stderr)

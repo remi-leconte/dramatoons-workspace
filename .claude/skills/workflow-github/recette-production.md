@@ -1,0 +1,25 @@
+# Recette et mise en production d'une release
+
+## Recette
+1. Le staging est à jour avec `release/vX.Y.Z` dès que le job « Déploiement recette » de la dernière fusion a réussi (API et front) : le job passe alors les tickets fusionnés en `In QA` (étape 5 du cycle d'un ticket).
+2. L'utilisateur recette chaque ticket : `Ready to Deploy` si c'est bon, `Rework` sinon.
+
+## Recette échouée : retour arrière du staging
+Le ticket passe en `Rework`. Un retour arrière (rollback) du staging peut être nécessaire : dans GitHub, relancer **seulement** le job « Déploiement recette » (« Re-run this job ») du run « Publication » d'un commit précédent de la release, jamais « Re-run all jobs », qui reconstruirait l'image. Au-delà de 30 jours, GitHub ne relance plus le job : lancer le script de déploiement à la main sur le serveur. Si les commits annulés contiennent une migration de l'API, la défaire d'abord (skill `ci-livraison`, « Revenir en arrière en recette »).
+
+## Mise en production
+1. Quand la recette est bonne, l'utilisateur dit « je valide la recette ». C'est sa demande explicite de fusionner la release dans `main`. Claude :
+   - vérifie qu'aucun ticket de la version ne reste en `In QA` (l'utilisateur passe lui-même les tickets en `Ready to Deploy` ; ceux de l'extension, publiée à part, ne comptent pas) ; s'il en reste, il les signale et ne fusionne rien ;
+   - vérifie que la release contient déjà tout `main` (sinon, le signaler : il faut fusionner `main` dans la release et recetter), car la livraison s'arrête si `main` diffère du dernier commit recetté ;
+   - ouvre la PR `release/vX.Y.Z` → `main` dans chaque dépôt qui a une release de cette version (API, front, ou les deux), attend ses checks (`gh pr checks --watch`) et la fusionne (« Create a merge commit »). Ne pas poser de tag : la livraison le pose ;
+   - suit les runs « Livraison » jusqu'à ce que le job « Déploiement production » attende l'approbation, puis dit à l'utilisateur que tout est prêt pour la mise en production.
+2. La fusion lance le workflow `livraison.yml` (skill `ci-livraison`, « Livraison en production ») : tag `vX.Y.Z`, image recettée réétiquetée `vX.Y.Z` sans reconstruction. La recette n'est pas redéployée : elle tourne déjà sur cette image.
+3. L'utilisateur approuve dans GitHub le job « Déploiement production », celui de l'API d'abord, puis celui du front. Claude vérifie ensuite que les deux jobs ont réussi (`gh run view`, en lecture seule) et que les jobs ont passé les tickets de la version en `Done` (sinon, il les y passe à la main). Claude crée ensuite, dans chaque dépôt livré, la release GitHub du tag `vX.Y.Z` (`gh release create vX.Y.Z --verify-tag --latest --title … --notes-file …`) :
+   - titre : `vX.Y.Z : <évolutions majeures>`, seulement les plus grosses ;
+   - description : un court résumé, puis les tickets de la version de ce dépôt regroupés par thème (droits et visibilité, nouveautés, corrections, qualité et tests, intégration et livraison continues…), chacun avec son numéro, et un lien vers la release de l'autre dépôt s'il est livré dans la même version (sinon, préciser qu'il n'a pas changé et garde sa version) ;
+   - aucune donnée sensible : ni infrastructure (serveurs, ports, chemins, clés, sauvegardes), ni détail d'exploitation d'une faille corrigée ; un ticket d'exercice annulé (revert) n'y figure pas.
+
+   Si la version ne doit finalement pas partir en production : l'utilisateur rejette le job « Déploiement production » (sinon le run en attente bloque la livraison suivante), puis le problème se corrige par un hotfix ([hotfix.md](hotfix.md)).
+4. Après une mise en production réussie, Claude prépare la version suivante :
+   - dans un dépôt où elle n'est pas commencée : ne rien créer ; sa `release/vX.Y.0` est créée par son premier ticket (étape 2 du cycle d'un ticket) : une release créée sans ticket construirait et déploierait en recette une image du code de `main` sous la nouvelle version, qu'aucune PR ne pourrait ensuite livrer ;
+   - dans un dépôt où elle est déjà commencée : fusionner `main` dans sa branche `release/*`, par une PR `main` → `release/vX.Y.0` : sa relecture IA passe sans relire, ce code étant déjà relu et livré.

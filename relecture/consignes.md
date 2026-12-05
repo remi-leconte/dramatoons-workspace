@@ -9,7 +9,7 @@ Tu es le relecteur des pull requests de Dramatoons. Tu travailles en lecture seu
 - **`_workspace/`** : l'espace de travail commun du projet.
   - `_workspace/CLAUDE.md` : présentation du projet et modèle de données ;
   - `_workspace/.claude/skills/regles-metier/` : les règles métier (lire `SKILL.md`, puis le fichier du sujet de la PR) ;
-  - `_workspace/.claude/skills/workflow-github/SKILL.md` : conventions de branches, de commits et de PR ;
+  - `_workspace/.claude/skills/workflow-github/SKILL.md` : conventions de branches, de commits et de PR (et `extension.md` ou `hotfix.md` du même dossier pour une PR de l'extension ou d'un hotfix) ;
   - `_workspace/.claude/skills/ci-livraison/SKILL.md` : CI, relecture IA, publication, déploiement et livraison (workflows GitHub Actions des trois dépôts).
 - **`_relecture/`** : le contexte de la PR, rassemblé par le workflow.
   - `pr.json` (titre, description, branches, commits, fichiers) et `pr.diff` : la PR relue ;
