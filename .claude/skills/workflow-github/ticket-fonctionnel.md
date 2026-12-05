@@ -4,8 +4,16 @@ Tout ticket a un ticket fonctionnel, même un ticket purement technique (CI, ref
 
 ## Création
 - Dans `dramatoons-workspace`, à partir d'un modèle de `.github/ISSUE_TEMPLATE/` : `evolution.md` (nouveau besoin, changement, ticket technique) ou `anomalie.md` (problème constaté). Claude suit le modèle et crée le ticket avec `gh issue create -R remi-leconte/dramatoons-workspace --title … --body-file …`.
-- Ajouté au projet avec sa Release, celle de ses tickets techniques, et ses Functional labels ; pas de Technical label : il n'a ni branche ni PR.
+- Ajouté au projet avec sa Release, celle de ses tickets techniques, et ses Functional labels (ci-dessous) ; pas de Technical label : il n'a ni branche ni PR.
 - Les tickets techniques s'y rattachent comme sous-tickets : `gh api -X POST repos/remi-leconte/dramatoons-workspace/issues/<n>/sub_issues -F sub_issue_id=<id>`, où `<id>` est l'identifiant interne du ticket technique (`gh api repos/remi-leconte/<dépôt>/issues/<numéro> --jq .id`), pas son numéro.
+
+## Functional labels
+Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticket fonctionnel (les tickets techniques ne le remplissent pas). Chaque valeur a sa description dans le projet. On met :
+- **une nature** : Nouvelle fonctionnalité, Amélioration, Nouvelle règle métier, Suppression (modèle évolution) ; Anomalie, Problème d'affichage, Règle métier non respectée (modèle anomalie) ; Sans changement visible (travail de fond) ; Question / à étudier ;
+- **une gravité**, pour une anomalie seulement : Critique, Majeur, Mineur. Elle dit l'effet pour l'utilisateur ; quand la traiter relève du champ Priority ;
+- **une ou plusieurs parties concernées** : Compte, Bibliothèque et suivis, Catalogue et webtoons, Recherche, Administration, Extension navigateur, Site web (le site en général, sans partie précise) ; plus Sécurité si le ticket touche aux données exposées, aux mots de passe ou aux droits d'accès.
+
+`gh project item-edit` ne sait pas écrire un champ à plusieurs valeurs : passer par `gh api graphql`, mutation `updateProjectV2ItemFieldValue` avec `value: {multiSelectOptionIds: [...]}` (champ `PVTMSF_lAHOAjbdoM4BgsYhzho02fY`). Les identifiants des valeurs se lisent par `node(id: "<champ>") { ... on ProjectV2MultiSelectField { multiSelectOptions { id name } } }`.
 
 ## Écriture : pour quelqu'un qui connaît le métier, pas le code
 - Aucun terme technique : ni fichier, classe, composant, endpoint, champ, table, code HTTP, ni « API », « front », « base », « migration », « requête ». On parle de pages, boutons, messages, rôles (visiteur, lecteur, modérateur, administrateur), webtoons, suivis, bibliothèque, catalogue, extension.

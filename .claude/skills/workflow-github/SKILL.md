@@ -92,7 +92,7 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 - CI (API et front) : chaque PR vers `main` ou `release/*` a les checks obligatoires `Vérifications` (`composer ci`, `npm run ci`), `Tests` (`composer test`, `npm test`) et `Image prod`, plus « Relecture IA » vers `release/*` (ruleset « releases : relecture IA »). Détail : skill `ci-livraison`.
 
 ## Repères
-- Projet GitHub **Dramatoons** (n° 4, propriétaire `remi-leconte`), commun aux 3 dépôts. Champs : **Release** (version), **Technical label** (une valeur parmi `feature`, `fix`, `refactor`, `infra`, `docs`, `tests`, préfixe de la branche), **Functional labels** (domaines, plusieurs valeurs). Les labels des dépôts (`bug`, `enhancement`…) ne servent plus.
+- Projet GitHub **Dramatoons** (n° 4, propriétaire `remi-leconte`), commun aux 3 dépôts. Champs : **Release** (version), **Technical label** (une valeur parmi `feature`, `fix`, `refactor`, `infra`, `docs`, `tests`, préfixe de la branche), **Functional labels** (plusieurs valeurs, du ticket fonctionnel : [ticket-fonctionnel.md](ticket-fonctionnel.md)). Les labels des dépôts (`bug`, `enhancement`…) ne servent plus.
 - Version `vX.Y.Z` : une release est `vX.Y.0`, un hotfix incrémente le dernier chiffre. Une version est commune aux 3 dépôts, mais un dépôt n'est livré que s'il a des tickets dans cette version ; sinon il garde la sienne (l'API peut passer de `v2.5.0` à `v2.7.0`), sans commit artificiel. Le pied de page du site affiche la version du front.
 - Environnements : local, staging (`api-staging.dramatoons.ovh`), production.
 - Identifiants pour `gh project item-edit --project-id <projet> --id <élément> --field-id <champ> --single-select-option-id <option>` :
