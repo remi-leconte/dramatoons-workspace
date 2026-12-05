@@ -13,12 +13,9 @@ La racine est le dépôt `remi-leconte/dramatoons-workspace` : il ne contient qu
 
 **CI, relecture IA, publication, livraison, retour arrière** (workflows GitHub Actions des 3 dépôts) : charger le skill `ci-livraison` avant de toucher à un workflow, un Dockerfile ou un compose de production, de livrer ou de revenir en arrière.
 
-**Cycle d'un ticket** (détail dans le skill `workflow-github`) :
-1. on discute du ticket, sans rien créer, en vérifiant sa taille (découpage proposé au besoin) ;
-2. l'utilisateur valide : Claude crée le ticket, écrit le code et ses tests sans commiter, fait vérifier par l'agent `testeur` que les tests couvrent le ticket et passent (corrige et relance jusqu'au verdict `VALIDÉ`), puis résume ce qu'il a fait ;
-3. l'utilisateur relit, pose ses questions, demande des modifications (toujours sans commit ; `testeur` n'est relancé que pour une modification importante, sinon Claude lance lui-même les tests) ;
-4. « je valide le ticket xxx » : Claude commite uniquement les fichiers liés au ticket, pousse, ouvre la PR (et celles des sous-tickets), qui sont relues dans GitHub par la relecture IA (check « Relecture IA », consignes dans `relecture/consignes.md`) ;
-5. tous les checks verts sur toutes les PR : Claude les fusionne et met à jour les tickets (fini) ; un check rouge sur l'une d'elles (toute remarque bloquante, et les remarques mineures pendant 2 tours : skill `ci-livraison`), il ne fusionne rien, corrige sans commiter, l'explique, retour à l'étape 3.
+**Cycle d'un ticket** (discussion, développement sans commit vérifié par l'agent `testeur`, relecture par l'utilisateur, « je valide le ticket xxx », relecture IA puis fusion) : charger le skill `workflow-github` dès qu'on discute d'un ticket.
+
+**Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
 
 En dev : le front répond sur `http://localhost:5173`, l'API sur `http://localhost:8081`. Le réseau Docker externe `global_proxy_network` doit exister.
 
