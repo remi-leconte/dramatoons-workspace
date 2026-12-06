@@ -7,6 +7,7 @@
 4. Un compte désactivé (user.publish = 0) ne peut pas se connecter (message « Votre compte a été désactivé. »).
 5. Un email non vérifié n'empêche pas de se connecter ni d'utiliser le site.
 6. La session dure 1 h et se renouvelle automatiquement. Chaque renouvellement repart pour 30 jours : la session ne finit que si l'utilisateur ne revient pas pendant 30 jours.
+7. Un nouveau mot de passe, choisi depuis le profil ou par le lien de mot de passe oublié, coupe toutes les sessions du compte, celle qui l'a choisi comprise : chaque appareil doit se reconnecter. Après un changement depuis le profil, le site renvoie vers la page de connexion avec le message « Votre mot de passe a changé. Veuillez vous reconnecter. ». Un changement d'email ou de rôle, ou l'envoi du lien de mot de passe oublié, ne coupe rien.
 
 ### utilisateur - vérification de l'email
 1. Un lien de vérification, valable 1 h, est envoyé à l'inscription et à chaque changement d'email. Après un changement d'email, le compte repasse à « non vérifié ».
@@ -34,7 +35,7 @@
 2. Un administrateur peut lister, filtrer et trier les utilisateurs, et voir leurs suivis.
 3. Un administrateur peut modifier le login, l'email et le rôle d'un utilisateur (un seul rôle : utilisateur, modérateur ou administrateur). Il ne peut pas modifier son mot de passe : il peut seulement lui envoyer l'email de mot de passe oublié (règle 4).
 4. Un administrateur peut envoyer à un utilisateur l'email de mot de passe oublié, et supprimer son compte. Il n'envoie pas de lien de vérification : seul un changement d'email en envoie un (voir « vérification de l'email » 1), et l'utilisateur peut le redemander depuis son profil.
-5. Un administrateur peut activer ou désactiver un compte (user.publish).
+5. Un administrateur peut activer ou désactiver un compte (user.publish). Un compte désactivé est refusé dès sa requête suivante, et ses sessions sont coupées : réactivé, il doit se reconnecter.
 6. Le premier administrateur est créé en ligne de commande (`app:create-admin`).
 
 ### utilisateur - rôles
