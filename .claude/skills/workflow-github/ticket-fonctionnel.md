@@ -23,6 +23,19 @@ Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticke
 - **Recette** : les étapes à suivre sur le staging (pour l'extension : la version de `main` chargée dans le navigateur), et ce qui ne se vérifie pas à la main, avec la façon dont c'est vérifié (tests automatiques, contrôle par Claude). Un critère qui ne se vérifie qu'en production est dit comme tel.
 - **Limites acceptées** : dites en termes métier ; leur détail technique reste dans le ticket technique.
 
+## Taille d'un ticket
+Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coûteuses. Trois signaux (pas des limites : l'utilisateur décide) font proposer un découpage à l'étape 1 :
+- **plus d'un domaine** du tableau ci-dessous, sauf un second domaine qui ne fait qu'utiliser le premier (le front qui appelle l'endpoint créé dans le même ticket) ;
+- **plus de 5 ou 6 règles métier** ajoutées ou modifiées ;
+- **plus d'environ 300 lignes modifiées dans des fichiers existants**, tests non compris (un fichier nouveau ne compte pas, mais au-delà d'environ 300 lignes c'est aussi à discuter).
+
+| Dépôt | Domaines |
+| --- | --- |
+| API | droits et visibilité (voters, `security`) ; données (entités, migrations) ; listings et requêtes ; comptes et session |
+| Front | écrans et composants ; appels à l'API et session ; routes et gardes |
+| Extension | correspondance des titres ; script dans la page ; arrière-plan (activation, session, concurrence) ; fenêtre |
+| Tous | CI et workflows ; déploiement |
+
 ## Dans le cycle d'un ticket
 - **Étape 1** : Claude propose d'abord le ticket fonctionnel, puis les tickets techniques qui le réalisent, dans la conversation ; l'utilisateur valide les deux.
 - **Étape 2** : Claude crée le ticket fonctionnel, puis les tickets techniques rattachés. Il donne à `testeur` le ticket fonctionnel et les tickets techniques : chaque critère d'acceptation que le diff touche est un cas à couvrir.

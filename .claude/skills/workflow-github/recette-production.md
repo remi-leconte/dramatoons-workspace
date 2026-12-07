@@ -7,6 +7,8 @@
 ## Recette échouée : retour arrière du staging
 Un retour arrière (rollback) du staging peut être nécessaire : dans GitHub, relancer **seulement** le job « Déploiement recette » (« Re-run this job ») du run « Publication » d'un commit précédent de la release, jamais « Re-run all jobs », qui reconstruirait l'image. Au-delà de 30 jours, GitHub ne relance plus le job : lancer le script de déploiement à la main sur le serveur. Si les commits annulés contiennent une migration de l'API, la défaire d'abord (skill `ci-livraison`, « Revenir en arrière en recette »).
 
+Une PR refusée après fusion (`Rework`) se retravaille sur une branche du même nom, recréée depuis la release à jour : la fusion par commit de fusion a gardé les commits, et la PR fusionnée le lien avec le ticket.
+
 ## Mise en production
 1. Quand la recette est bonne, l'utilisateur dit « je valide la recette ». C'est sa demande explicite de fusionner la release dans `main`. Claude :
    - vérifie que tous les tickets de la version, fonctionnels compris, sont en `Ready to Deploy` (ceux de l'extension, publiée à part, ne comptent pas, ni un ticket fonctionnel qui n'a qu'un ticket de l'extension) ; sinon, il les signale et ne fusionne rien. Un ticket dont aucun code n'est fusionné dans la release (`Backlog`, mis de côté) ne bloque pas : avec l'accord de l'utilisateur, Claude le passe dans la version suivante ;
