@@ -17,7 +17,7 @@ La racine est le dépôt `remi-leconte/dramatoons-workspace` : il ne contient qu
 
 **Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
 
-En dev : le front répond sur `http://localhost:5173`, l'API sur `http://localhost:8081`. Le réseau Docker externe `global_proxy_network` doit exister.
+En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.
 
 ## Règles métier
 Les règles complètes sont dans le skill `regles-metier` (`.claude/skills/regles-metier/`). **Le charger avant toute conception, modification, relecture ou test touchant aux droits, à la visibilité, à la publication ou aux suivis.**
