@@ -6,8 +6,11 @@
 3. On se connecte avec son login (pas son email) et son mot de passe.
 4. Un compte désactivé (user.publish = 0) ne peut pas se connecter (message « Votre compte a été désactivé. »).
 5. Un email non vérifié n'empêche pas de se connecter ni d'utiliser le site.
-6. La session dure 1 h et se renouvelle automatiquement. Chaque renouvellement repart pour 30 jours : la session ne finit que si l'utilisateur ne revient pas pendant 30 jours.
-7. Un nouveau mot de passe, choisi depuis le profil ou par le lien de mot de passe oublié, coupe toutes les sessions du compte, celle qui l'a choisi comprise : chaque appareil doit se reconnecter. Après un changement depuis le profil, le site renvoie vers la page de connexion avec le message « Votre mot de passe a changé. Veuillez vous reconnecter. ». Un changement d'email ou de rôle, ou l'envoi du lien de mot de passe oublié, ne coupe rien.
+6. La session ne finit que si l'utilisateur ne revient pas, ou se déconnecte :
+   - site : elle est gardée dans un cookie qu'aucun script de la page ne peut lire, toujours mémorisée (sans case « Se souvenir de moi »), et dure tant que l'utilisateur revient au moins une fois tous les 15 jours, sans durée maximale. Tous les onglets d'un navigateur partagent la même session : une déconnexion dans l'un vaut pour tous, qui l'affichent à leur prochaine action ; un onglet resté ouvert sans être connecté n'affiche une connexion faite dans un autre qu'une fois rechargé ;
+   - extension : la session dure 1 h et se renouvelle automatiquement ; chaque renouvellement repart pour 30 jours.
+   La déconnexion du site ne déconnecte pas l'extension, et inversement.
+7. Un nouveau mot de passe, choisi depuis le profil ou par le lien de mot de passe oublié, coupe toutes les sessions du compte, celle qui l'a choisi comprise : chaque appareil doit se reconnecter. Après un changement depuis le profil, le site renvoie vers la page de connexion avec le message « Votre mot de passe a changé. Veuillez vous reconnecter. ». Un changement de rôle déconnecte l'utilisateur du site sur tous ses appareils (pas de l'extension) : il se reconnecte avec son nouveau rôle. Un changement d'email, ou l'envoi du lien de mot de passe oublié, ne coupe rien.
 
 ### utilisateur - vérification de l'email
 1. Un lien de vérification, valable 1 h, est envoyé à l'inscription et à chaque changement d'email. Après un changement d'email, le compte repasse à « non vérifié ».
