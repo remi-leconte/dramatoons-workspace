@@ -22,7 +22,7 @@ Ces règles valent pour l'extension `dramatoons-browser-extension` (version 2.5.
 
 ### extension - connexion
 1. L'utilisateur se connecte avec son compte Dramatoons, avec les mêmes règles que sur le site : un compte désactivé (user.publish = 0) ne peut pas se connecter (voir utilisateurs.md).
-2. Si la connexion est refusée, la fenêtre affiche le message de l'API (par exemple « Votre compte a été désactivé. »), ou « Identifiants invalides. » si l'API n'en donne pas ou donne son message anglais par défaut (« Invalid credentials. ») ; si l'API ne répond pas ou est en erreur, « Erreur de connexion au serveur. ».
+2. Si la connexion est refusée, la fenêtre affiche le message de l'API (par exemple « Votre compte a été désactivé. »), ou « Identifiants invalides. » si l'API n'en donne pas ou donne son message anglais par défaut (« Invalid credentials. ») ; après trop d'essais (règle « compte » 8 des utilisateurs), « Trop de tentatives de connexion. Réessayez dans une minute. » ; si l'API ne répond pas ou est en erreur, « Erreur de connexion au serveur. ».
 3. Après la connexion, aucun onglet n'est activé (voir règles 4 et 6) : chacun s'active avec son interrupteur.
 4. La session se prolonge automatiquement (durées : utilisateurs.md, « compte » 6) : quand l'API refuse le jeton, qu'il ait expiré ou que l'API ait coupé la session (nouveau mot de passe, compte désactivé, copie de la clé repérée), l'extension tente un renouvellement ; s'il échoue (session expirée, arrivée à ses 60 jours ou coupée), l'utilisateur est déconnecté comme par le bouton « Déconnexion » (règle 6) et doit se reconnecter.
 5. La session est gardée à la fermeture du navigateur : l'utilisateur reste connecté jusqu'à sa déconnexion ou l'échec du renouvellement.
