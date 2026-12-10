@@ -27,8 +27,9 @@
 3. Le lien de mot de passe oublié et le lien de vérification de l'email sont indépendants : chacun ne sert qu'à son usage, et demander l'un n'invalide pas l'autre.
 
 ### utilisateur - profil
-1. Un utilisateur, quel que soit son rôle, peut modifier son login, son email et son mot de passe. Après un changement de login, il est déconnecté et doit se reconnecter.
-2. Un utilisateur peut supprimer son compte. Ses suivis (webtoonUser) sont supprimés avec lui.
+1. Un utilisateur, quel que soit son rôle, peut modifier son login, son email et son mot de passe. Un changement de login, par lui ou par un administrateur, coupe toutes les sessions du compte, sur le site et dans l'extension, celle qui l'a fait comprise : il doit se reconnecter avec le nouveau login. Revenir ensuite à l'ancien login ne rend pas ces sessions.
+2. Un utilisateur peut supprimer son compte. Ses suivis (webtoonUser) sont supprimés avec lui, et toutes ses sessions, sur le site et dans l'extension, sont coupées.
+   - Un login libéré (changé ou supprimé) peut être pris par un nouveau compte, qui n'hérite d'aucune session de l'ancien.
 3. Les webtoons qu'il a créés :
    - dépubliés et suivis par personne, ou uniquement par lui (voir webtoons.md, webtoon - base : règle 3) : ils sont supprimés ;
    - publiés, ou dépubliés mais suivis par au moins une autre personne : ils sont attribués au compte « Utilisateur supprimé » (créé à l'installation par `app:create-deleted-user`).
