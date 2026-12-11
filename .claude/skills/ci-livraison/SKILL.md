@@ -1,6 +1,6 @@
 ---
 name: ci-livraison
-description: CI, relecture IA, publication, déploiement en recette, livraison en production, retour arrière et statuts posés par les workflows, pour l'API, le front et l'extension de Dramatoons. À charger avant de modifier un fichier de `.github/workflows/`, un Dockerfile ou un fichier compose de production, avant de livrer ou de revenir en arrière (recette ou production), ou pour comprendre un check, un run ou un statut de ticket posé par un workflow.
+description: CI, relecture IA, publication, déploiement en recette, livraison en production, retour arrière et statuts posés par les workflows, pour l'API, le front et l'extension de Dramatoons, et relecteur IA commun du workspace. À charger avant de modifier un fichier de `.github/workflows/`, un Dockerfile ou un fichier compose de production, avant de livrer ou de revenir en arrière (recette ou production), ou pour comprendre un check, un run ou un statut de ticket posé par un workflow.
 ---
 
 # CI et livraison de Dramatoons
