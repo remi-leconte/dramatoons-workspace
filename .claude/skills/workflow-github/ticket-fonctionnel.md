@@ -53,7 +53,7 @@ Aucun workflow ne touche le ticket fonctionnel : Claude le fait avancer à la ma
 | Début du développement | `In Progress`, attribué à `remi-leconte` (Claude) | idem (Claude) |
 | PR ouvertes / check rouge | `In Review` / `In Progress`, ou `Rework` s'il est déjà passé par la recette (Claude) | idem (Claude) |
 | Tous les tickets techniques en `In QA` (après le déploiement de la recette, ou la fusion pour l'extension et les dépôts sans release) | `In QA` (Claude, quand il a vérifié les tickets techniques) | `In QA` (workflow ; Claude pour l'extension et les dépôts sans release) |
-| Recette réussie | `Ready to Deploy` (l'utilisateur) | `Ready to Deploy` (Claude, dès qu'il le voit et au plus tard à « je valide la recette ») : le job de production ne passe en `Done` que les tickets dans ce statut |
+| Recette réussie | `Ready to Deploy` (l'utilisateur) | `Ready to Deploy` (Claude, dès qu'il le voit et au plus tard à « je valide la recette ») : le job de production ne passe en `Done` que les tickets dans ce statut ; pour les dépôts sans release, `Done` directement ([depots-main.md](depots-main.md)) |
 | Recette échouée | `Rework` (l'utilisateur) | `Rework` pour ceux à reprendre (Claude, après en avoir discuté) |
 | Mise en production | `Done` (Claude, quand tous ses tickets techniques le sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production) | `Done` (workflow ; Claude pour l'extension, à sa publication ; pour les dépôts sans release, dès la recette réussie : [depots-main.md](depots-main.md)) |
 
