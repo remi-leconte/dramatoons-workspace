@@ -112,8 +112,10 @@ jobs:
           gh pr view "$PR" -R "$GITHUB_REPOSITORY" \
             --json number,title,body,baseRefName,headRefName,mergeable,files,commits >"$dossier/pr.json"
           gh pr diff "$PR" -R "$GITHUB_REPOSITORY" >"$dossier/pr.diff"
-          # L'action remet le CLAUDE.md de la branche cible avant de lancer Claude : celui de la PR se lit ici
+          # L'action remet le CLAUDE.md et le .claude/ de la branche cible avant de lancer Claude : ceux de la PR se lisent
+          # ici (les skills et les règles métier d'une PR du workspace)
           [[ -f CLAUDE.md ]] && cp CLAUDE.md "$dossier/CLAUDE.pr.md"
+          [[ -d .claude ]] && cp -r .claude "$dossier/claude.pr"
 
           if ! [[ $BRANCHE =~ ^[a-z]+/#([0-9]+)- ]]; then
             echo "Branche hors convention : pas de ticket à rassembler" >"$dossier/tickets.txt"
