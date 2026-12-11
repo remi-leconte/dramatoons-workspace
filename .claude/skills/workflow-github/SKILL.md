@@ -13,6 +13,7 @@ Ce fichier couvre le cycle d'un ticket. Ne lire les autres fichiers que pour leu
 | Recette, retour arrière du staging, PR à reprendre après fusion (`Rework`), mise en production d'une release (« je valide la recette »), préparation de la version suivante | [recette-production.md](recette-production.md) |
 | Ticket de l'extension navigateur (branches, version, statuts, publication : « je publie la X.Y.Z ») | [extension.md](extension.md) |
 | Ticket du workspace, de l'exploitation ou du modèle du proxy | [depots-main.md](depots-main.md) |
+| Résultat des checks (étape 5 du cycle d'un ticket) | [resultat-checks.md](resultat-checks.md) |
 | Hotfix | [hotfix.md](hotfix.md) |
 | Cas rares : ticket mis de côté (« mets le ticket xxx de côté »), PR extérieure, ticket qui ne touche que la CI, relecture IA en échec sans verdict | [cas-particuliers.md](cas-particuliers.md) |
 
@@ -39,33 +40,8 @@ Ce fichier couvre le cycle d'un ticket. Ne lire les autres fichiers que pour leu
    - commite **uniquement les fichiers du ticket**, ajoutés un par un (jamais `git add -A` ni `git commit -a`) ; les autres changements du dépôt restent non commités ;
    - pousse, ouvre la PR vers `release/vX.Y.Z` (ou `main`) **en brouillon** (`gh pr create --draft`, ou réutilise celle déjà ouverte ; jamais de changement de cible : la fermer et en ouvrir une autre), passe le ticket en `In Review`, et fait de même pour chaque autre ticket technique dans son dépôt, puis pour le ticket fonctionnel ;
    - une fois toutes les PR du ticket ouvertes, les passe prêtes (`gh pr ready <n> -R remi-leconte/<dépôt>`) : la relecture IA ne tourne pas sur un brouillon, et chaque relecture lit aussi les PR liées des autres dépôts ;
-   - attend la fin de tous les checks de toutes les PR (`gh pr checks <PR> --watch`), puis **relit l'étape 5 avant de répondre**.
-5. **Résultat des checks** (la relecture bloque sur toute remarque bloquante, et sur les mineures pendant 2 tours : skill `ci-livraison`, « Relecture IA »). Le compte rendu suit **toujours** ce modèle, au vert comme au rouge, une PR après l'autre, avant tout autre propos :
-   ```
-   **API (#<n>) : relecture bloquée ; mineures encore bloquantes : 1 tour sur 2**
-   - Relecture 1 : 2 bloquantes, 1 mineure
-   - Relecture 2 (actuelle) : 1 bloquante, 2 mineures
-
-   1. **<sujet> (bloquante)**
-      - De quoi il s'agit : <la partie du code ou du ticket concernée>
-      - Problème relevé : <ce que dit la relecture, redit en entier>
-      - Mon avis : <d'accord ou non, et pourquoi ; sécurité, cas réaliste ou cas marginal>
-      - Ce que je fais : <corrigé ainsi | proposé comme limite, à toi de choisir | rien, parce que…>
-
-   **Front (#<n>) : relecture validée ; mineures encore bloquantes : 0 tour sur 2**
-   - Relecture 1 (actuelle) : 0 bloquante, 0 mineure
-   ```
-   Historique : un commentaire `relecture-ia gravite` par relecture sur la PR, plus une relecture au commentaire non publié (journal du run) ; compteur : dernière ligne du commentaire.
-   Les autres checks ne sont cités que s'ils sont rouges. Jamais « la remarque est juste » ni un renvoi à ce qui a été dit plus tôt sans le redire. Puis :
-   - **Tout vert sur toutes les PR** : Claude remet en `In Review` tout ticket qui ne l'est plus (sinon le déploiement ne le passe pas en `In QA`), puis fusionne toutes les PR, l'API d'abord (`gh pr merge <n> --merge`) : la fusion est tout ou rien. C'est lui qui fusionne, pas la fusion automatique de GitHub (elle ferait entrer l'API pendant que le front est bloqué). Si une fusion échoue, il s'arrête et dit ce qui est fusionné ou non. Il se place sur la release à jour, supprime les branches locales du ticket (`git branch -d`, qui refuse une branche non fusionnée ; GitHub supprime les distantes) et fait `git fetch --prune`. Il suit le job « Déploiement recette » de chaque dépôt (run « Publication » de la fusion, `gh run watch`), vérifie que les tickets techniques sont passés en `In QA`, y passe le ticket fonctionnel et le dit : c'est fini (extension : pas de recette, Claude la passe en `In QA` à la main, [extension.md](extension.md)). Déploiement en échec : les tickets restent en `In Review`, il le signale. Étape « Statuts des tickets » en erreur, avertissement ou notice, ou run annulé par la concurrence (fusions rapprochées : le run suivant déploie le code mais ne change que le statut de son propre ticket) : il corrige les statuts à la main.
-   - **Un check rouge, sur n'importe quelle PR** : rien n'est fusionné, et « je valide le ticket xxx » ne couvre pas les corrections.
-     1. Claude repasse les tickets en `In Progress` (ou `Rework`) et lit le commentaire de la relecture (`gh pr view <n> --json comments --jq '.comments[-1].body'`) ou le journal du check.
-     2. Il classe chaque remarque (de même pour un cas limite qu'il repère lui-même) : sécurité, fuite de données ou cas réaliste, il corrige le code ; **cas marginal** (enchaînement improbable, comportement rare), il **ne le corrige pas d'office** : il propose de l'écrire comme limite, et l'utilisateur choisit. Une question de la relecture est un problème : le code est faux ou une précision manque (`.md`, `CLAUDE.md`, skill, commentaire « pourquoi ») ; il la corrige là où elle manque au lieu d'y répondre.
-     3. Il corrige **sans commiter ni pousser**, et vérifie selon « Après une modification ».
-     4. Il rend compte selon le modèle ci-dessus, puis **retour à l'étape 3** : l'utilisateur relit les corrections, et seul un nouveau « je valide le ticket xxx » relance l'étape 4 (commit, push, checks).
-
-     Une limite s'écrit dans le ticket et la PR, et le plus souvent en commentaire à côté du code ; dans le `CLAUDE.md` du dépôt seulement si elle concerne toute une partie et sert à presque toutes les tâches.
-   - **Correction poussée sur une partie seulement des PR** : relancer aussi la relecture des autres (`gh run rerun <run> -R remi-leconte/<dépôt>`, dernier run « Relecture »), qui ont vu l'ancienne version.
+   - attend la fin de tous les checks de toutes les PR (`gh pr checks <PR> --watch`), puis **relit [resultat-checks.md](resultat-checks.md) avant de répondre**.
+5. **Résultat des checks** : [resultat-checks.md](resultat-checks.md) (modèle du compte rendu, fusion si tout est vert, corrections si un check est rouge).
 
 ### Après une modification : `testeur` ou vérification directe
 `testeur` relit tout le ticket à chaque passage, ce qui coûte cher. Après une modification (demande de l'utilisateur, remarque de la relecture), il n'est relancé que si elle change ce que fait une règle métier (règle ajoutée ou modifiée, nouveau chemin dans son code) ou modifie plus d'une cinquantaine de lignes de code, tests non compris. Sinon, Claude lance lui-même vérifications et tests (`composer ci` et `composer test`, `npm run ci` et `npm test`) et vérifie que chaque test ajouté échoue avec l'ancien code (par exemple `git stash push <fichier>`, puis `git stash pop`). Une modification de commentaires ou de documentation seule ne demande que la relecture du diff.
