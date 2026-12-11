@@ -9,7 +9,7 @@ Site de suivi de lecture de webtoons (BD en ligne). Prod : `dramatoons.ovh`, API
 
 La racine est le dépôt `remi-leconte/dramatoons-workspace` : il ne contient que ce qui est commun (`CLAUDE.md`, `.claude/skills/`, `.claude/agents/`, `relecture/`, `clone-all.sh`…) et porte les tickets fonctionnels. Les 3 dossiers ci-dessus sont des dépôts git indépendants (`dramatoons-api`, `dramatoons-front`, `dramatoons-browser-extension`), ignorés par le dépôt racine : un changement de code se commite dans le dépôt du dossier concerné, pas à la racine. `clone-all.sh` les clone au bon endroit sur un nouveau poste. Le dépôt racine se modifie comme les autres, par ticket et PR relue vers `main`, sans release.
 
-**Workflow git/GitHub** (branches, PR, statuts des tickets, releases, hotfix, déploiement) : charger le skill `workflow-github` avant toute action git ou GitHub dans un des dépôts de code.
+**Workflow git/GitHub** (branches, PR, statuts des tickets, releases, hotfix, déploiement) : charger le skill `workflow-github` avant toute action git ou GitHub dans un des dépôts.
 
 **CI, relecture IA, publication, livraison, retour arrière** (workflows GitHub Actions des dépôts) : charger le skill `ci-livraison` avant de toucher à un workflow, un Dockerfile ou un compose de production, de livrer ou de revenir en arrière.
 
