@@ -84,6 +84,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: remi-leconte/dramatoons-workspace
+          # Sur une PR du workspace, la référence par défaut serait la PR : elle serait relue avec les règles qu'elle écrit
+          ref: main
           path: _workspace
           persist-credentials: false
 
