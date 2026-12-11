@@ -52,10 +52,10 @@ Aucun workflow ne touche le ticket fonctionnel : Claude le fait avancer à la ma
 | Création | `Backlog` (Claude) | `Backlog` (Claude) |
 | Début du développement | `In Progress`, attribué à `remi-leconte` (Claude) | idem (Claude) |
 | PR ouvertes / check rouge | `In Review` / `In Progress`, ou `Rework` s'il est déjà passé par la recette (Claude) | idem (Claude) |
-| Tous les tickets techniques en `In QA` (après le déploiement de la recette, ou la fusion pour l'extension) | `In QA` (Claude, quand il a vérifié les tickets techniques) | `In QA` (workflow ; Claude pour l'extension) |
+| Tous les tickets techniques en `In QA` (après le déploiement de la recette, ou la fusion pour l'extension et les dépôts sans release) | `In QA` (Claude, quand il a vérifié les tickets techniques) | `In QA` (workflow ; Claude pour l'extension et les dépôts sans release) |
 | Recette réussie | `Ready to Deploy` (l'utilisateur) | `Ready to Deploy` (Claude, dès qu'il le voit et au plus tard à « je valide la recette ») : le job de production ne passe en `Done` que les tickets dans ce statut |
 | Recette échouée | `Rework` (l'utilisateur) | `Rework` pour ceux à reprendre (Claude, après en avoir discuté) |
-| Mise en production | `Done` (Claude, quand tous ses tickets techniques le sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production) | `Done` (workflow ; Claude pour l'extension, à sa publication) |
+| Mise en production | `Done` (Claude, quand tous ses tickets techniques le sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production) | `Done` (workflow ; Claude pour l'extension, à sa publication ; pour les dépôts sans release, dès la recette réussie : [depots-main.md](depots-main.md)) |
 
 ## Ancien fonctionnement
 Un ticket créé avant ce fonctionnement (ticket principal dans `dramatoons-front`, sous-tickets dans les autres dépôts, pas de ticket fonctionnel) le garde jusqu'à sa fin : l'utilisateur y recette le ticket principal, Claude reporte sur ses sous-tickets, et le ticket principal n'est jamais plus avancé que le moins avancé d'entre eux.
