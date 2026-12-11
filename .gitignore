@@ -2,6 +2,8 @@
 /api/
 /front/
 /extension/
+# Documentation d'exploitation : dépôt privé (voir clone-all.sh)
+/exploitation/
 
 # Secrets et données locales : jamais versionnés
 secrets.local.txt

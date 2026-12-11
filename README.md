@@ -29,6 +29,17 @@ Tout tourne dans Docker, en développement comme en production.
 
 Chaque dépôt de code a en plus son propre `CLAUDE.md`, pour ce qui ne concerne que lui.
 
+## Exploitation
+
+La documentation d'exploitation du serveur réel est tenue dans un dépôt privé, `dramatoons-exploitation`, versionné comme les autres :
+
+- **dossier d'exploitation (DEX)** : inventaire du serveur, accès et organisation, déploiement, sauvegardes et restauration, proxy et certificats, commandes courantes, liste des secrets avec leur rangement ;
+- **plan de reprise d'activité (PRA)** : objectifs de durée d'interruption et de perte de données, scénarios, reconstruction sur un serveur neuf ;
+- **journal des interventions** sur le serveur, et points en attente ;
+- **script de déploiement** installé sur le serveur.
+
+Aucun secret n'y est écrit : mots de passe, clés et jetons sont rangés dans un gestionnaire de mots de passe, que la documentation cite par nom d'entrée. Le modèle générique du proxy, sans valeur réelle, est public : [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy).
+
 ## Comment le projet est développé
 
 - **Un ticket par développement**, suivi dans un projet GitHub commun aux dépôts, et regroupé par version (`release/vX.Y.0`).

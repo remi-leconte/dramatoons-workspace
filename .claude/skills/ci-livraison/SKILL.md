@@ -66,6 +66,8 @@ Déclenché par un `push` sur `release/*` (la fusion d'une PR), jamais par une P
 - Après un déploiement réussi, le ticket de la PR fusionnée passe en `In QA` (voir « Statuts des tickets »).
 
 ### Configuration des serveurs
+Le serveur réel (inventaire, dossiers, comptes, script de déploiement, sauvegardes, proxy, liste des secrets) est décrit dans le dépôt privé `exploitation/` (DEX, PRA, journal) : le lire pour toute question sur le serveur ; ne jamais en recopier le contenu dans un dépôt public.
+
 Chaque serveur a un `.env.local` non versionné, passé à Compose par `docker compose --env-file .env.local --env-file .env.image …`. `.env.image` ne contient que l'`IMAGE_TAG` qui tourne (`sha-<commit>` en recette, `vX.Y.Z` en prod), écrit par le script de déploiement ; sans lui, Compose refuse. Sans `--env-file .env.local`, une commande `docker compose` lit le `.env` de dev et vise la pile de dev. Compose remplace les `$` : une valeur qui en contient se met entre apostrophes.
 
 - Proxy du serveur : sur une adresse privée, il ajoute l'IP du client à `X-Forwarded-For`, que le nginx de l'API lit (`real_ip`) ; sans elle, tous les lecteurs comptent comme une seule adresse (limite de débit, tentatives de connexion).
