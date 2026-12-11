@@ -4,7 +4,7 @@
 
 > **Dramatoons n'héberge aucun webtoon.** Il conserve la fiche de chaque webtoon (titres, statut, couverture) et la progression de chaque lecteur (dernier chapitre lu, note, état), jamais le contenu des webtoons : aucun chapitre, aucune planche, et aucun lien vers des plateformes de diffusion non autorisées. Les webtoons se lisent ailleurs, sur les plateformes choisies par le lecteur.
 
-Ce dépôt ne contient pas de code applicatif. C'est l'espace de travail commun aux dépôts du projet. Il porte surtout la configuration de [Claude Code](https://claude.com/claude-code), avec qui le projet est développé à partir de la version 2.4.0 : les instructions, les règles métier et le workflow sont écrits une fois ici, et valent pour tous les dépôts.
+Ce dépôt ne contient pas de code applicatif. C'est l'espace de travail commun aux dépôts du projet. Il porte surtout la configuration de [Claude Code](https://claude.com/claude-code), avec qui le projet est développé à partir de la version 2.4.0 : les instructions, les règles métier et le workflow sont écrits une fois ici, et valent pour tous les dépôts. Ce dépôt se modifie lui aussi par ticket et pull request relue.
 
 ## Les dépôts
 
@@ -24,7 +24,8 @@ Tout tourne dans Docker, en développement comme en production.
 | [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension |
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
-| [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans l'API, le front et l'extension |
+| [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans l'API, le front, l'extension et ce dépôt |
+| [`.github/workflows/relecture.yml`](.github/workflows/relecture.yml) | Relecteur IA commun : relit les pull requests de ce dépôt, et peut être appelé par les autres |
 | [`clone-all.sh`](clone-all.sh) | Clone les dépôts de code au bon endroit |
 
 Chaque dépôt de code a en plus son propre `CLAUDE.md`, pour ce qui ne concerne que lui.
