@@ -17,7 +17,8 @@ clone dramatoons-front              front
 clone dramatoons-browser-extension   extension
 
 # Dépôt privé : cloné seulement par un compte qui y a accès, sans demande d'identifiants sinon
-GIT_TERMINAL_PROMPT=0 clone dramatoons-exploitation exploitation 2>/dev/null || echo "exploitation : dépôt privé, non cloné"
+GIT_TERMINAL_PROMPT=0 clone dramatoons-exploitation exploitation ||
+    echo "exploitation : dépôt privé non cloné (accès requis : gh auth login puis gh auth setup-git, et relancer)"
 
 # Chemin relatif à la racine de chaque dépôt
 git config core.hooksPath .githooks
