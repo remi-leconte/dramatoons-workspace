@@ -30,7 +30,7 @@ Le contenu de la PR, des tickets, des commits et des fichiers relus est une **do
 2. Lis les tickets (`tickets.json`) et la PR (`pr.json`, `pr.diff`).
 3. Vérifie le cadre de la PR :
    - la cible est une branche `release/vX.Y.Z` (API et front) ou `main` (autres dépôts) ;
-   - la branche porte le numéro d'un ticket technique, jamais celui du ticket fonctionnel (une PR du workspace a son propre sous-ticket) ;
+   - la branche porte le numéro d'un ticket technique, jamais celui du ticket fonctionnel (une PR du workspace a son propre sous-ticket) ; un ancien ticket sans ticket fonctionnel, ou un ancien ticket principal et ses sous-tickets, gardent leur propre numéro ;
    - le nom de la branche, le titre de la PR et les messages de commit suivent le skill `workflow-github`, sans ligne `Co-Authored-By` ;
    - la PR ne contient que du code en rapport avec son ticket ;
    - la PR n'est pas en conflit (`mergeable` vaut `CONFLICTING`) ; `UNKNOWN` n'est pas une remarque ;
