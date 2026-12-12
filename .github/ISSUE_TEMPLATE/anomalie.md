@@ -25,7 +25,9 @@ assignees: ''
 <!-- Les décisions métier en attente de réponse. Section retirée quand tout est tranché. -->
 
 ## Recette
-<!-- Les étapes à suivre sur le staging, et ce qui ne se vérifie pas à la main, avec la façon dont c'est vérifié. -->
+<!-- Les étapes à suivre sur le staging, et ce qui ne se vérifie pas à la main, avec la façon dont c'est vérifié.
+     Une case vide devant chaque ligne, cochée seulement par la personne qui recette, quand elle l'a vérifiée.
+- [ ] <étape> -->
 
 ## Limites acceptées
 <!-- En termes métier. Section retirée s'il n'y en a pas. -->

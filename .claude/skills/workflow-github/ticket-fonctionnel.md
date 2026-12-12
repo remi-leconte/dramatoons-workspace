@@ -23,6 +23,7 @@ Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticke
 - **Décision métier** : ce que le ticket technique aurait tranché seul (quoi garder, quoi afficher, quel message) va dans « À trancher » jusqu'à la réponse de l'utilisateur, puis dans les critères.
 - **Ticket technique sans changement visible** : « Besoin » donne la raison (fiabilité, sécurité, maintenance, coût), « Attendu » dit « Rien de visible » et ce qui change en coulisse, la recette est la non-régression des pages concernées.
 - **Recette** : les étapes à suivre sur le staging (pour l'extension : la version de `main` chargée dans le navigateur), et ce qui ne se vérifie pas à la main, avec la façon dont c'est vérifié (tests automatiques, contrôle sur le serveur). Un critère qui ne se vérifie qu'en production est dit comme tel.
+- **Cases de la recette** : chaque ligne de la liste « Recette » commence par une case vide (`- [ ] `), que seul l'utilisateur coche en recettant. Avant de modifier le texte d'un ticket, Claude le relit juste avant d'écrire et garde les cases cochées (`- [x] `) des lignes conservées ; une ligne cochée reformulée garde sa case si son sens ne change pas, sinon elle repart vide et Claude le signale à l'utilisateur. Limite : une case cochée pendant les quelques secondes de l'écriture peut être perdue ; la vérifier après chaque modification du ticket.
 - **Limites acceptées** : dites en termes métier ; leur détail technique reste dans le ticket technique.
 
 ## Taille d'un ticket
