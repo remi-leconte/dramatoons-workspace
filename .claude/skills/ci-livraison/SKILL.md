@@ -17,7 +17,7 @@ Ce fichier couvre la CI, la publication et le déploiement en recette, la livrai
 | Livraison de l'extension | [extension.md](extension.md) |
 
 ## CI (`.github/workflows/ci.yml`)
-Tourne sur chaque PR vers `main` ou `release/*` (API, front) ou vers `main` (extension), sur un runner Ubuntu de GitHub. Les checks sont obligatoires pour fusionner (rulesets) ; vers `release/*`, et vers `main` pour l'extension, s'y ajoute « Relecture IA ».
+Tourne sur chaque PR vers `main` ou `release/*` (API, front) ou vers `main` (extension), sur un runner Ubuntu de GitHub. Les checks sont obligatoires pour fusionner (rulesets) ; vers `release/*`, et vers `main` pour l'extension, s'y ajoute « Relecture / Relecture IA » ([relecture-ia.md](relecture-ia.md)).
 
 | Check | API | Front | Extension |
 | --- | --- | --- | --- |

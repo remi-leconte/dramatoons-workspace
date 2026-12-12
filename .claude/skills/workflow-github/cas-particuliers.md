@@ -4,7 +4,7 @@
 Sur « mets le ticket xxx de côté » (valant validation de ce commit), Claude commite le travail en cours sur la branche du ticket, au format habituel, avec un résumé qui dit où il en est, et pousse la branche, **sans ouvrir de PR** : rien n'est déclenché (ni CI, ni relecture, ni recette). Le ticket reste en `In Progress`. À la reprise, Claude fusionne la release dans la branche si elle a avancé, puis le cycle reprend à l'étape 2.
 
 ## PR extérieure
-Une PR extérieure (autre auteur, fork) n'est jamais fusionnée telle quelle : son check « Relecture IA » est rouge. Si son contenu est retenu, Claude le reprend sur une branche de ticket du dépôt, et le cycle normal s'applique.
+Une PR extérieure (autre auteur, fork) n'est jamais fusionnée telle quelle : son check de relecture (« Relecture IA », « Relecture / Relecture IA » hors du workspace) est rouge. Si son contenu est retenu, Claude le reprend sur une branche de ticket du dépôt, et le cycle normal s'applique.
 Les commits du dépôt portent l'identité git locale `Rick-dev`, même auteur que le compte GitHub `remi-leconte` : une contribution extérieure se reconnaît à l'auteur de la PR ou à un fork, pas au nom des commits.
 
 ## Ticket qui ne touche que la CI

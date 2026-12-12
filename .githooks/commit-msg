@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refuse un message de commit hors des règles du skill workflow-github.
 
-Installé par clone-all.sh (core.hooksPath) dans le dépôt workspace et dans les dépôts de code.
+Installé par clone-all.sh (core.hooksPath) dans le dépôt workspace et dans les autres dépôts du projet.
 """
 import re
 import sys
