@@ -5,7 +5,7 @@
 2. L'utilisateur recette chaque ticket fonctionnel : `Ready to Deploy` si c'est bon, `Rework` sinon ; Claude reporte sur les tickets techniques ([ticket-fonctionnel.md](ticket-fonctionnel.md), « Statuts »).
 
 ## Recette échouée : retour arrière du staging
-Un retour arrière (rollback) du staging peut être nécessaire : dans GitHub, relancer **seulement** le job « Déploiement recette » (« Re-run this job ») du run « Publication » d'un commit précédent de la release, jamais « Re-run all jobs », qui reconstruirait l'image. Au-delà de 30 jours, GitHub ne relance plus le job : lancer le script de déploiement à la main sur le serveur. Si les commits annulés contiennent une migration de l'API, la défaire d'abord (skill `ci-livraison`, « Revenir en arrière en recette »).
+Un retour arrière (rollback) du staging peut être nécessaire : dans GitHub, relancer **seulement** le job « Déploiement recette » (« Re-run this job ») du run « Publication » d'un commit précédent de la release, jamais « Re-run all jobs », qui reconstruirait l'image. Au-delà de 30 jours, GitHub ne relance plus le job : lancer le script de déploiement à la main sur le serveur. Si les commits annulés contiennent une migration de l'API, la défaire d'abord (skill `ci-livraison`, [retour-arriere.md](../ci-livraison/retour-arriere.md)).
 
 Une PR refusée après fusion (`Rework`) se retravaille sur une branche du même nom, recréée depuis la release à jour : la fusion par commit de fusion a gardé les commits, et la PR fusionnée le lien avec le ticket.
 
