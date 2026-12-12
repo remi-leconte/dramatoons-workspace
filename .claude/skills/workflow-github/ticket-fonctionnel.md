@@ -43,7 +43,7 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 - **Étape 1** : Claude propose d'abord le ticket fonctionnel, puis les tickets techniques qui le réalisent, dans la conversation ; l'utilisateur valide les deux.
 - **Étape 2** : Claude crée le ticket fonctionnel, puis les tickets techniques rattachés. Il donne à `testeur` le ticket fonctionnel et les tickets techniques : chaque critère d'acceptation que le diff touche est un cas à couvrir.
 - **Étape 4** : le ticket fonctionnel est relu contre le diff, comme les tickets techniques : un critère changé en route y est corrigé. Un critère qui crée ou change une règle métier met à jour le skill `regles-metier` dans le ticket technique.
-- **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne dans `pr-liees-manquantes.txt` (copies du relecteur pas encore branchées sur le relecteur commun) n'est pas une remarque (`relecture/consignes.md`).
+- **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne éventuelle dans `pr-liees-manquantes.txt` n'est pas une remarque (`relecture/consignes.md`).
 
 ## Statuts
 Aucun workflow ne touche le ticket fonctionnel : Claude le fait avancer à la main, au même moment que ses tickets techniques. Il n'est jamais plus avancé que le moins avancé d'entre eux, sauf pour la recette, qui se fait sur lui.

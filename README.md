@@ -13,6 +13,7 @@ Ce dépôt ne contient pas de code applicatif. C'est l'espace de travail commun 
 | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) | API REST : webtoons, suivis de lecture, comptes et rôles | PHP, Symfony, API Platform, MariaDB, Redis |
 | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) | Site web | Vue 3, TypeScript, Vite |
 | [dramatoons-browser-extension](https://github.com/remi-leconte/dramatoons-browser-extension) | Extension pour Firefox et les navigateurs Chromium (en cours de création) | JavaScript |
+| [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) | Modèle générique du proxy placé devant le site et l'API | nginx, certbot, Docker |
 
 Tout tourne dans Docker, en développement comme en production.
 
@@ -24,9 +25,9 @@ Tout tourne dans Docker, en développement comme en production.
 | [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension |
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
-| [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans l'API, le front, l'extension et ce dépôt |
-| [`.github/workflows/relecture.yml`](.github/workflows/relecture.yml) | Relecteur IA commun : relit les pull requests de ce dépôt, et peut être appelé par les autres |
-| [`clone-all.sh`](clone-all.sh) | Clone les dépôts de code au bon endroit |
+| [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans chaque dépôt du projet |
+| [`.github/workflows/relecture.yml`](.github/workflows/relecture.yml) | Relecteur IA commun : relit les pull requests de ce dépôt, et celles des autres dépôts, qui l'appellent |
+| [`clone-all.sh`](clone-all.sh) | Clone les autres dépôts au bon endroit |
 
 Chaque dépôt de code a en plus son propre `CLAUDE.md`, pour ce qui ne concerne que lui.
 
