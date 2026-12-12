@@ -7,6 +7,15 @@ description: CI, relecture IA, publication, déploiement en recette, livraison e
 
 Ce skill décrit les workflows GitHub Actions des dépôts. Le cycle d'un ticket (branches, PR, statuts manuels, recette, mise en production) est dans le skill `workflow-github`.
 
+Ce fichier couvre la CI, la publication et le déploiement en recette, la livraison en production de l'API et du front, et les statuts posés par les workflows. Ne lire les autres fichiers que pour leur sujet :
+
+| Sujet | Fichier |
+| --- | --- |
+| Relecture IA (`relecture.yml`, relecteur commun, verdict et compteur de tours) | [relecture-ia.md](relecture-ia.md) |
+| Configuration des serveurs (`.env.local`, `.env.image`, variables de l'API et du front) | [serveurs.md](serveurs.md) |
+| Retour arrière, en recette ou en production | [retour-arriere.md](retour-arriere.md) |
+| Livraison de l'extension | [extension.md](extension.md) |
+
 ## CI (`.github/workflows/ci.yml`)
 Tourne sur chaque PR vers `main` ou `release/*` (API, front) ou vers `main` (extension), sur un runner Ubuntu de GitHub. Les checks sont obligatoires pour fusionner (rulesets) ; vers `release/*`, et vers `main` pour l'extension, s'y ajoute « Relecture IA ».
 
@@ -34,29 +43,6 @@ Le job n'a pas de base : Symfony y lit le `.env` versionné, dont le `DATABASE_U
 
 **Failles des dépendances** : la CI ne lance pas `composer audit` ni `npm audit`, car une faille publiée rendrait rouges toutes les PR, même sans rapport. Les alertes Dependabot des dépôts préviennent ; la correction se fait par un ticket dédié (`composer update` puis `composer audit`, ou `npm update` puis `npm audit`). Les mises à jour automatiques de Dependabot ne sont pas activées : leurs PR, d'un autre auteur, ne suivraient pas le workflow.
 
-## Relecture IA (`.github/workflows/relecture.yml`)
-Relit chaque PR vers `release/*` (API, front) ou vers `main` (extension, workspace), à l'ouverture, à chaque push et à la sortie de brouillon, avec Claude Code (`anthropics/claude-code-action`), et produit le check « Relecture IA ». Les consignes du relecteur sont dans `relecture/consignes.md` (workspace). Le relecteur commun (`.github/workflows/relecture.yml` du workspace, appelable par `workflow_call` avec `secrets: inherit`) relit les PR du workspace ; les autres dépôts gardent leur copie jusqu'à workspace#29.
-
-- **Qui est relu** : seulement les PR de `remi-leconte` dont la branche vient du dépôt ; le jeton de l'abonnement (`CLAUDE_CODE_OAUTH_TOKEN`) n'est jamais utilisé pour une PR extérieure. Pour toute autre PR, le check est rouge (« pas de relecture IA ») plutôt que sauté, car un check sauté compte comme réussi : une PR extérieure n'est jamais fusionnée telle quelle, son contenu est repris sur une branche de ticket. Un brouillon a un check rouge (« pas encore relu ») jusqu'au passage en prêt. Un nouveau push annule la relecture en cours.
-- **Synchronisation** : une PR `main` → `release/*` (après un hotfix ou une livraison) a le check vert sans relecture, son contenu étant déjà relu et livré. L'extension n'a pas de PR de synchronisation.
-- **Contexte** : le job rassemble d'abord, sans IA, dans `_relecture/` : la PR, son ticket, son parent (le ticket fonctionnel, dans `dramatoons-workspace`, ou le ticket principal d'un ancien ticket) et tous les sous-tickets de ce parent, et les PR ouvertes des autres dépôts pour ces tickets (de `remi-leconte`, branche du dépôt) ; plusieurs PR pour un même ticket sont signalées. PR liées de l'API et du front : vers la release de la PR relue, ou, depuis un dépôt sans release, vers n'importe quelle `release/*` (le jeton ne lit pas le champ Release : le relecteur vérifie que l'API et le front visent la même) ; des autres dépôts : vers `main`. Le relecteur commun ne cherche pas de PR au ticket fonctionnel, et la relecture d'un dépôt public ne lit rien de `dramatoons-exploitation` (`depots-prives.txt`) : son commentaire est public. Les PR d'un ticket s'ouvrent en brouillon puis passent prêtes ensemble (`gh pr ready`), pour que chaque relecture trouve les autres.
-- Une branche hors convention ou un ticket introuvable n'arrête pas le job : la relecture le signale comme remarque. Une autre erreur de lecture d'un ticket (GitHub indisponible) fait échouer le job sans verdict. Une PR qui versionne `_relecture/` ou `_workspace/` (dossiers écrits par le job) fait échouer le check sans verdict.
-- **Isolement du relecteur** : outils Read, Glob et Grep seulement (`--tools`), limités au dossier de travail (pas de `--allowedTools` : toute autre lecture demande une permission que personne n'accorde). La configuration Claude du dépôt relu (`CLAUDE.md`, `.claude/`, `.mcp.json`) n'est pas chargée (`--setting-sources user`). L'action remet le `CLAUDE.md` et le `.claude/` de la branche cible ; ceux de la PR sont copiés dans `_relecture/` (`CLAUDE.pr.md`, `claude.pr/`) et lus comme une donnée. Le workspace est cloné depuis `main` dans `_workspace/`, même pour une PR du workspace : une PR n'est jamais relue avec les consignes ni les skills qu'elle modifie.
-- **Limite** : GitHub exécute le `relecture.yml` de la PR elle-même ; une PR qui le modifie change sa propre relecture. Les consignes demandent de relire ce fichier en premier et de bloquer tout affaiblissement. Les workflows d'un contributeur extérieur attendent une approbation (réglage du dépôt « Require approval for all external contributors »).
-- Les actions de ce job (`actions/checkout`, l'action Claude) sont épinglées sur un commit, et non sur une étiquette : elles reçoivent le jeton de l'abonnement. Les mettre à jour volontairement.
-- On ne change jamais la cible d'une PR relue : son check resterait celui de l'ancienne cible ; la fermer et en ouvrir une autre. La relecture n'écoute pas `edited` : chaque modification de la PR lancerait un run, et un run sauté remplacerait un verdict rouge par un check réussi. Une correction de la seule description se fait relire en relançant le dernier run « Relecture » (`gh run rerun <run>`).
-- **Verdict** : le relecteur classe chaque remarque `bloquante` ou `mineure` (critères dans `relecture/consignes.md`) ; le workflow, et non le relecteur, en tire le check, avec un compteur par PR (donc par ticket technique) de tours de remarques mineures, qui part à 2 :
-  - au moins une remarque bloquante : rouge, compteur remis à 2 ;
-  - seulement des remarques mineures, compteur au-dessus de 0 : rouge, compteur diminué de 1 ;
-  - seulement des remarques mineures, compteur à 0 : vert ; le commentaire « VALIDÉE » est publié avec le résumé, sans les remarques mineures ;
-  - aucune remarque : vert, compteur inchangé.
-
-  Le relecteur analyse toujours toute la PR, même compteur à 0. Le compteur n'est stocké nulle part : chaque relecture le recalcule à partir de la marque `<!-- relecture-ia gravite=… -->` de ses commentaires précédents sur la PR, ceux de `github-actions[bot]` seulement (n'importe qui peut imiter la marque), et la dernière marque de chacun (le texte du relecteur peut en citer une). Le commentaire affiche les tours encore bloquants. Un résultat du relecteur absent ou mal formé fait échouer le check ; une gravité inattendue compte comme bloquante.
-  - **Limites** : toute relance d'un run compte comme un tour de plus, y compris celle d'une PR liée inchangée, relancée après une correction poussée sur une autre PR du ticket. À l'inverse, un tour dont le commentaire n'est pas publié (run annulé par un nouveau push entre les deux jobs, échec du job de commentaire) ne compte pas : s'il avait une remarque bloquante, le compteur n'est pas remis à 2 ; une remarque bloquante encore présente bloque toujours au tour suivant.
-- Un second job, seul à pouvoir écrire sur la PR, publie le verdict en commentaire ; le texte passe par une sortie de job, ce qui permet de relancer le run. La relecture ne fusionne rien et la fusion automatique de GitHub n'est pas utilisée : Claude fusionne toutes les PR d'un ticket ensemble (skill `workflow-github`).
-- Le check est exigé par le ruleset des releases (et de `main` pour l'extension et le workspace). Les PR `release/*` → `main` ne sont pas relues : le ruleset de `main` de l'API et du front ne doit pas l'exiger.
-- Chaque relecture consomme le quota de l'abonnement ; quota atteint : check rouge, relancer plus tard (« Re-run failed jobs »). Après une correction poussée sur une seule PR d'un ticket, relancer aussi la relecture des autres.
-
 ## Publication et déploiement en recette (`.github/workflows/publish.yml`, API et front)
 Déclenché par un `push` sur `release/*` (la fusion d'une PR), jamais par une PR.
 
@@ -64,21 +50,6 @@ Déclenché par un `push` sur `release/*` (la fusion d'une PR), jamais par une P
 - **Déploiement recette** : dans l'environnement GitHub `staging`, dont les secrets (`SSH_HOST`, `SSH_KNOWN_HOSTS`, `SSH_PRIVATE_KEY`, `PROJECT_TOKEN`) ne sont donnés qu'à `release/*`. Il lance en SSH le script de déploiement du serveur (versionné dans le dépôt privé `exploitation/`), avec seulement le nom du dépôt (`api` ou `front`) et le commit. Le script télécharge les fichiers compose de ce commit (et `docker/nginx/default.conf` pour l'API), récupère l'image `sha-<commit>`, redémarre tous les services du fichier compose (les migrations de l'API passent au démarrage de `php` ; le `worker` de l'API, sans migrations, exécute les tâches planifiées), vérifie que le service répond, puis supprime les anciennes images. Le dossier de la recette ne contient que `.env.local`, `.env.image`, les fichiers téléchargés (et `config/jwt/` pour l'API), sans le code. Les journaux d'Actions sont publics : le script n'y écrit ni configuration ni journaux des conteneurs.
 - **Droits** : aucun par défaut (`permissions: {}`). « Publication image » : `contents: read`, `packages: write`, aucun secret. « Déploiement recette » : `contents: read` et `pull-requests: read` (retrouver la PR fusionnée), plus les secrets de son environnement.
 - Après un déploiement réussi, le ticket de la PR fusionnée passe en `In QA` (voir « Statuts des tickets »).
-
-### Configuration des serveurs
-Le serveur réel (inventaire, dossiers, comptes, script de déploiement, sauvegardes, proxy, liste des secrets) est décrit dans le dépôt privé `exploitation/` (DEX, PRA, journal) : le lire pour toute question sur le serveur ; ne jamais en recopier le contenu dans un dépôt public.
-
-Chaque serveur a un `.env.local` non versionné, passé à Compose par `docker compose --env-file .env.local --env-file .env.image …`. `.env.image` ne contient que l'`IMAGE_TAG` qui tourne (`sha-<commit>` en recette, `vX.Y.Z` en prod), écrit par le script de déploiement ; sans lui, Compose refuse. Sans `--env-file .env.local`, une commande `docker compose` lit le `.env` de dev et vise la pile de dev. Compose remplace les `$` : une valeur qui en contient se met entre apostrophes.
-
-- Proxy du serveur : sur une adresse privée, il ajoute l'IP du client à `X-Forwarded-For`, que le nginx de l'API lit (`real_ip`) ; sans elle, tous les lecteurs comptent comme une seule adresse (limite de débit, tentatives de connexion).
-- Communs : `COMPOSE_FILE=compose.yaml:compose.prod.yaml`, `DEPLOY_ENV` (`staging` ou `prod` : nom du projet Compose, et des volumes pour l'API), `HTTP_PORT` (port local de nginx).
-- API : variables `MARIADB_*` (`MARIADB_USER` et `MARIADB_PASSWORD` sans `@ : / ? # %`, car ils entrent dans `DATABASE_URL`), `APP_SECRET`, `DEFAULT_URI`, `FRONTEND_URL`, `CORS_ALLOW_ORIGIN`, `MAILER_DSN`, `JWT_PASSPHRASE` (obligatoires : Compose refuse de démarrer sans) ; `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD`, `DELETED_USER_PASSWORD`, seulement pour `app:create-admin` et `app:create-deleted-user`. Une nouvelle variable s'ajoute dans `.env` (valeur de dev) et dans l'`environment` de `compose.prod.yaml`.
-- Front : `API_URL` (obligatoire) et `STAGING_AUTH` (recette seulement, `login:mot de passe`) ; nginx les écrit entre apostrophes dans `config.js` au démarrage (`docker/40-config-js.sh`) : elles ne doivent contenir ni `'` ni `\`, sinon `config.js` est invalide, `window.APP_CONFIG` n'est pas défini et le site ne fonctionne plus.
-
-### Revenir en arrière en recette
-- Dans GitHub, ouvrir le run « Publication » d'un commit précédent de la release et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
-- Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu.
-- **API, migrations** : l'ancienne image ne défait pas les migrations (son entrypoint ignore celles qu'il ne connaît pas). Si les commits annulés contiennent une migration, la défaire d'abord depuis l'image qui tourne encore, seule à contenir son `down()` : `docker compose --env-file .env.local --env-file .env.image exec -u www-data php php bin/console doctrine:migrations:migrate 'DoctrineMigrations\Version<précédente>' --no-interaction`, puis redéployer. Une migration irréversible impose de restaurer la sauvegarde de la base.
 
 ## Livraison en production (`.github/workflows/livraison.yml`, API et front)
 Déclenché par un `push` sur `main` (fusion d'une release) :
@@ -89,15 +60,7 @@ Déclenché par un `push` sur `main` (fusion d'une release) :
 - Droits : « Release fusionnée » `contents: read`, `pull-requests: read` ; « Version » `contents: write`, `packages: write` ; « Déploiement production » aucun droit, seulement les secrets de son environnement.
 - Les livraisons passent l'une après l'autre (concurrence `livraison`) : un run qui attend l'approbation bloque le suivant. Si la version ne doit pas partir, **rejeter** le job « Déploiement production », puis corriger par un hotfix.
 - Approuver la production de l'API avant celle du front : le nouveau front peut appeler des points d'entrée que seule la nouvelle API connaît.
-- **Revenir à la version précédente** : dans le run « Livraison » de cette version, relancer **seulement** « Déploiement production » (dans les 30 jours, nouvelle approbation), ou lancer à la main sur le serveur le script de déploiement avec son `vX.Y.Z`. Les migrations de l'API ne sont pas défaites : avant une migration irréversible, ou si des données sont abîmées, restaurer la sauvegarde faite juste avant le déploiement.
 - Claude n'approuve, ne rejette ni ne relance jamais un déploiement en production (skill `workflow-github`).
-
-## Livraison de l'extension (`extension/.github/workflows/livraison.yml`)
-Déclenché par un tag `vX.Y.Z`, que Claude pose sur `main` à la demande de l'utilisateur. Refuse un tag d'une autre forme, un tag dont le commit n'est pas posé directement sur `main` (`git rev-list --first-parent` : fusion d'une PR relue), ou dont la version n'est pas celle du manifeste. Deux jobs :
-- « Construction » (`contents: read`) : contrôles, `npm run ci`, `npm test`, zip de production transmis comme artefact ; cache npm désactivé (`package-manager-cache: false`), le zip ne dépend que du lockfile installé à neuf ;
-- « Release GitHub » (`contents: write`, seul jeton en écriture) : n'installe ni n'exécute rien du dépôt, récupère le zip et crée la release du tag (notes générées par GitHub).
-
-Actions épinglées sur un commit. Un tag déjà livré fait échouer la création de la release : supprimer d'abord la release dans GitHub pour relivrer. L'envoi sur le store de Mozilla reste manuel, depuis le zip de la release ; sur Chrome et les autres navigateurs Chromium, l'utilisateur installe ce zip lui-même.
 
 ## Statuts des tickets posés par les workflows (API et front)
 Les jobs « Déploiement recette » et « Déploiement production » finissent par une étape « Statuts des tickets » (`gh project`) :

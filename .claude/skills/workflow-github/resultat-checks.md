@@ -1,6 +1,6 @@
 # Résultat des checks (étape 5 du cycle d'un ticket)
 
-La relecture bloque sur toute remarque bloquante, et sur les mineures pendant 2 tours (skill `ci-livraison`, « Relecture IA »). Le compte rendu suit **toujours** ce modèle, au vert comme au rouge, une PR après l'autre, avant tout autre propos :
+La relecture bloque sur toute remarque bloquante, et sur les mineures pendant 2 tours (skill `ci-livraison`, [relecture-ia.md](../ci-livraison/relecture-ia.md)). Le compte rendu suit **toujours** ce modèle, au vert comme au rouge, une PR après l'autre, avant tout autre propos :
 ```
 **API (#<n>) : relecture bloquée ; mineures encore bloquantes : 1 tour sur 2**
 - Relecture 1 : 2 bloquantes, 1 mineure
