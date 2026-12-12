@@ -1,5 +1,5 @@
 #!/bin/sh
-# Clone les dépôts de code de Dramatoons dans l'espace de travail, et branche sur chacun, comme sur le workspace,
+# Clone les autres dépôts de Dramatoons dans l'espace de travail, et branche sur chacun, comme sur le workspace,
 # le hook commit-msg de .githooks/ (format des messages de commit). Les dossiers déjà présents ne sont pas reclonés.
 set -e
 cd "$(dirname "$0")"
@@ -15,6 +15,7 @@ clone() {
 clone dramatoons-api                api
 clone dramatoons-front              front
 clone dramatoons-browser-extension   extension
+clone skeleton-reverse-proxy         proxy
 
 # Dépôt privé : cloné seulement par un compte qui y a accès, sans demande d'identifiants sinon
 GIT_TERMINAL_PROMPT=0 clone dramatoons-exploitation exploitation ||
@@ -22,6 +23,9 @@ GIT_TERMINAL_PROMPT=0 clone dramatoons-exploitation exploitation ||
 
 # Chemin relatif à la racine de chaque dépôt
 git config core.hooksPath .githooks
-for dossier in api front extension; do
-    git -C "$dossier" config core.hooksPath ../.githooks
+for dossier in api front extension proxy exploitation; do
+    # exploitation/ manque quand le dépôt privé n'a pas pu être cloné
+    if [ -d "$dossier" ]; then
+        git -C "$dossier" config core.hooksPath ../.githooks
+    fi
 done

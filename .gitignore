@@ -2,6 +2,8 @@
 /api/
 /front/
 /extension/
+# Modèle public du proxy : dépôt à part (voir clone-all.sh)
+/proxy/
 # Documentation d'exploitation : dépôt privé (voir clone-all.sh)
 /exploitation/
 
