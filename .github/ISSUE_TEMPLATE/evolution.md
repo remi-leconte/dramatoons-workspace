@@ -28,7 +28,7 @@ assignees: ''
 
 ## Recette
 <!-- Les étapes à suivre sur le staging, et ce qui ne se vérifie pas à la main, avec la façon dont c'est vérifié.
-     Une case vide devant chaque ligne, cochée par le testeur quand il l'a vérifiée.
+     Une case vide devant chaque ligne, cochée seulement par la personne qui recette, quand elle l'a vérifiée.
 - [ ] <étape> -->
 
 ## Hors périmètre
