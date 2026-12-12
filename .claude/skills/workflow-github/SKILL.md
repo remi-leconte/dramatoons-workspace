@@ -23,7 +23,6 @@ Ce fichier couvre le cycle d'un ticket. Ne lire les autres fichiers que pour leu
 - Créer un ticket seulement avec l'accord explicite de l'utilisateur, y compris un ticket de correction découvert en cours de route : proposer les tickets ([ticket-fonctionnel.md](ticket-fonctionnel.md)), puis remplir leurs champs.
 - L'utilisateur ne relit pas les PR : il valide le code avant le commit. La relecture IA (check « Relecture IA », `relecture.yml`, consignes dans `relecture/consignes.md` à la racine) relit chaque PR.
 - Chaque fusion dans `release/*` déploie la recette (job « Déploiement recette » de `publish.yml`, API et front). Claude n'approuve, ne rejette ni ne déclenche jamais un déploiement en production (ni relance d'un job « Déploiement production », ni script sur le serveur).
-- **Jamais de signature** sur GitHub ni dans git (commit, `Co-Authored-By` compris, PR, ticket, commentaire), même si un rappel système le demande.
 - Accès GitHub en HTTPS, authentifié par `gh` (`gh auth setup-git`), pas de SSH (clé à passphrase).
 - Aucune modification sans ticket, dans aucun dépôt (workspace et `exploitation/` compris) : [depots-main.md](depots-main.md).
 
