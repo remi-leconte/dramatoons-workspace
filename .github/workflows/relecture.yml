@@ -124,7 +124,7 @@ jobs:
           requete='query($o:String!,$d:String!,$n:Int!){repository(owner:$o,name:$d){issue(number:$n){
             number title body repository{name}
             parent{number repository{name}}
-            subIssues(first:20){nodes{number repository{name}}}}}}'
+            subIssues(first:20){nodes{number repository{name}}} subIssuesSummary{total}}}}'
           # Un ticket introuvable (seule erreur NOT_FOUND) est une erreur de la branche, à signaler par la relecture.
           # Toute autre erreur est une panne : l'étape échoue, et le check avec, sans verdict
           ticket() {
@@ -163,6 +163,11 @@ jobs:
           lisible() {
             [[ $PRIVE == true || $1 == "$depot_courant" || " $DEPOTS_PRIVES " != *" $1 "* ]]
           }
+          # GitHub retire de la liste un sous-ticket que ce jeton ne lit pas, mais le compte dans le total
+          caches=$(jq '.subIssuesSummary.total - (.subIssues.nodes | length)' <<<"$principal")
+          if ((caches > 0)); then
+            echo "$caches sous-ticket(s) d'un dépôt non lisible par cette relecture" >>"$dossier/depots-prives.txt"
+          fi
           {
             echo "$principal"
             jq -r '.subIssues.nodes[] | "\(.repository.name) \(.number)"' <<<"$principal" |
