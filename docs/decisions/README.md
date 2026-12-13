@@ -17,9 +17,10 @@ Un choix d'architecture est un choix entre plusieurs options raisonnables qui to
 ```markdown
 # NNNN. Titre de la décision
 
-- **État** : acceptée
+- **État** : acceptée (ou `proposée`, ou `remplacée par [NNNN](NNNN-titre-court.md)`)
 - **Date** : AAAA-MM-JJ
 - **Tickets** : liens vers les tickets qui ont introduit la décision
+- **Remplace** : [NNNN](NNNN-titre-court.md) (ligne retirée si la fiche ne remplace rien)
 
 ## Contexte
 Le problème à résoudre et la situation au moment du choix.
