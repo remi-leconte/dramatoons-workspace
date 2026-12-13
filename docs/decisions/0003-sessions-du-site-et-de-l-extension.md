@@ -9,7 +9,7 @@ Le site et l'extension navigateur se connectent à la même API. À l'origine, l
 
 Dans l'extension, une clé de renouvellement copiée pouvait servir avant l'extension : l'intrus obtenait une session qui se prolongeait sans fin, et l'extension était simplement déconnectée, sans que rien ne signale le vol. La session n'avait pas de durée maximale.
 
-Le site et l'API sont servis par le même site (deux sous-domaines d'un même domaine) ; l'extension, elle, tourne dans le navigateur, hors du site.
+Le site et l'API sont servis par le même site au sens du navigateur (le domaine et un de ses sous-domaines) ; l'extension, elle, tourne dans le navigateur, hors du site.
 
 ## Critères du choix
 - Aucune clé de session lisible par un script de la page du site.

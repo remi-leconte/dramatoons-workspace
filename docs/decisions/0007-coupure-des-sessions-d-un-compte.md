@@ -38,7 +38,7 @@ Pour les sessions de l'extension laissées par des logins changés ou supprimés
 
 **Site** : le cookie « se souvenir de moi » est signé avec le mot de passe, le rôle et une valeur propre au compte, changée à chaque coupure ; une session ouverte vérifie à chaque requête que le compte n'a pas changé. Les mêmes événements coupent donc la session du site sur tous les navigateurs ; un changement de rôle la coupe aussi, pour que l'utilisateur se reconnecte avec son nouveau rôle.
 
-Un changement d'email, ou l'envoi du lien de mot de passe oublié par un administrateur, ne coupe rien.
+Un changement d'email, ou l'envoi du lien de mot de passe oublié (demandé par le lecteur ou par un administrateur), ne coupe rien : seul le choix du nouveau mot de passe coupe les sessions.
 
 ## Conséquences
 - Chaque utilisateur de l'extension a dû se reconnecter une fois, au déploiement du correctif du changement de login.
