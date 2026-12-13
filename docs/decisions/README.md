@@ -50,6 +50,8 @@ L'option retenue, et pourquoi au regard des critères.
 | [0000](0000-fiches-de-decision.md) | Tenir des fiches de décision d'architecture | acceptée |
 | [0001](0001-livraison-par-version.md) | Livraison par version, recettée avant la production | acceptée |
 | [0002](0002-relecture-ia-des-pr.md) | Relecture IA de chaque pull request dans GitHub Actions | acceptée |
+| [0003](0003-sessions-du-site-et-de-l-extension.md) | Session du site par cookie protégé, session de l'extension par jetons renouvelés | acceptée |
+| [0004](0004-limite-des-tentatives-de-connexion.md) | Limite des tentatives de connexion, commune au site et à l'extension | acceptée |
+| [0005](0005-recette-reservee-aux-appareils-autorises.md) | Recette réservée aux appareils autorisés par VPN, plutôt que protégée par mot de passe | acceptée |
 | [0006](0006-depots-et-workspace-commun.md) | Un dépôt par partie, et un workspace commun | acceptée |
-
-Les numéros 0003 à 0005 sont réservés aux fiches sur la sécurité (session, tentatives de connexion, accès à la recette).
+| [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | acceptée |
