@@ -21,6 +21,10 @@ Pour couper les sessions de l'extension :
 - La révocation du bundle de jetons de renouvellement (Gesdinet) : suppression des clés de renouvellement du compte, et marque de coupure qui fait refuser les jetons d'accès émis avant elle.
 - Autres mécanismes : non documentée.
 
+Pour couper les sessions du site :
+- Cookie « se souvenir de moi » de Symfony, signé avec des propriétés du compte (mot de passe, rôle, valeur propre au compte changée à chaque coupure), et contrôle du compte à chaque requête d'une session ouverte.
+- Autres mécanismes : non documentée.
+
 Pour ranger les marques de coupure :
 - Dans le cache Redis.
 - En base de données.
@@ -48,7 +52,14 @@ Un changement d'email, ou l'envoi du lien de mot de passe oublié par un adminis
 - Avantage : outil standard, qui coupe à la fois les clés de renouvellement et les jetons d'accès déjà émis.
 - Inconvénient : rattachée au login, elle doit viser l'ancien login lors d'un changement.
 
-### Autres mécanismes
+### Autres mécanismes pour l'extension
+- Non documentée.
+
+### Cookie signé et contrôle du compte à chaque requête
+- Avantage : outils standard de Symfony, sans stockage de plus ; une coupure vaut pour tous les navigateurs à la fois.
+- Inconvénient : un cookie ne se révoque pas un par un ; une copie faite avant une déconnexion reste valable jusqu'à son expiration, sauf nouveau mot de passe ([0003](0003-sessions-du-site-et-de-l-extension.md)).
+
+### Autres mécanismes pour le site
 - Non documentée.
 
 ### Marques dans Redis

@@ -21,6 +21,10 @@ L'API est derrière deux serveurs intermédiaires (le proxy du serveur, puis le 
 - Limite de Symfony avec un compteur partagé par les deux connexions, selon la méthode documentée par Symfony (limiteur personnalisé).
 - Autres protections (verrouillage du compte, CAPTCHA) : non documentée.
 
+Pour lire l'adresse réelle du lecteur derrière le proxy du serveur :
+- Lecture par le serveur web de l'API, à l'entrée, dans l'en-tête ajouté par le proxy.
+- Autres façons : non documentée.
+
 ## Décision
 La limite de Symfony, avec un seul compteur partagé par la connexion du site et celle de l'extension. Elle compte les échecs sur un même login depuis une même adresse, et les échecs depuis une même adresse tous logins confondus. Au-delà de l'un ou l'autre seuil, les essais suivants sont refusés, même avec le bon mot de passe, et le blocage se lève seul au bout d'un court délai ; aucun compte n'est verrouillé. Le refus a sa propre réponse (trop de requêtes, avec le délai d'attente), que le site et l'extension traduisent par le même message.
 
@@ -49,4 +53,11 @@ L'adresse du lecteur est lue à l'entrée de l'API, par son serveur web, dans l'
 - Inconvénient : un limiteur à déclarer soi-même, et deux pare-feux dédiés pour ne pas limiter les sessions ouvertes.
 
 ### Autres protections
+- Non documentée.
+
+### Lecture de l'adresse par le serveur web de l'API
+- Avantage : corrige à la fois la limite générale du nombre de requêtes et celle des connexions ; Symfony reçoit directement la bonne adresse, sans réglage de plus.
+- Inconvénient : dépend du proxy du serveur, qui doit ajouter l'en-tête attendu ; ne se vérifie pas par les tests automatiques de l'API, seulement en recette.
+
+### Autres façons de lire l'adresse
 - Non documentée.
