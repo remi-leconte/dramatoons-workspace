@@ -57,7 +57,7 @@ Un changement d'email, ou l'envoi du lien de mot de passe oublié par un adminis
 
 ### Cookie signé et contrôle du compte à chaque requête
 - Avantage : outils standard de Symfony, sans stockage de plus ; une coupure vaut pour tous les navigateurs à la fois.
-- Inconvénient : un cookie ne se révoque pas un par un ; une copie faite avant une déconnexion reste valable jusqu'à son expiration, sauf nouveau mot de passe ([0003](0003-sessions-du-site-et-de-l-extension.md)).
+- Inconvénient : un cookie ne se révoque pas un par un ; une copie reste utilisable après la déconnexion, sans durée maximale tant qu'elle sert, jusqu'à l'une des coupures de cette fiche ([0003](0003-sessions-du-site-et-de-l-extension.md)).
 
 ### Autres mécanismes pour le site
 - Non documentée.

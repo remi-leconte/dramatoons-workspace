@@ -43,9 +43,9 @@ Le contrôle d'origine de Symfony exige que la page ait la même origine que l'A
 - Le site ne garde plus rien dans le stockage du navigateur ; il lit l'utilisateur connecté auprès de l'API à chaque chargement. Chaque lecteur a dû se reconnecter une fois, à la mise en production.
 - L'API a deux façons d'authentifier, chacune avec sa connexion : la session pour le site, les jetons pour l'extension ; une requête qui porte un jeton est traitée comme venant de l'extension.
 - En développement, le site et l'API doivent partager le même nom d'hôte, sinon le navigateur n'envoie pas le cookie.
-- Un cookie « se souvenir de moi » copié avant une déconnexion (seulement possible par un logiciel installé sur l'ordinateur : la page ne le lit pas) reste valable jusqu'à son expiration ; un nouveau mot de passe l'annule ([0007](0007-coupure-des-sessions-d-un-compte.md)).
+- Un cookie « se souvenir de moi » copié (seulement possible par un logiciel installé sur l'ordinateur : la page ne le lit pas) reste utilisable après la déconnexion du lecteur, et sans durée maximale tant que celui qui l'a copié s'en sert, puisque chaque usage le prolonge. Seule une coupure de toutes les sessions du compte y met fin : nouveau mot de passe, désactivation, changement de login ou de rôle, suppression du compte ([0007](0007-coupure-des-sessions-d-un-compte.md)).
 - Pendant qu'une faille serait active dans la page, un script pourrait encore agir au nom du lecteur sur cette page, sans pouvoir emporter sa session.
-- Une clé de l'extension copiée alors que le lecteur n'utilise plus l'extension n'est jamais repérée : seule la durée maximale de la session, ou un nouveau mot de passe, y met fin.
+- Une clé de l'extension copiée alors que le lecteur n'utilise plus l'extension n'est jamais repérée : seule la durée maximale de la session, ou une coupure de toutes les sessions du compte ([0007](0007-coupure-des-sessions-d-un-compte.md)), y met fin.
 - Une coupure de réseau au moment précis d'un renouvellement de l'extension est vue comme une copie : l'extension est déconnectée et le journal la note.
 - Le repérage d'une copie n'est fiable que si l'extension renouvelle en un seul endroit, sans renouvellements simultanés : c'est le cas, et cela doit le rester.
 

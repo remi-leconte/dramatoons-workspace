@@ -10,7 +10,7 @@ La recette ([0001](0001-livraison-par-version.md)) fait tourner la version en co
 ## Critères du choix
 - La recette est invisible depuis Internet, couvertures comprises.
 - Rien à deviner : l'accès ne repose pas sur un mot de passe commun.
-- Un appareil perdu ou volé se retire seul, sans changer l'accès des autres.
+- Un appareil perdu ou volé se retire à lui seul, sans changer l'accès des autres.
 - La production et le reste de la navigation des testeurs ne changent pas.
 - Application gratuite, sur PC comme sur téléphone.
 
