@@ -30,7 +30,7 @@ Le fonctionnement détaillé est dans le skill `ci-livraison` (`relecture-ia.md`
 ## Conséquences
 - Une PR ne se fusionne qu'avec un check de relecture vert.
 - Les PR d'un ticket s'ouvrent en brouillon puis passent prêtes ensemble, pour que chaque relecture lise les PR liées.
-- Une modification du relecteur vaut, dès sa fusion, pour tous les dépôts ; elle n'est jamais relue avec les consignes qu'elle modifie.
+- Une modification du relecteur vaut, dès sa fusion, pour tous les dépôts ; elle n'est jamais relue avec les consignes qu'elle modifie, mais une PR qui modifie le workflow de relecture est relue par sa propre version de ce workflow : la relecture bloque tout affaiblissement, sauf s'il est demandé par le ticket.
 - Chaque tour consomme le quota de l'abonnement : la taille des tickets et le nombre de relances comptent.
 - Les remarques mineures ne bloquent plus indéfiniment, au prix de petites imperfections laissées passer après 2 tours.
 
@@ -41,7 +41,7 @@ Le fonctionnement détaillé est dans le skill `ci-livraison` (`relecture-ia.md`
 
 ### Relecture dans GitHub Actions
 - Avantage : check obligatoire, relecteur en lecture seule, configuration de la PR non chargée, remarques publiées sur la PR.
-- Inconvénient : workflow à maintenir ; un tour par push, chacun sur le quota de l'abonnement.
+- Inconvénient : workflow à maintenir ; un tour par push, chacun sur le quota de l'abonnement ; GitHub exécute le workflow de relecture de la PR elle-même, donc une PR qui le modifie change sa propre relecture (les consignes demandent de bloquer tout affaiblissement du relecteur).
 
 ### Relecture par le développeur
 - Non documentée.
