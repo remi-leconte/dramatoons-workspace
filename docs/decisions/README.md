@@ -1,0 +1,55 @@
+# Fiches de décision d'architecture
+
+Chaque fiche garde la trace d'un choix d'architecture du projet : pourquoi il a été fait, quelles options ont été écartées, et ce qu'il entraîne. Le format suit [MADR](https://adr.github.io/madr/) (Markdown Architecture Decision Records), en français.
+
+## Quand écrire une fiche
+Un choix d'architecture est un choix entre plusieurs options raisonnables qui touche plusieurs parties du projet, la sécurité, les données ou la livraison, ou qui serait coûteux à défaire. Le ticket qui fait un tel choix ajoute sa fiche ; un ticket qui n'en fait pas n'en ajoute pas.
+
+## Règles
+- Une fiche par décision, dans ce dossier, nommée `NNNN-titre-court.md` : numéro à quatre chiffres, jamais réutilisé, puis le titre en minuscules, séparé par des tirets.
+- **État** : `proposée` (encore en discussion), `acceptée`, ou `remplacée par NNNN`. Une fiche écrite dans un ticket validé est `acceptée`.
+- Une fiche acceptée ne se réécrit pas. Quand une décision change, une nouvelle fiche la remplace et renvoie à l'ancienne ; l'ancienne ne change que d'état, avec le lien vers la nouvelle. Seule une fiche `proposée` se modifie.
+- **Date** : celle de la décision. Pour une décision prise avant ce dossier, la date d'origine, et le renvoi au ticket qui l'a introduite quand il existe.
+- **Options** : une option écartée dont on ne retrouve pas la trace est notée « non documentée », jamais reconstituée après coup.
+- Ce dossier est public : aucune information sur le serveur réel (adresse, port, nom de dossier ou de compte), aucun réglage de sécurité précis (durée, seuil, restriction), aucun secret. Une fiche dit le principe d'un choix, pas son dispositif.
+
+## Trame
+```markdown
+# NNNN. Titre de la décision
+
+- **État** : acceptée (ou `proposée`, ou `remplacée par [NNNN](NNNN-titre-court.md)`)
+- **Date** : AAAA-MM-JJ
+- **Tickets** : liens vers les tickets qui ont introduit la décision
+- **Remplace** : [NNNN](NNNN-titre-court.md) (ligne retirée si la fiche ne remplace rien)
+
+## Contexte
+Le problème à résoudre et la situation au moment du choix.
+
+## Critères du choix
+- Ce qui comptait pour décider.
+
+## Options étudiées
+- Option A
+- Option B (ou « non documentée »)
+
+## Décision
+L'option retenue, et pourquoi au regard des critères.
+
+## Conséquences
+- Ce que le choix entraîne, en bien comme en contraintes.
+
+## Avantages et inconvénients des options
+### Option A
+- Avantage : …
+- Inconvénient : …
+```
+
+## Fiches
+| N° | Décision | État |
+| --- | --- | --- |
+| [0000](0000-fiches-de-decision.md) | Tenir des fiches de décision d'architecture | acceptée |
+| [0001](0001-livraison-par-version.md) | Livraison par version, recettée avant la production | acceptée |
+| [0002](0002-relecture-ia-des-pr.md) | Relecture IA de chaque pull request dans GitHub Actions | acceptée |
+| [0006](0006-depots-et-workspace-commun.md) | Un dépôt par partie, et un workspace commun | acceptée |
+
+Les numéros 0003 à 0005 sont réservés aux fiches sur la sécurité (session, tentatives de connexion, accès à la recette).
