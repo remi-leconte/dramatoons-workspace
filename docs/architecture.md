@@ -42,7 +42,7 @@ flowchart TB
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
     dramatoons -->|"vérification de l'email,<br/>mot de passe oublié"| emails
     dev -->|"tickets, code, validation"| github
-    github -->|"livre les nouvelles versions"| dramatoons
+    github -->|"livre le site et l'API"| dramatoons
 
     classDef personne fill:#08427b,color:#fff,stroke:#052e56
     classDef systeme fill:#1168bd,color:#fff,stroke:#0b4884
@@ -52,7 +52,7 @@ flowchart TB
     class plateformes,emails,github externe
 ```
 
-Légende : bleu foncé, les personnes ; bleu, Dramatoons ; gris, les systèmes extérieurs ; en pointillé, ce qui ne passe pas par l'API.
+Légende : bleu foncé, les personnes ; bleu, Dramatoons ; gris, les systèmes extérieurs ; en pointillé, ce qui ne passe par aucun serveur de Dramatoons.
 
 L'extension ne transmet rien des pages visitées : elle reçoit la liste des webtoons suivis et fait la comparaison dans le navigateur (skill `regles-metier`, `extension.md`).
 
