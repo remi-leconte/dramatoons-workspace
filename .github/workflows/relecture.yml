@@ -1,7 +1,7 @@
 name: Relecture
 
 # Relecteur IA commun des dépôts du projet : check rouge à toute remarque bloquante, et aux remarques mineures pendant
-# 2 tours ; remarques publiées en commentaire.
+# 2 relectures ; remarques publiées en commentaire.
 # La relecture ne fusionne rien (fusion des PR d'un ticket : skill workflow-github)
 on:
   # Les PR du workspace lui-même
