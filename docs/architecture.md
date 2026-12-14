@@ -191,7 +191,7 @@ flowchart LR
     approbation --> prod["Production<br/>déployée"]
 ```
 
-- **Pull request** : chaque dépôt touché par un ticket a la sienne ; vérifications, tests et construction de l'image doivent passer, et la relecture IA relit toutes les pull requests liées du ticket ensemble ([0002](decisions/0002-relecture-ia-des-pr.md)). Les règles de protection des branches empêchent de fusionner sans ces contrôles.
+- **Pull request** : chaque dépôt touché par un ticket a la sienne, et la relecture IA relit toutes les pull requests liées du ticket ensemble ([0002](decisions/0002-relecture-ia-des-pr.md)). Dans l'API et le front, les vérifications, les tests et la construction de l'image doivent aussi passer ; dans l'extension, les vérifications et les tests. Dans les dépôts publics, les règles de protection des branches empêchent de fusionner sans ces contrôles.
 - **Recette** : chaque fusion dans la release publie une image dans le registre de GitHub et la déploie en recette.
 - **Production** : la fusion de la release dans `main` étiquette l'image déjà recettée, sans la reconstruire, puis attend l'approbation du développeur. L'API passe avant le front, et sa base est sauvegardée juste avant son déploiement.
 - **Retour arrière** : on redéploie une image déjà publiée, celle d'une fusion précédente en recette ou de la version précédente en production ; une base abîmée se restaure depuis la sauvegarde faite avant le déploiement.
@@ -214,13 +214,13 @@ Deux façons de se connecter, une par client ([0003](decisions/0003-sessions-du-
 Un nouveau mot de passe, une désactivation, un changement de login ou de rôle et la suppression du compte coupent toutes les sessions du compte, sur le site comme dans l'extension ([0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
 
 ### Tentatives de connexion
-Les échecs de connexion sont limités, par compte et par adresse, avec un compteur commun au site et à l'extension ; le blocage se lève seul et aucun compte n'est verrouillé. L'adresse du visiteur est celle que transmet le proxy, seul intermédiaire de confiance ([0004](decisions/0004-limite-des-tentatives-de-connexion.md)).
+Les échecs de connexion sont comptés sur un même compte depuis une même adresse, et depuis une même adresse tous comptes confondus, avec une limite commune au site et à l'extension ; le blocage se lève seul et aucun compte n'est verrouillé. L'adresse du visiteur est celle que transmet le proxy, seul intermédiaire de confiance ([0004](decisions/0004-limite-des-tentatives-de-connexion.md)).
 
 ### Échanges et chiffrement
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base, le cache et les couvertures ne sont joignables que par l'API, sur un réseau interne à Docker. La recette n'est pas joignable depuis Internet ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)).
 
 ### Secrets
-Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur ne sont que sur le serveur, ceux des workflows dans les environnements protégés de GitHub, réservés aux branches qui déploient, et tous sont rangés dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
+Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret n'est rangé qu'à un seul endroit : ce qui se régénère n'est pas conservé ailleurs, le reste est dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
 
 ### Données
 MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API.
