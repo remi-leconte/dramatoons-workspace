@@ -11,7 +11,7 @@ Ce fichier couvre la CI, la publication et le déploiement en recette, la livrai
 
 | Sujet | Fichier |
 | --- | --- |
-| Relecture IA (`relecture.yml`, relecteur commun, verdict et compteur de tours) | [relecture-ia.md](relecture-ia.md) |
+| Relecture IA (`relecture.yml`, relecteur commun, verdict et compteur des relectures bloquées par des mineures) | [relecture-ia.md](relecture-ia.md) |
 | Configuration des serveurs (`.env.local`, `.env.image`, variables de l'API et du front) | [serveurs.md](serveurs.md) |
 | Retour arrière, en recette ou en production | [retour-arriere.md](retour-arriere.md) |
 | Livraison de l'extension | [extension.md](extension.md) |
