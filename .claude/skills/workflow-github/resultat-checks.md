@@ -18,6 +18,9 @@ La relecture bloque sur toute remarque bloquante, et sur les mineures pendant 2 
 
 1. **<sujet> (mineure)**
    - …
+
+**Extension (#<n>) : relecture validée ; prochaines relectures bloquées par des mineures seules : 2**
+- Relecture 1 (actuelle) : 0 bloquante, 0 mineure
 ```
 Le nombre du titre est celui de la dernière ligne du commentaire de la relecture : les relectures à venir où des mineures seules bloquent encore, jamais celles déjà faites. Au-dessus de 0, une relecture à mineures seules sera rouge et le fera baisser de 1 : le compte rendu n'annonce pas qu'elle passera. À 0, il le dit : la relecture suivante passera avec des mineures seules. Une bloquante le remet à 2 ; une relecture sans remarque ne le change pas. Un run de relecture relancé compte une relecture de plus ; une relecture au commentaire non publié ne compte pas. Le compte rendu ne prédit rien d'autre.
 Historique : un commentaire `relecture-ia gravite` par relecture sur la PR, plus une relecture au commentaire non publié (journal du run).
