@@ -111,7 +111,7 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | --- | --- | --- |
 | Site | Application d'une seule page : catalogue, fiche d'un webtoon, bibliothèque, compte, administration. Il lit l'adresse de l'API au démarrage, pour que la même image serve la recette et la production. | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) |
 | Extension | Surligne les webtoons suivis dans les pages visitées ; seul son arrière-plan appelle l'API. | [dramatoons-browser-extension](https://github.com/remi-leconte/dramatoons-browser-extension) |
-| API | API REST : webtoons, suivis, comptes et rôles. Toutes les règles de droits et de visibilité y sont contrôlées ; ceux du site ne servent qu'à l'affichage. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
+| API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
 | worker | Même image que l'API, exécute les tâches planifiées (nettoyage des sessions expirées de l'extension). | dramatoons-api |
 | MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. | dramatoons-api |
 | Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, état des tâches planifiées : tout ce qui peut se perdre sans perte de données. | dramatoons-api |
@@ -193,8 +193,8 @@ flowchart LR
 
 - **Pull request** : chaque dépôt touché par un ticket a la sienne, et la relecture IA relit toutes les pull requests liées du ticket ensemble ([0002](decisions/0002-relecture-ia-des-pr.md)). Dans l'API et le front, les vérifications, les tests et la construction de l'image doivent aussi passer ; dans l'extension, les vérifications et les tests. Dans les dépôts publics, les règles de protection des branches empêchent de fusionner sans ces contrôles.
 - **Recette** : chaque fusion dans la release publie une image dans le registre de GitHub et la déploie en recette.
-- **Production** : la fusion de la release dans `main` étiquette l'image déjà recettée, sans la reconstruire, puis attend l'approbation du développeur. L'API passe avant le front, et sa base est sauvegardée juste avant son déploiement.
-- **Retour arrière** : on redéploie une image déjà publiée, celle d'une fusion précédente en recette ou de la version précédente en production ; une base abîmée se restaure depuis la sauvegarde faite avant le déploiement.
+- **Production** : la fusion de la release dans `main` étiquette l'image déjà recettée, sans la reconstruire, puis attend l'approbation du développeur. L'API est approuvée avant le front, et sa base est sauvegardée juste avant son déploiement.
+- **Retour arrière** : on redéploie une image déjà publiée, celle d'une fusion précédente en recette ou de la version précédente en production. En production, une base abîmée se restaure depuis la sauvegarde faite avant le déploiement de l'API ; la recette n'a pas de sauvegarde automatique (cas des migrations : skill `ci-livraison`, `retour-arriere.md`).
 - **Extension, workspace, exploitation et modèle du proxy** : pas de recette automatique : la recette se fait sur `main`. L'extension est construite par l'intégration continue, puis envoyée à la main sur le store de Mozilla ; sur les navigateurs Chromium, le lecteur installe lui-même le fichier publié.
 
 Détail des workflows, des droits et du retour arrière : skill [`ci-livraison`](../.claude/skills/ci-livraison/SKILL.md). Cycle d'un ticket : skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md).
@@ -202,28 +202,28 @@ Détail des workflows, des droits et du retour arrière : skill [`ci-livraison`]
 ## 7. Concepts transverses
 
 ### Comptes et rôles
-Trois rôles hiérarchiques : lecteur, modérateur, administrateur. Un compte désactivé ne peut plus se connecter ; l'email se vérifie par un lien envoyé au lecteur. Un webtoon créé n'est visible que de son créateur jusqu'à sa publication par un modérateur ; un visiteur non connecté ne voit aucun webtoon. Règles complètes : skill [`regles-metier`](../.claude/skills/regles-metier/).
+Trois rôles hiérarchiques : lecteur, modérateur, administrateur. Un compte désactivé ne peut plus se connecter ; l'email se vérifie par un lien envoyé au lecteur. Un webtoon créé par un lecteur n'est pas publié : seuls les modérateurs et les administrateurs publient ou dépublient un webtoon. Un webtoon non publié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs et administrateurs dans l'administration ; un visiteur non connecté ne voit aucun webtoon. Règles complètes : skill [`regles-metier`](../.claude/skills/regles-metier/).
 
-Les droits sont contrôlés par l'API, opération par opération : le site et l'extension n'affichent que ce qu'elle leur renvoie.
+L'API contrôle les droits de chaque opération : le site et l'extension n'affichent que ce qu'elle leur renvoie, et le site ne peut que restreindre davantage (hors de l'administration, un modérateur y agit comme un lecteur, sauf pour publier).
 
 ### Sessions
 Deux façons de se connecter, une par client ([0003](decisions/0003-sessions-du-site-et-de-l-extension.md)) :
 - **le site** : un cookie de session que les scripts de la page ne lisent pas, envoyé seulement au même site, et un contrôle de l'origine des requêtes qui modifient ;
 - **l'extension** : un jeton d'accès de courte durée et une clé de renouvellement à usage unique, gardés dans le stockage propre à l'extension ; une clé réutilisée est le signe d'une copie et coupe la session.
 
-Un nouveau mot de passe, une désactivation, un changement de login ou de rôle et la suppression du compte coupent toutes les sessions du compte, sur le site comme dans l'extension ([0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
+Un nouveau mot de passe, une désactivation, un changement de login et la suppression du compte coupent toutes les sessions du compte, sur le site comme dans l'extension. Un changement de rôle ne coupe que les sessions du site ; dans l'extension, le nouveau rôle s'applique aussitôt, l'API le relisant à chaque requête ([0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
 
 ### Tentatives de connexion
 Les échecs de connexion sont comptés sur un même compte depuis une même adresse, et depuis une même adresse tous comptes confondus, avec une limite commune au site et à l'extension ; le blocage se lève seul et aucun compte n'est verrouillé. L'adresse du visiteur est celle que transmet le proxy, seul intermédiaire de confiance ([0004](decisions/0004-limite-des-tentatives-de-connexion.md)).
 
 ### Échanges et chiffrement
-Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base, le cache et les couvertures ne sont joignables que par l'API, sur un réseau interne à Docker. La recette n'est pas joignable depuis Internet ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)).
+Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. La recette n'est pas joignable depuis Internet ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)).
 
 ### Secrets
 Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret n'est rangé qu'à un seul endroit : ce qui se régénère n'est pas conservé ailleurs, le reste est dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
 
 ### Données
-MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API.
+MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API en recette et en production.
 
 ### Sauvegardes et reprise
 La base de production est sauvegardée automatiquement avant chaque mise en production de l'API. Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
