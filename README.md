@@ -58,4 +58,4 @@ cd dramatoons
 ./clone-all.sh
 ```
 
-Lancer ensuite Claude Code à la racine : il lit le `CLAUDE.md`, les skills et les agents, puis le `CLAUDE.md` du dépôt sur lequel il travaille. Le démarrage de l'API et du front est décrit dans leurs dépôts respectifs.
+Lancer ensuite Claude Code à la racine : il lit le `CLAUDE.md`, les skills et les agents, puis le `CLAUDE.md` du dépôt sur lequel il travaille, et ses règles `.claude/rules/` quand il lit un fichier qu'elles visent. Le démarrage de l'API et du front est décrit dans leurs dépôts respectifs.
