@@ -168,7 +168,7 @@ Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur
 | Images | construites sur le poste, code monté | publiées par l'intégration continue | l'image recettée, réétiquetée |
 | Accès | le poste seulement | appareils autorisés par le VPN ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)) | tout Internet |
 | Données | données de test, recréées à la demande | données de test | données réelles |
-| Version | la branche en cours | la dernière fusion de la release en cours | la dernière version livrée |
+| Version | la branche en cours | la dernière fusion de la release en recette : la release en cours, ou celle d'un hotfix pendant sa recette ([0001](decisions/0001-livraison-par-version.md)) | la dernière version livrée |
 
 La recette et la production ont chacune leurs conteneurs, leur base, leur cache et leurs couvertures : rien n'est partagé entre elles, sauf le proxy. Le serveur ne contient pas le code : il ne garde que les réglages et les fichiers nécessaires au lancement des images. Son organisation réelle (comptes, dossiers, réglages) est décrite dans la documentation d'exploitation, privée.
 
@@ -194,7 +194,7 @@ flowchart LR
 - **Pull request** : chaque dépôt touché par un ticket a la sienne, et la relecture IA relit toutes les pull requests liées du ticket ensemble ([0002](decisions/0002-relecture-ia-des-pr.md)). Dans l'API et le front, les vérifications, les tests et la construction de l'image doivent aussi passer ; dans l'extension, les vérifications et les tests. Dans les dépôts publics, les règles de protection des branches empêchent de fusionner sans ces contrôles.
 - **Recette** : chaque fusion dans la release publie une image dans le registre de GitHub et la déploie en recette.
 - **Production** : la fusion de la release dans `main` étiquette l'image déjà recettée, sans la reconstruire, puis attend l'approbation du développeur. L'API est approuvée avant le front, et sa base est sauvegardée juste avant son déploiement.
-- **Retour arrière** : on redéploie une image déjà publiée, celle d'une fusion précédente en recette ou de la version précédente en production. En production, une base abîmée se restaure depuis la sauvegarde faite avant le déploiement de l'API ; la base de recette n'est pas sauvegardée automatiquement : elle l'est à la main avant la fusion de toute migration irréversible, et un retour arrière restaure cette sauvegarde (skill `ci-livraison`, `retour-arriere.md`).
+- **Retour arrière** : on redéploie une image déjà publiée, celle d'une fusion précédente en recette ou de la version précédente en production. En production, une base abîmée se restaure depuis la sauvegarde faite avant le déploiement de l'API ; la base de recette n'est pas sauvegardée automatiquement : elle l'est à la main avant la fusion de toute migration irréversible, et un retour arrière qui annule cette migration restaure cette sauvegarde (skill `ci-livraison`, `retour-arriere.md`).
 - **Extension, workspace, exploitation et modèle du proxy** : pas de recette automatique : la recette se fait sur `main`. L'extension est construite par l'intégration continue, puis envoyée à la main sur le store de Mozilla ; sur les navigateurs Chromium, le lecteur installe lui-même le fichier publié.
 
 Détail des workflows, des droits et du retour arrière : skill [`ci-livraison`](../.claude/skills/ci-livraison/SKILL.md). Cycle d'un ticket : skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md).
