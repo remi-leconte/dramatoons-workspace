@@ -25,6 +25,7 @@ Tout tourne dans Docker, en développement comme en production.
 | [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension |
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
+| [`docs/architecture.md`](docs/architecture.md) | Dossier d'architecture technique : vue d'ensemble des parties du projet, de leurs échanges, des environnements, de la livraison et de la sécurité |
 | [`docs/decisions/`](docs/decisions/) | Fiches de décision d'architecture : pourquoi chaque choix a été fait, et les options écartées |
 | [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans chaque dépôt du projet |
 | [`.github/workflows/relecture.yml`](.github/workflows/relecture.yml) | Relecteur IA commun : relit les pull requests de ce dépôt, et celles des autres dépôts, qui l'appellent |
