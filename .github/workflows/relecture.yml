@@ -236,6 +236,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Sans jeton fourni, l'action en demande un à son application GitHub (OIDC) : celui du job suffit, en lecture seule
           github_token: ${{ github.token }}
+          # Avec un abonnement, le cache est écrit pour une heure, plus cher : une relecture dure quelques minutes, sans pause
+          settings: '{"promptCacheTtl":"5m"}'
           prompt: |
             Tu relis la PR #${{ github.event.pull_request.number }} du dépôt ${{ github.repository }}.
             Lis d'abord `_workspace/relecture/consignes.md` et applique-les à la lettre.
@@ -252,6 +254,17 @@ jobs:
             --tools "Read,Glob,Grep"
             --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch"
             --json-schema '{"type":"object","required":["resume","remarques"],"properties":{"resume":{"type":"string"},"remarques":{"type":"array","items":{"type":"object","required":["pr","emplacement","gravite","probleme","correction"],"properties":{"pr":{"type":"string"},"emplacement":{"type":"string"},"gravite":{"enum":["bloquante","mineure"]},"probleme":{"type":"string"},"correction":{"type":"string"}}}}}}'
+
+      # L'action n'affiche que le prix total. Son fichier contient aussi toute la conversation : n'en sortir que des nombres
+      - name: Consommation
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        # Une simple mesure : elle ne doit jamais changer le résultat du check
+        continue-on-error: true
+        env:
+          EXECUTION: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -r '.[] | select(.type == "result") | .modelUsage | to_entries[]
+            | "\(.key) : cache écrit 5 min \(.value.cacheCreationEphemeral5mInputTokens // "?"), 1 h \(.value.cacheCreationEphemeral1hInputTokens // "?"), cache lu \(.value.cacheReadInputTokens), hors cache \(.value.inputTokens), sortie \(.value.outputTokens) tokens ; \(.value.costUSD) $"' "$EXECUTION"
 
       - id: verdict
         name: Verdict
