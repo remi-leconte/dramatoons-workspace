@@ -255,7 +255,8 @@ jobs:
             --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch"
             --json-schema '{"type":"object","required":["resume","remarques"],"properties":{"resume":{"type":"string"},"remarques":{"type":"array","items":{"type":"object","required":["pr","emplacement","gravite","probleme","correction"],"properties":{"pr":{"type":"string"},"emplacement":{"type":"string"},"gravite":{"enum":["bloquante","mineure"]},"probleme":{"type":"string"},"correction":{"type":"string"}}}}}}'
 
-      # L'action n'affiche que le prix total. Son fichier contient aussi toute la conversation : n'en sortir que des nombres
+      # L'action n'affiche que le prix total. Son fichier contient aussi toute la conversation : n'en sortir que des nombres.
+      # Claude Code documente la répartition 5 min / 1 h comme facultative : « ? » si elle manque, le total reste affiché
       - name: Consommation
         if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
         # Une simple mesure : elle ne doit jamais changer le résultat du check
@@ -264,7 +265,7 @@ jobs:
           EXECUTION: ${{ steps.claude.outputs.execution_file }}
         run: |
           jq -r '.[] | select(.type == "result") | .modelUsage | to_entries[]
-            | "\(.key) : cache écrit 5 min \(.value.cacheCreationEphemeral5mInputTokens // "?"), 1 h \(.value.cacheCreationEphemeral1hInputTokens // "?"), cache lu \(.value.cacheReadInputTokens), hors cache \(.value.inputTokens), sortie \(.value.outputTokens) tokens ; \(.value.costUSD) $"' "$EXECUTION"
+            | "\(.key) : cache écrit \(.value.cacheCreationInputTokens) (5 min \(.value.cacheCreationEphemeral5mInputTokens // "?"), 1 h \(.value.cacheCreationEphemeral1hInputTokens // "?")), cache lu \(.value.cacheReadInputTokens), hors cache \(.value.inputTokens), sortie \(.value.outputTokens) tokens ; \(.value.costUSD) $"' "$EXECUTION"
 
       - id: verdict
         name: Verdict
