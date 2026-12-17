@@ -1,6 +1,6 @@
 # Ticket fonctionnel
 
-Tout ticket a un ticket fonctionnel, même un ticket purement technique (CI, refactor, infra, hotfix) : il y a presque toujours quelque chose à recetter. Il dit ce qu'on fait, pourquoi, où, et ce qu'il faudra recetter, sans entrer dans le code. Ses sous-tickets sont les tickets techniques, un par dépôt touché (API, front, extension, workspace, exploitation, modèle du proxy), tous au même niveau ; quand le ticket modifie le workspace, son sous-ticket dans le workspace porte la PR ([depots-main.md](depots-main.md)).
+Tout ticket a un ticket fonctionnel, même un ticket purement technique (CI, refactor, infra, hotfix) : il y a presque toujours quelque chose à recetter. Il dit ce qu'on fait, pourquoi, où, et ce qu'il faudra recetter, sans entrer dans le code. Ses sous-tickets sont les tickets techniques, un par dépôt touché (API, front, extension, workspace, exploitation, modèle du proxy), tous au même niveau ; quand le ticket modifie le workspace, son sous-ticket dans le workspace, distinct du ticket fonctionnel, porte la branche, les commits et la PR.
 
 ## Création
 - Dans `dramatoons-workspace`, à partir d'un modèle de `.github/ISSUE_TEMPLATE/` : `evolution.md` (nouveau besoin, changement, ticket technique) ou `anomalie.md` (problème constaté). Claude suit le modèle et crée le ticket avec `gh issue create -R remi-leconte/dramatoons-workspace --title … --body-file …`.
@@ -46,17 +46,10 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 - **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne éventuelle dans `pr-liees-manquantes.txt` n'est pas une remarque (`relecture/consignes.md`).
 
 ## Statuts
-Aucun workflow ne touche le ticket fonctionnel : Claude le fait avancer à la main, au même moment que ses tickets techniques. Il n'est jamais plus avancé que le moins avancé d'entre eux, sauf pour la recette, qui se fait sur lui.
-
-| Moment | Ticket fonctionnel | Tickets techniques |
-| --- | --- | --- |
-| Création | `Backlog` (Claude) | `Backlog` (Claude) |
-| Début du développement | `In Progress`, attribué à `remi-leconte` (Claude) | idem (Claude) |
-| PR ouvertes / check rouge | `In Review` / `In Progress`, ou `Rework` s'il est déjà passé par la recette (Claude) | idem (Claude) |
-| Tous les tickets techniques en `In QA` (après le déploiement de la recette, ou la fusion pour l'extension, le workspace, l'exploitation et le modèle du proxy) | `In QA` (Claude, quand il a vérifié les tickets techniques) | `In QA` (workflow ; Claude pour l'extension, le workspace, l'exploitation et le modèle du proxy) |
-| Recette réussie | `Ready to Deploy` (l'utilisateur) | `Ready to Deploy` (Claude, dès qu'il le voit et au plus tard à « je valide la recette ») : le job de production ne passe en `Done` que les tickets dans ce statut ; pour le workspace, l'exploitation et le modèle du proxy, `Done` directement ([depots-main.md](depots-main.md)) |
-| Recette échouée | `Rework` (l'utilisateur) | `Rework` pour ceux à reprendre (Claude, après en avoir discuté) |
-| Mise en production | `Done` (Claude, quand tous ses tickets techniques le sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production) | `Done` (workflow ; Claude pour l'extension, à sa publication ; pour le workspace, l'exploitation et le modèle du proxy, dès la recette réussie : [depots-main.md](depots-main.md)) |
+Le ticket fonctionnel suit les mêmes statuts que ses tickets techniques ([SKILL.md](SKILL.md), « Statuts des tickets » ; différences de l'extension : [extension.md](extension.md) ; du workspace, de l'exploitation et du modèle du proxy : [depots-main.md](depots-main.md)). Aucun workflow ne le touche : Claude le fait avancer à la main, au même moment qu'eux. Il n'est jamais plus avancé que le moins avancé d'entre eux, sauf pour la recette, qui se fait sur lui :
+- `In QA` : posé par Claude, quand il a vérifié que tous ses tickets techniques y sont ;
+- `Ready to Deploy` ou `Rework` : posé par l'utilisateur, selon le résultat de la recette (seul le `Rework` dû à un check rouge, sur un ticket déjà passé par la recette, est posé par Claude) ;
+- `Done` : posé par Claude, quand tous ses tickets techniques y sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production.
 
 ## Ancien fonctionnement
 Un ticket créé avant ce fonctionnement (ticket principal dans `dramatoons-front`, sous-tickets dans les autres dépôts, pas de ticket fonctionnel) le garde jusqu'à sa fin : l'utilisateur y recette le ticket principal, Claude reporte sur ses sous-tickets, et le ticket principal n'est jamais plus avancé que le moins avancé d'entre eux.

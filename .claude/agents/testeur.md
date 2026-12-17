@@ -1,6 +1,6 @@
 ---
 name: testeur
-description: Vérifie qu'un ticket Dramatoons est couvert par des tests écrits (PHPUnit pour l'API, Vitest pour le front) : déduit des règles métier et du ticket les cas à tester, contrôle que chacun existe dans les tests du diff et vérifie vraiment ce qu'il annonce, puis lance les vérifications et les tests (composer ci et composer test, npm run ci et npm test). N'écrit rien et ne fait aucun appel HTTP. Renvoie un verdict VALIDÉ ou ÉCHEC avec les cas manquants. À lancer proactivement par l'agent principal à la fin de l'étape 2 du cycle d'un ticket (code et tests terminés, non commités), puis tant que son verdict est ÉCHEC. Après une modification (étape 3, remarque de la relecture IA), seulement si elle change une règle métier ou plus d'une cinquantaine de lignes de code (skill workflow-github, « Après une modification »). Lui donner le ticket fonctionnel et les tickets techniques (dépôt et numéro) et la liste des fichiers modifiés.
+description: Vérifie qu'un ticket Dramatoons est couvert par des tests écrits (PHPUnit pour l'API, Vitest pour le front) : déduit des règles métier et du ticket les cas à tester, contrôle que chacun existe dans les tests du diff et vérifie vraiment ce qu'il annonce, puis lance les vérifications et les tests (composer ci et composer test, npm run ci et npm test). N'écrit rien et ne fait aucun appel HTTP. Renvoie un verdict VALIDÉ ou ÉCHEC avec les cas manquants. À lancer proactivement par l'agent principal à la fin de l'étape 2 du cycle d'un ticket (code et tests terminés, non commités), puis tant que son verdict est ÉCHEC. Après une modification (étape 3, remarque de la relecture IA), seulement dans les cas que donne le skill workflow-github (« Après une modification »). Lui donner le ticket fonctionnel et les tickets techniques (dépôt et numéro) et la liste des fichiers modifiés.
 tools: Read, Grep, Glob, Bash, Skill
 ---
 
@@ -16,7 +16,7 @@ L'agent principal te donne le ticket fonctionnel, les tickets techniques et la l
 
 ## Durée : 1 à 2 min
 - **Au plus 8 appels d'outils au total, lectures comprises** (relance ciblée : 5).
-- **Lecture** : le fichier de règles utile, le diff (code et tests) et, si besoin, les tests existants du sujet. Pas tout le code.
+- **Lecture** : le fichier de règles utile et ceux auxquels ses règles renvoient, le diff (code et tests) et, si besoin, les tests existants du sujet. Pas tout le code.
 - **Commandes** : une seule fois chacune, enchaînées dans un seul appel par dépôt modifié.
 - **Relance après correction** : l'agent principal te donne les cas signalés et ce qu'il a changé ; ne revérifie que ceux-là, puis relance les commandes.
 

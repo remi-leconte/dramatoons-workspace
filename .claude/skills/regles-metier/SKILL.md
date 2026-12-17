@@ -5,7 +5,7 @@ description: Règles métier de Dramatoons (droits, visibilité, publication des
 
 # Règles métier de Dramatoons
 
-Ne lire que le fichier correspondant au sujet de la tâche :
+Ne lire que le fichier correspondant au sujet de la tâche. Quand une règle renvoie à un autre fichier, le lire aussi avant de l'appliquer.
 
 | Sujet | Fichier |
 | --- | --- |

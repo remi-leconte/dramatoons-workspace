@@ -7,7 +7,7 @@ description: CI, relecture IA, publication, déploiement en recette, livraison e
 
 Ce skill décrit les workflows GitHub Actions des dépôts. Le cycle d'un ticket (branches, PR, statuts manuels, recette, mise en production) est dans le skill `workflow-github`.
 
-Ce fichier couvre la CI, la publication et le déploiement en recette, la livraison en production de l'API et du front, et les statuts posés par les workflows. Ne lire les autres fichiers que pour leur sujet :
+Ce fichier couvre la CI, la publication et le déploiement en recette, la livraison en production de l'API et du front, et les statuts posés par les workflows. Ne lire les autres fichiers que pour leur sujet. Quand une règle renvoie à un autre fichier, le lire aussi avant de l'appliquer.
 
 | Sujet | Fichier |
 | --- | --- |
@@ -49,18 +49,17 @@ Déclenché par un `push` sur `release/*` (la fusion d'une PR), jamais par une P
 - **Publication image** : construit l'étape `prod` du Dockerfile (`linux/amd64`) et la publie, publique, sur `ghcr.io/remi-leconte/dramatoons-api` (seule l'image `php`, qui sert aussi au service `worker` des tâches planifiées ; nginx, MariaDB et Redis sont des images officielles) ou `ghcr.io/remi-leconte/dramatoons-front`. Étiquettes `release-vX.Y.Z` (dernière fusion) et `sha-<commit>`, pas de `latest`. L'image du front porte la version de sa release, déduite du nom de la branche (`--build-arg APP_VERSION`) et affichée dans le pied de page. `.dockerignore` exclut de l'image ce qui ne sert pas en production (tests, outillage de dev, `CLAUDE.md`, `README.md`), et les outils de `require-dev` (PHPStan, PHPUnit) n'y sont pas installés. Ce job est distinct du check « Image prod » de la CI. Les publications d'une branche passent l'une après l'autre ; sur trois fusions très rapprochées, celle du milieu, encore en attente, est remplacée et son `sha-<commit>` n'est pas publié.
 - **Déploiement recette** : dans l'environnement GitHub `staging`, dont les secrets (`SSH_HOST`, `SSH_KNOWN_HOSTS`, `SSH_PRIVATE_KEY`, `PROJECT_TOKEN`) ne sont donnés qu'à `release/*`. Il lance en SSH le script de déploiement du serveur (versionné dans le dépôt privé `exploitation/`), avec seulement le nom du dépôt (`api` ou `front`) et le commit. Le script télécharge les fichiers compose de ce commit (et `docker/nginx/default.conf` pour l'API), récupère l'image `sha-<commit>`, redémarre tous les services du fichier compose (les migrations de l'API passent au démarrage de `php` ; le `worker` de l'API, sans migrations, exécute les tâches planifiées), vérifie que le service répond, puis supprime les anciennes images. Le dossier de la recette ne contient que `.env.local`, `.env.image`, les fichiers téléchargés (et `config/jwt/` pour l'API), sans le code. Les journaux d'Actions sont publics : le script n'y écrit ni configuration ni journaux des conteneurs.
 - **Droits** : aucun par défaut (`permissions: {}`). « Publication image » : `contents: read`, `packages: write`, aucun secret. « Déploiement recette » : `contents: read` et `pull-requests: read` (retrouver la PR fusionnée), plus les secrets de son environnement.
-- Après un déploiement réussi, le ticket de la PR fusionnée passe en `In QA` (voir « Statuts des tickets »).
 
 ## Livraison en production (`.github/workflows/livraison.yml`, API et front)
 Déclenché par un `push` sur `main` (fusion d'une release) :
 1. **Release fusionnée** : retrouve la PR fusionnée et sa branche `release/vX.Y.Z` (un hotfix passe aussi par sa release). Une fusion qui ne vient pas d'une release ne livre rien. Échoue sans rien livrer si le contenu de `main` diffère du dernier commit de la release (hotfix non repris dans la release, conflit résolu à la fusion) ou si le tag `vX.Y.Z` existe déjà.
 2. **Version** : ajoute l'étiquette `vX.Y.Z` à l'image `sha-<dernier commit de la release>`, celle qui a été recettée, sans la reconstruire, et pose le tag `vX.Y.Z` sur `main`. Un tag posé avec le `GITHUB_TOKEN` ne déclenche aucun workflow : la suite se fait dans celui-ci.
-3. **Déploiement production** : attend l'approbation de l'utilisateur (environnement `production`, sans contournement par un administrateur, secrets donnés seulement à `main`), puis déploie `vX.Y.Z`. La recette n'est pas redéployée. Pour l'API, le script sauvegarde d'abord la base et ne déploie rien si la sauvegarde échoue. Après le déploiement, les tickets de la version passent en `Done`.
+3. **Déploiement production** : attend l'approbation de l'utilisateur (environnement `production`, sans contournement par un administrateur, secrets donnés seulement à `main`), puis déploie `vX.Y.Z`. La recette n'est pas redéployée. Pour l'API, le script sauvegarde d'abord la base et ne déploie rien si la sauvegarde échoue.
 
 - Droits : « Release fusionnée » `contents: read`, `pull-requests: read` ; « Version » `contents: write`, `packages: write` ; « Déploiement production » aucun droit, seulement les secrets de son environnement.
 - Les livraisons passent l'une après l'autre (concurrence `livraison`) : un run qui attend l'approbation bloque le suivant. Si la version ne doit pas partir, **rejeter** le job « Déploiement production », puis corriger par un hotfix.
 - Approuver la production de l'API avant celle du front : le nouveau front peut appeler des points d'entrée que seule la nouvelle API connaît.
-- Claude n'approuve, ne rejette ni ne relance jamais un déploiement en production (skill `workflow-github`).
+- **Interdit à Claude d'agir sur un déploiement en production** (liste des actions interdites : skill `workflow-github`, « Règles de base »).
 
 ## Statuts des tickets posés par les workflows (API et front)
 Les jobs « Déploiement recette » et « Déploiement production » finissent par une étape « Statuts des tickets » (`gh project`) :
