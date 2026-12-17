@@ -19,7 +19,7 @@ Les migrations de la base sont appliquées au démarrage de l'API, et remettre u
 - Défaire les migrations par leur `down()`.
 
 ## Décision
-Une seule règle : on doit toujours pouvoir remettre la version précédente, sans perdre ce que les lecteurs ont saisi. Le code de la version précédente doit donc fonctionner sur la base de la nouvelle. C'est le principe du changement en parallèle ([Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), ou [expand and contract](https://www.prisma.io/dataguide/types/relational/expand-and-contract-pattern)) : ajouter le nouveau, puis retirer l'ancien plus tard.
+Une seule règle : on doit toujours pouvoir remettre la version précédente, sans perdre ce que les lecteurs ont saisi. Le code de la version précédente doit donc fonctionner sur la base de la nouvelle. En production, la version précédente est celle que la nouvelle remplace ; en recette, c'est l'image de la fusion juste avant. La règle vaut pour les deux. C'est le principe du changement en parallèle ([Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), ou [expand and contract](https://www.prisma.io/dataguide/types/relational/expand-and-contract-pattern)) : ajouter le nouveau, puis retirer l'ancien plus tard.
 
 La façon de respecter la règle se décide dans la discussion de chaque ticket qui change des données. La relecture IA bloque une pull request qui ne la respecte pas.
 
@@ -27,7 +27,7 @@ La façon de respecter la règle se décide dans la discussion de chaque ticket 
 - Un retour arrière redéploie l'image précédente, sans toucher à la base.
 - La sauvegarde faite avant chaque déploiement de l'API en production reste, pour le cas où des données sont abîmées.
 - Certains changements de données demandent plusieurs versions, et la base garde un temps des données qui ne servent plus.
-- Le retour arrière n'est garanti que vers la version précédente, pas vers celle d'avant.
+- Le retour arrière n'est garanti que vers la version précédente, pas vers celle d'avant : en recette, vers la fusion juste avant, pas vers une fusion plus ancienne.
 - Un ticket dont le but est d'effacer ou de corriger des données reste permis s'il l'annonce et si la version précédente fonctionne toujours ensuite ; un retour arrière ne rend pas ces données.
 
 ## Avantages et inconvénients des options
