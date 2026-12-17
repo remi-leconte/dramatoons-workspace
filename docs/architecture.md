@@ -6,7 +6,7 @@ Il donne l'ensemble et renvoie au reste : le détail est dans les [fiches de dé
 
 ## 1. Objectifs
 
-Ce que fait Dramatoons, et ce qu'il n'héberge pas : [README du workspace](../README.md).
+Ce que fait Dramatoons, et ce qu'il n'héberge pas : [README du workspace](../README.md). Ce que fait l'extension : ligne « Extension » du tableau de la section 4.
 
 Ce qui compte, par ordre d'importance :
 - **la confidentialité et les droits** : chaque lecteur ne voit que ce que les règles métier lui permettent (skill [`regles-metier`](../.claude/skills/regles-metier/)) ;
