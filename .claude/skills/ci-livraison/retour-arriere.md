@@ -1,9 +1,11 @@
 # Retour arrière
 
+Revenir en arrière consiste à redéployer l'image précédente, en recette comme en production. Les migrations de l'API ne sont pas défaites (l'entrypoint de l'ancienne image ignore celles qu'il ne connaît pas), et il n'y a pas à le faire : la version précédente doit toujours fonctionner sur la base de la nouvelle (fiche [0008](../../../docs/decisions/0008-retour-a-la-version-precedente.md)).
+
 ## Recette
 - Dans GitHub, ouvrir le run « Publication » d'un commit précédent de la release et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
 - Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu.
-- **API, migrations** : l'ancienne image ne défait pas les migrations (son entrypoint ignore celles qu'il ne connaît pas). Si les commits annulés contiennent une migration, la défaire d'abord depuis l'image qui tourne encore, seule à contenir son `down()` : `docker compose --env-file .env.local --env-file .env.image exec -u www-data php php bin/console doctrine:migrations:migrate 'DoctrineMigrations\Version<précédente>' --no-interaction`, puis redéployer. Une migration irréversible ne s'annule qu'en restaurant la sauvegarde de la base de recette faite à la main avant sa fusion (skill `workflow-github`, `resultat-checks.md`).
 
 ## Production
-- **Revenir à la version précédente** : dans le run « Livraison » de cette version, relancer **seulement** « Déploiement production » (dans les 30 jours, nouvelle approbation), ou lancer à la main sur le serveur le script de déploiement avec son `vX.Y.Z`. Les migrations de l'API ne sont pas défaites : avant une migration irréversible, ou si des données sont abîmées, restaurer la sauvegarde faite juste avant le déploiement.
+- **Revenir à la version précédente** : dans le run « Livraison » de cette version, relancer **seulement** « Déploiement production » (dans les 30 jours, nouvelle approbation), ou lancer à la main sur le serveur le script de déploiement avec son `vX.Y.Z`.
+- **Données abîmées**, et seulement dans ce cas : restaurer la sauvegarde faite juste avant le déploiement (dépôt privé `exploitation/`, « Sauvegardes et restauration »). Ce que les lecteurs ont saisi depuis est perdu.
