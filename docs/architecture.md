@@ -233,6 +233,6 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
 - **Un seul développeur** : la relecture humaine des changements est faite avant le commit, puis complétée par la relecture IA ; la documentation (skills, fiches, ce dossier) doit rester à jour pour qu'un autre puisse reprendre le projet.
-- **Cache évincé sous pression mémoire** : ce qui se perd alors est dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
+- **Cache évincé sous pression mémoire** : ce que garde le cache est à la ligne « Redis » du tableau de la section 4, et l'effet d'une perte dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
 - **Dépendance à GitHub** : tickets, intégration continue, registre d'images et relecture IA y sont ; sans GitHub, plus de livraison automatique, mais le site continue de tourner.
 - **Relecture IA** : son coût et ses limites sont dans sa fiche ([0002](decisions/0002-relecture-ia-des-pr.md)).
