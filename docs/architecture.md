@@ -2,11 +2,11 @@
 
 Ce dossier donne une vue d'ensemble de Dramatoons : les parties du projet, leurs échanges, les environnements, la chaîne de livraison et la sécurité. Il suit le modèle [arc42](https://arc42.org), dont il ne garde que les sections utiles ; ses schémas suivent les niveaux du modèle [C4](https://c4model.com) (contexte, conteneurs, déploiement).
 
-Il résume et renvoie : le détail est dans les [fiches de décision](decisions/), les skills du workspace et la présentation de chaque dépôt. Comme les fiches de décision, il est public : il dit le principe de chaque protection, jamais son dispositif (ni adresse, ni port, ni durée, ni seuil, ni secret). Il ne change qu'avec l'architecture : un ticket qui la modifie le met à jour.
+Il donne l'ensemble et renvoie au reste : le détail est dans les [fiches de décision](decisions/), les skills du workspace et la présentation de chaque dépôt. Il est public, avec les mêmes limites que les fiches de décision (ce qu'on n'y écrit pas : [leur présentation](decisions/README.md), « Règles »). Il ne change qu'avec l'architecture : un ticket qui la modifie le met à jour.
 
 ## 1. Objectifs
 
-Dramatoons est un site de suivi de lecture de webtoons : chaque lecteur tient sa bibliothèque, note les webtoons et retrouve le dernier chapitre lu. Il n'héberge aucun webtoon, seulement leur fiche (titres, statut, couverture) et la progression des lecteurs. Une extension de navigateur surligne, sur les pages que le lecteur visite, les webtoons qu'il suit.
+Ce que fait Dramatoons, et ce qu'il n'héberge pas : [README du workspace](../README.md).
 
 Ce qui compte, par ordre d'importance :
 - **la confidentialité et les droits** : chaque lecteur ne voit que ce que les règles métier lui permettent (skill [`regles-metier`](../.claude/skills/regles-metier/)) ;
@@ -15,7 +15,7 @@ Ce qui compte, par ordre d'importance :
 
 ## 2. Contraintes
 
-- Un développeur, qui développe avec Claude Code : chaque ticket est discuté, codé sans commit, validé par le développeur, puis relu par une IA dans GitHub ([0002](decisions/0002-relecture-ia-des-pr.md)).
+- Un développeur, qui développe avec Claude Code (cycle d'un ticket : skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md)).
 - Code public, documentation d'exploitation privée ([0006](decisions/0006-depots-et-workspace-commun.md)).
 - Tout tourne dans Docker, en développement comme sur le serveur.
 - Hébergement sur un seul serveur loué, qui porte la recette et la production.
@@ -54,7 +54,7 @@ flowchart TB
 
 Légende : bleu foncé, les personnes ; bleu, Dramatoons ; gris, les systèmes extérieurs ; en pointillé, ce qui ne passe par aucun serveur de Dramatoons.
 
-L'extension ne transmet rien des pages visitées : elle reçoit la liste des webtoons suivis et fait la comparaison dans le navigateur (skill `regles-metier`, `extension.md`).
+Ce que l'extension lit dans les pages et ce qu'elle envoie : skill `regles-metier`, [`extension.md`](../.claude/skills/regles-metier/extension.md).
 
 ## 4. Conteneurs
 
@@ -114,11 +114,11 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
 | worker | Même image que l'API, exécute les tâches planifiées (nettoyage des sessions expirées de l'extension). | dramatoons-api |
 | MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. | dramatoons-api |
-| Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, état des tâches planifiées : tout ce qui peut se perdre sans perte de données. | dramatoons-api |
+| Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, état des tâches planifiées. | dramatoons-api |
 | Couvertures | Images de couverture envoyées depuis le site, servies directement par le serveur web de l'API. | dramatoons-api |
 | Proxy | Seule entrée depuis Internet : HTTPS, aiguillage vers le site ou l'API, adresse du visiteur transmise à l'API, recette réservée aux appareils autorisés. | [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) (modèle public) |
 
-Le site et l'API sont sur le même site (le domaine `dramatoons.ovh` et ses sous-domaines), condition pour que le navigateur envoie le cookie de session ([0003](decisions/0003-sessions-du-site-et-de-l-extension.md)).
+Pourquoi le site et l'API partagent un même domaine : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md).
 
 ## 5. Déploiement et environnements
 
@@ -168,7 +168,7 @@ Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur
 | Images | construites sur le poste, code monté | publiées par l'intégration continue | l'image recettée, réétiquetée |
 | Accès | le poste seulement | appareils autorisés par le VPN ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)) | tout Internet |
 | Données | données de test, recréées à la demande | données de test | données réelles |
-| Version | la branche en cours | la dernière fusion de la release en recette : la release en cours, ou celle d'un hotfix pendant sa recette ([0001](decisions/0001-livraison-par-version.md)) | la dernière version livrée |
+| Version | la branche en cours | la dernière fusion de la release en recette (laquelle : [0001](decisions/0001-livraison-par-version.md), « Conséquences ») | la dernière version livrée |
 
 La recette et la production ont chacune leurs conteneurs, leur base, leur cache et leurs couvertures : rien n'est partagé entre elles, sauf le proxy. Le serveur ne contient pas le code : il ne garde que les réglages et les fichiers nécessaires au lancement des images. Son organisation réelle (comptes, dossiers, réglages) est décrite dans la documentation d'exploitation, privée.
 
@@ -191,33 +191,26 @@ flowchart LR
     approbation --> prod["Production<br/>déployée"]
 ```
 
-- **Pull request** : chaque dépôt touché par un ticket a la sienne, et la relecture IA relit toutes les pull requests liées du ticket ensemble ([0002](decisions/0002-relecture-ia-des-pr.md)). Dans l'API et le front, les vérifications, les tests et la construction de l'image doivent aussi passer ; dans l'extension, les vérifications et les tests. Dans les dépôts publics, les règles de protection des branches empêchent de fusionner sans ces contrôles.
-- **Recette** : chaque fusion dans la release publie une image dans le registre de GitHub et la déploie en recette.
-- **Production** : la fusion de la release dans `main` étiquette l'image déjà recettée, sans la reconstruire, puis attend l'approbation du développeur. L'API est approuvée avant le front, et sa base est sauvegardée juste avant son déploiement.
-- **Retour arrière** : on redéploie une image déjà publiée, celle d'une fusion précédente en recette ou de la version précédente en production. En production, une base abîmée se restaure depuis la sauvegarde faite avant le déploiement de l'API ; la base de recette n'est pas sauvegardée automatiquement : elle l'est à la main avant la fusion de toute migration irréversible, et un retour arrière qui annule cette migration restaure cette sauvegarde (skill `ci-livraison`, `retour-arriere.md`).
-- **Extension, workspace, exploitation et modèle du proxy** : pas de recette automatique : la recette se fait sur `main`. L'extension est construite par l'intégration continue, puis envoyée à la main sur le store de Mozilla ; sur les navigateurs Chromium, le lecteur installe lui-même le fichier publié.
-
-Détail des workflows, des droits et du retour arrière : skill [`ci-livraison`](../.claude/skills/ci-livraison/SKILL.md). Cycle d'un ticket : skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md).
+Ce schéma vaut pour l'API et le front. Pour en savoir plus :
+- skill [`ci-livraison`](../.claude/skills/ci-livraison/SKILL.md) : contrôles de chaque dépôt, publication, approbation, sauvegarde avant la production ;
+- skill `ci-livraison`, [`retour-arriere.md`](../.claude/skills/ci-livraison/retour-arriere.md) : revenir à une version précédente, et le cas des migrations ;
+- skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md) : cycle d'un ticket et protection des branches ; chemin de l'[extension](../.claude/skills/workflow-github/extension.md), et celui du [workspace, de l'exploitation et du modèle du proxy](../.claude/skills/workflow-github/depots-main.md), dépôts sans branche `release/*` ;
+- fiche [0002](decisions/0002-relecture-ia-des-pr.md) : pourquoi une relecture IA, et ses limites.
 
 ## 7. Concepts transverses
 
-### Comptes et rôles
-Trois rôles hiérarchiques : lecteur, modérateur, administrateur. Un compte désactivé ne peut plus se connecter ; l'email se vérifie par un lien envoyé au lecteur. Un webtoon créé par un lecteur n'est pas publié : seuls les modérateurs et les administrateurs publient ou dépublient un webtoon. Un webtoon non publié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs et administrateurs dans l'administration ; un visiteur non connecté ne voit aucun webtoon. Règles complètes : skill [`regles-metier`](../.claude/skills/regles-metier/).
-
-L'API contrôle les droits de chaque opération : le site et l'extension n'affichent que ce qu'elle leur renvoie, et le site ne peut que restreindre davantage (hors de l'administration, un modérateur y agit comme un lecteur, sauf pour publier).
+### Comptes, rôles et droits
+Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-metier/). Où ces droits sont contrôlés : ligne « API » du tableau de la section 4.
 
 ### Sessions
-Deux façons de se connecter, une par client ([0003](decisions/0003-sessions-du-site-et-de-l-extension.md)) :
-- **le site** : un cookie de session que les scripts de la page ne lisent pas, envoyé seulement au même site, et un contrôle de l'origine des requêtes qui modifient ;
-- **l'extension** : un jeton d'accès de courte durée et une clé de renouvellement à usage unique, gardés dans le stockage propre à l'extension ; une clé réutilisée est le signe d'une copie et coupe la session.
-
-Un nouveau mot de passe, une désactivation, un changement de login et la suppression du compte coupent toutes les sessions du compte, sur le site comme dans l'extension. Un changement de rôle ne coupe que les sessions du site ; dans l'extension, le nouveau rôle s'applique aussitôt, l'API le relisant à chaque requête ([0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
+- Comment le site et l'extension gardent une session, et les protections de chacun : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md).
+- Ce qui coupe les sessions d'un compte : [0007](decisions/0007-coupure-des-sessions-d-un-compte.md).
 
 ### Tentatives de connexion
-Les échecs de connexion sont comptés sur un même compte depuis une même adresse, et depuis une même adresse tous comptes confondus, avec une limite commune au site et à l'extension ; le blocage se lève seul et aucun compte n'est verrouillé. L'adresse du visiteur est celle que transmet le proxy, seul intermédiaire de confiance ([0004](decisions/0004-limite-des-tentatives-de-connexion.md)).
+Ce qui est limité, et comment l'adresse du visiteur est connue : [0004](decisions/0004-limite-des-tentatives-de-connexion.md).
 
 ### Échanges et chiffrement
-Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. La recette n'est pas joignable depuis Internet ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)).
+Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
 
 ### Secrets
 Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret a au plus une copie de conservation : aucune s'il se régénère, sinon dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
@@ -226,7 +219,7 @@ Aucun secret n'est versionné, même dans la documentation privée : les réglag
 MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API en recette et en production.
 
 ### Sauvegardes et reprise
-La base de production est sauvegardée automatiquement avant chaque mise en production de l'API. Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
+Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
 
 ### Journaux
 Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée), sans adresse IP.
@@ -239,6 +232,6 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
 - **Un seul développeur** : la relecture humaine des changements est faite avant le commit, puis complétée par la relecture IA ; la documentation (skills, fiches, ce dossier) doit rester à jour pour qu'un autre puisse reprendre le projet.
-- **Cache évincé sous pression mémoire** : les sessions, compteurs et l'état des tâches planifiées peuvent se perdre ; aucune donnée de référence n'y est gardée ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
+- **Cache évincé sous pression mémoire** : ce qui se perd alors est dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
 - **Dépendance à GitHub** : tickets, intégration continue, registre d'images et relecture IA y sont ; sans GitHub, plus de livraison automatique, mais le site continue de tourner.
-- **Relecture IA** : chaque tour consomme un quota ; les petits tickets coûtent moins cher ([0002](decisions/0002-relecture-ia-des-pr.md)).
+- **Relecture IA** : son coût et ses limites sont dans sa fiche ([0002](decisions/0002-relecture-ia-des-pr.md)).

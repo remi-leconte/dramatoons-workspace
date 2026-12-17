@@ -12,7 +12,7 @@
 7. Le créateur d'un webtoon est l'utilisateur qui l'a créé. Personne ne peut créer un webtoon au nom d'un autre, ni le réattribuer ou le donner à quelqu'un d'autre. Seule exception : la suppression d'un compte (voir les règles utilisateurs).
 8. La couverture d'un webtoon est une image JPEG de 1 Mo (1 000 000 octets) au maximum. Tout autre fichier est refusé.
 ### webtoon - administration
-1. Seuls les modérateurs ou administrateurs ont accès à l'administration des webtoons. L'administration des utilisateurs est réservée aux administrateurs (voir utilisateurs.md) : dans l'administration des webtoons, un modérateur voit le login des lecteurs mais pas leur fiche.
+1. Seuls les modérateurs ou administrateurs ont accès à l'administration des webtoons. Qui a accès à l'administration des utilisateurs : voir utilisateurs.md, « administration » 1. Dans l'administration des webtoons, un modérateur voit le login des lecteurs mais pas leur fiche.
 2. Tous les webtoons sont visibles dans l'administration et les modo/admin ont un accès complet au webtoon (modification/suppression).
 3. Les modérateurs/administrateurs peuvent publier/dépublier un webtoon (webtoon.publish) depuis l'administration et, en raccourci, depuis la bibliothèque et le catalogue pour les webtoons qu'ils y voient.
 4. En dehors de l'administration, un modérateur/administrateur a les mêmes droits qu'un utilisateur normal : il ne peut modifier/supprimer un webtoon que s'il en est le créateur (voir « modification/suppression »). Seule la publication fait exception. Cette règle est appliquée par le front : l'API ne sait pas d'où vient la requête, et accorde toujours à un modérateur/administrateur ses droits d'administration.
