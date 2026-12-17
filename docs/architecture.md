@@ -194,7 +194,8 @@ flowchart LR
 Ce schéma vaut pour l'API et le front. Pour en savoir plus :
 - skill [`ci-livraison`](../.claude/skills/ci-livraison/SKILL.md) : contrôles de chaque dépôt, publication, approbation, sauvegarde avant la production ;
 - skill `ci-livraison`, [`retour-arriere.md`](../.claude/skills/ci-livraison/retour-arriere.md) : revenir à une version précédente, et le cas des migrations ;
-- skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md) : cycle d'un ticket et protection des branches ; chemin de l'[extension](../.claude/skills/workflow-github/extension.md), et celui du [workspace, de l'exploitation et du modèle du proxy](../.claude/skills/workflow-github/depots-main.md), dépôts sans branche `release/*` ;
+- skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md) : cycle d'un ticket et protection des branches ; chemin du [workspace, de l'exploitation et du modèle du proxy](../.claude/skills/workflow-github/depots-main.md), dépôts sans branche `release/*` ;
+- skill `ci-livraison`, [`extension.md`](../.claude/skills/ci-livraison/extension.md) : livraison de l'extension, elle aussi sans branche `release/*`, et son installation sur chaque navigateur ;
 - fiche [0002](decisions/0002-relecture-ia-des-pr.md) : pourquoi une relecture IA, et ses limites.
 
 ## 7. Concepts transverses
