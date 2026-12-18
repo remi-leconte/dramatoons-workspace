@@ -31,7 +31,7 @@ Quand la base des fuites ne répond pas :
 - L'accepter sans cette vérification.
 
 ## Décision
-15 à 1 000 caractères, comptés en caractères et non en octets, sans autre règle de composition, et refus d'un mot de passe connu de Have I Been Pwned, à l'inscription, dans le profil et par le lien de mot de passe oublié. Le site vérifie la longueur avant l'envoi ; l'API applique les deux règles dans tous les cas. Le maximum, bien au-delà des 64 caractères demandés, évite que le chiffrement du mot de passe, qui a sa propre limite, ne produise une erreur du site au lieu d'un message.
+15 à 1 000 caractères, comptés en caractères et non en octets, sans autre règle de composition, et refus d'un mot de passe connu de Have I Been Pwned, à l'inscription, dans le profil et par le lien de mot de passe oublié. Le site vérifie la longueur avant l'envoi ; l'API applique les deux règles dans tous les cas. Le maximum, bien au-delà des 64 caractères demandés, évite que le calcul de l'empreinte du mot de passe, qui a sa propre limite en octets, ne produise une erreur du site au lieu d'un message.
 
 La base est interrogée par la contrainte standard de Symfony, par k-anonymat : seul le début de l'empreinte du mot de passe part, et le service renvoie toutes les empreintes qui commencent ainsi, avec des lignes de remplissage ; la comparaison se fait sur le serveur de Dramatoons. L'appel a un délai court. S'il échoue ou dépasse ce délai, le mot de passe est accepté sans cette vérification et l'API le note dans son journal de sécurité, pour qu'une panne durable, ou un serveur qui ne joint plus le service, ne passe pas inaperçue.
 
