@@ -35,12 +35,14 @@ flowchart TB
     plateformes["Plateformes de lecture<br/>sites où se lisent les webtoons"]
     emails["Service d'envoi des emails"]
     github["GitHub<br/>dépôts, tickets, intégration continue,<br/>registre d'images, relecture IA"]
+    fuites["Have I Been Pwned<br/>mots de passe fuités"]
 
     lecteur -->|"consulte, suit, note"| dramatoons
     modo -->|"publie, modère"| dramatoons
     lecteur -.->|"lit les webtoons"| plateformes
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
     dramatoons -->|"vérification de l'email,<br/>mot de passe oublié"| emails
+    dramatoons -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
     dev -->|"tickets, code, validation"| github
     github -->|"livre le site et l'API"| dramatoons
 
@@ -49,7 +51,7 @@ flowchart TB
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
     class lecteur,modo,dev personne
     class dramatoons systeme
-    class plateformes,emails,github externe
+    class plateformes,emails,github,fuites externe
 ```
 
 Légende : bleu foncé, les personnes ; bleu, Dramatoons ; gris, les systèmes extérieurs ; en pointillé, ce qui ne passe par aucun serveur de Dramatoons.
@@ -83,6 +85,7 @@ flowchart TB
     end
 
     emails["Service d'envoi des emails"]
+    fuites["Have I Been Pwned"]
 
     page -->|"HTTPS : pages, appels<br/>avec le cookie de session"| proxy
     ext -->|"HTTPS : appels, jetons"| proxy
@@ -94,6 +97,7 @@ flowchart TB
     php --> redis
     php -->|"enregistre"| couv
     php --> emails
+    php -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
     worker --> mariadb
     worker --> redis
 
@@ -102,7 +106,7 @@ flowchart TB
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
     class page,ext,proxy,frontnginx,apinginx,php,worker conteneur
     class mariadb,redis,couv donnees
-    class emails externe
+    class emails,fuites externe
 ```
 
 Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des données ; gris, les systèmes extérieurs.
@@ -210,6 +214,9 @@ Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-m
 ### Tentatives de connexion
 Ce qui est limité, et comment l'adresse du visiteur est connue : [0004](decisions/0004-limite-des-tentatives-de-connexion.md).
 
+### Mots de passe
+Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md).
+
 ### Échanges et chiffrement
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
 
@@ -223,7 +230,7 @@ MariaDB garde les données de référence ; Redis ne garde que ce qui peut se pe
 Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
 
 ### Journaux
-Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée), sans adresse IP.
+Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée, mot de passe accepté sans vérification des fuites), sans adresse IP.
 
 ## 8. Choix d'architecture
 
@@ -234,5 +241,6 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
 - **Un seul développeur** : la relecture humaine des changements est faite avant le commit, puis complétée par la relecture IA ; la documentation (skills, fiches, ce dossier) doit rester à jour pour qu'un autre puisse reprendre le projet.
 - **Cache évincé sous pression mémoire** : ce que garde le cache est à la ligne « Redis » du tableau de la section 4, et l'effet d'une perte dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
+- **Base des mots de passe fuités** : service extérieur ; s'il ne répond pas, un nouveau mot de passe est accepté sans cette vérification ([0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md)).
 - **Dépendance à GitHub** : tickets, intégration continue, registre d'images et relecture IA y sont ; sans GitHub, plus de livraison automatique, mais le site continue de tourner.
 - **Relecture IA** : son coût et ses limites sont dans sa fiche ([0002](decisions/0002-relecture-ia-des-pr.md)).
