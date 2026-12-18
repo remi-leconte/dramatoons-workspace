@@ -193,7 +193,7 @@ flowchart LR
 
 Ce schéma vaut pour l'API et le front. Pour en savoir plus :
 - skill [`ci-livraison`](../.claude/skills/ci-livraison/SKILL.md) : contrôles de chaque dépôt, publication, approbation, sauvegarde avant la production ;
-- skill `ci-livraison`, [`retour-arriere.md`](../.claude/skills/ci-livraison/retour-arriere.md) : revenir à une version précédente, et le cas des migrations ;
+- skill `ci-livraison`, [`retour-arriere.md`](../.claude/skills/ci-livraison/retour-arriere.md) : revenir à la version précédente ;
 - skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md) : cycle d'un ticket et protection des branches ; chemin du [workspace, de l'exploitation et du modèle du proxy](../.claude/skills/workflow-github/depots-main.md), dépôts sans branche `release/*` ;
 - skill `ci-livraison`, [`extension.md`](../.claude/skills/ci-livraison/extension.md) : livraison de l'extension, elle aussi sans branche `release/*`, et son installation sur chaque navigateur ;
 - fiche [0002](decisions/0002-relecture-ia-des-pr.md) : pourquoi une relecture IA, et ses limites.
@@ -217,7 +217,7 @@ Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web q
 Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret a au plus une copie de conservation : aucune s'il se régénère, sinon dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
 
 ### Données
-MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API en recette et en production.
+MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API en recette et en production. La version précédente doit toujours fonctionner sur la base de la nouvelle : [0008](decisions/0008-retour-a-la-version-precedente.md).
 
 ### Sauvegardes et reprise
 Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».

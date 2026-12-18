@@ -55,3 +55,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0005](0005-recette-reservee-aux-appareils-autorises.md) | Recette réservée aux appareils autorisés par VPN, plutôt que protégée par mot de passe | acceptée |
 | [0006](0006-depots-et-workspace-commun.md) | Un dépôt par partie, et un workspace commun | acceptée |
 | [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | acceptée |
+| [0008](0008-retour-a-la-version-precedente.md) | Pouvoir toujours remettre la version précédente | acceptée |
