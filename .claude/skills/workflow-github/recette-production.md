@@ -5,7 +5,7 @@
 2. L'utilisateur recette chaque ticket fonctionnel et pose son statut ([ticket-fonctionnel.md](ticket-fonctionnel.md), « Statuts ») ; Claude le reporte sur les tickets techniques.
 
 ## Recette échouée : retour arrière du staging
-Le staging ne se remet que sur la fusion juste avant. Si le ticket refusé n'est pas dans la dernière fusion, on ne revient pas en arrière : il est repris en `Rework`. Comment faire : skill `ci-livraison`, [retour-arriere.md](../ci-livraison/retour-arriere.md).
+Le staging ne se remet que sur la fusion juste avant. On ne revient en arrière que si le ticket refusé est la dernière fusion de chaque dépôt qu'il touche (API, front), et on y remet alors tous ces dépôts ; sinon, il est repris en `Rework`, sans retour arrière. Comment faire : skill `ci-livraison`, [retour-arriere.md](../ci-livraison/retour-arriere.md).
 
 Une PR refusée après fusion (`Rework`) se retravaille sur une branche du même nom, recréée depuis la release à jour : la fusion par commit de fusion a gardé les commits, et la PR fusionnée le lien avec le ticket.
 
