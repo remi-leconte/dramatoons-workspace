@@ -1,6 +1,6 @@
 # 0007. Couper toutes les sessions d'un compte
 
-- **État** : acceptée
+- **État** : remplacée par [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md)
 - **Date** : 2026-12-01 (nouveau mot de passe, désactivation) ; 2026-12-06 (changement de login, suppression du compte, changement de rôle sur le site)
 - **Tickets** : [dramatoons-workspace#8](https://github.com/remi-leconte/dramatoons-workspace/issues/8), [dramatoons-api#164](https://github.com/remi-leconte/dramatoons-api/issues/164) ; changement de login et suppression : [dramatoons-workspace#10](https://github.com/remi-leconte/dramatoons-workspace/issues/10), [dramatoons-api#187](https://github.com/remi-leconte/dramatoons-api/issues/187) ; changement de rôle : [dramatoons-workspace#12](https://github.com/remi-leconte/dramatoons-workspace/issues/12), [dramatoons-api#189](https://github.com/remi-leconte/dramatoons-api/issues/189)
 

@@ -54,8 +54,9 @@ L'option retenue, et pourquoi au regard des critères.
 | [0004](0004-limite-des-tentatives-de-connexion.md) | Limite des tentatives de connexion, commune au site et à l'extension | acceptée |
 | [0005](0005-recette-reservee-aux-appareils-autorises.md) | Recette réservée aux appareils autorisés par VPN, plutôt que protégée par mot de passe | acceptée |
 | [0006](0006-depots-et-workspace-commun.md) | Un dépôt par partie, et un workspace commun | acceptée |
-| [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | acceptée |
+| [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | remplacée par [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md) |
 | [0008](0008-retour-a-la-version-precedente.md) | Pouvoir toujours remettre la version précédente | acceptée |
 | [0009](0009-regles-d-un-nouveau-mot-de-passe.md) | Règles d'un nouveau mot de passe : longueur, et refus des mots de passe fuités | acceptée |
 | [0010](0010-mot-de-passe-actuel-avant-un-changement-sensible.md) | Redemander le mot de passe actuel avant un changement sensible du compte | remplacée par [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md) |
 | [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md) | Redemander le mot de passe actuel avant un changement sensible du compte, login compris | acceptée |
+| [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md) | Couper toutes les sessions d'un compte, et mettre à jour la protection des mots de passe à la connexion | acceptée |

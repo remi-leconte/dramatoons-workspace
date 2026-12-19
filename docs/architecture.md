@@ -209,7 +209,7 @@ Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-m
 
 ### Sessions
 - Comment le site et l'extension gardent une session, et les protections de chacun : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md).
-- Ce qui coupe les sessions d'un compte : [0007](decisions/0007-coupure-des-sessions-d-un-compte.md).
+- Ce qui coupe les sessions d'un compte, et la mise à jour de la protection des mots de passe à la connexion : [0012](decisions/0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md).
 
 ### Tentatives de connexion
 Ce qui est limité, et comment l'adresse du visiteur est connue : [0004](decisions/0004-limite-des-tentatives-de-connexion.md). Le même compteur reçoit les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
@@ -240,7 +240,7 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
 - **Un seul développeur** : la relecture humaine des changements est faite avant le commit, puis complétée par la relecture IA ; la documentation (skills, fiches, ce dossier) doit rester à jour pour qu'un autre puisse reprendre le projet.
-- **Cache évincé sous pression mémoire** : ce que garde le cache est à la ligne « Redis » du tableau de la section 4, et l'effet d'une perte dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0007](decisions/0007-coupure-des-sessions-d-un-compte.md)).
+- **Cache évincé sous pression mémoire** : ce que garde le cache est à la ligne « Redis » du tableau de la section 4, et l'effet d'une perte dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0004](decisions/0004-limite-des-tentatives-de-connexion.md), [0012](decisions/0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md)).
 - **Base des mots de passe fuités** : service extérieur ; s'il ne répond pas, un nouveau mot de passe est accepté sans cette vérification ([0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md)).
 - **Dépendance à GitHub** : tickets, intégration continue, registre d'images et relecture IA y sont ; sans GitHub, plus de livraison automatique, mais le site continue de tourner.
 - **Relecture IA** : son coût et ses limites sont dans sa fiche ([0002](decisions/0002-relecture-ia-des-pr.md)).
