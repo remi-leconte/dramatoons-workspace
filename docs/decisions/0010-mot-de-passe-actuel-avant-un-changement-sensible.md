@@ -1,6 +1,6 @@
 # 0010. Redemander le mot de passe actuel avant un changement sensible du compte
 
-- **État** : acceptée
+- **État** : remplacée par [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md)
 - **Date** : 2026-12-19
 - **Tickets** : [dramatoons-workspace#9](https://github.com/remi-leconte/dramatoons-workspace/issues/9), [dramatoons-api#186](https://github.com/remi-leconte/dramatoons-api/issues/186), [dramatoons-front#225](https://github.com/remi-leconte/dramatoons-front/issues/225), [dramatoons-workspace#102](https://github.com/remi-leconte/dramatoons-workspace/issues/102)
 

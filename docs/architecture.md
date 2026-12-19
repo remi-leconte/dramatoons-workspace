@@ -212,10 +212,10 @@ Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-m
 - Ce qui coupe les sessions d'un compte : [0007](decisions/0007-coupure-des-sessions-d-un-compte.md).
 
 ### Tentatives de connexion
-Ce qui est limité, et comment l'adresse du visiteur est connue : [0004](decisions/0004-limite-des-tentatives-de-connexion.md). Le même compteur reçoit les mots de passe actuels vérifiés par le profil : [0010](decisions/0010-mot-de-passe-actuel-avant-un-changement-sensible.md).
+Ce qui est limité, et comment l'adresse du visiteur est connue : [0004](decisions/0004-limite-des-tentatives-de-connexion.md). Le même compteur reçoit les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
 
 ### Mots de passe
-Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md). Mot de passe actuel demandé avant de changer de mot de passe ou d'email, ou de supprimer son compte : [0010](decisions/0010-mot-de-passe-actuel-avant-un-changement-sensible.md).
+Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
 
 ### Échanges et chiffrement
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
