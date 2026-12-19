@@ -56,8 +56,8 @@ Un changement d'email, ou l'envoi du lien de mot de passe oublié (demandé par 
 - Un changement de rôle ne coupe pas l'extension : l'API relit le rôle à chaque requête, il s'applique donc aussitôt.
 - Un jeton d'accès émis dans la même seconde que la coupure est refusé aussi.
 - La coupure d'une seule session de l'extension, quand une clé copiée est repérée ([0003](0003-sessions-du-site-et-de-l-extension.md)), ne pose pas de marque : les jetons d'accès déjà émis restent valables jusqu'à leur expiration.
-
 - Après un renforcement de la protection des mots de passe, la connexion suivante de chaque compte ferme une fois ses sessions du site sur les autres appareils, et celle du même navigateur si la connexion se fait depuis l'extension.
+- Juste après un renforcement, deux connexions presque simultanées du même compte peuvent fermer une fois la session du site de l'une d'elles, juste après sa connexion.
 
 ## Avantages et inconvénients des options
 ### Révocation du bundle
