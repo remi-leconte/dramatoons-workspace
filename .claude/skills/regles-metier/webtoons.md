@@ -1,7 +1,7 @@
 # Règles métier : webtoons
 
 ### webtoon - base
-1. Tous les utilisateurs peuvent créer un webtoon, il sera alors dépublié (webtoon.publish = 0). Seule exception : un modérateur/administrateur peut le créer directement publié, puisqu'il a le droit de le publier.
+1. Tous les utilisateurs peuvent créer un webtoon. Tout webtoon créé depuis le site est dépublié (webtoon.publish = 0), quel que soit le rôle : un modérateur/administrateur le publie ensuite depuis l'administration. L'API accepte toutefois qu'un modérateur/administrateur le crée directement publié, puisqu'il a le droit de le publier ; le site ne s'en sert pas (la fenêtre d'un webtoon n'envoie jamais la publication).
 2. Un webtoon est une entrée dans la table webtoon et une ou plusieurs dans la table webtoonTitle. Il a obligatoirement un titre principal. Aucun titre (principal ou secondaire) ne peut être vide ou fait uniquement d'espaces.
 3. Si un utilisateur suit un webtoon cela signifie qu'il existe une entrée dans la table webtoonUser avec l'id du webtoon et l'id de l'utilisateur et qu'au moins 1 champ (rate, state ou bookmark) est renseigné. Un bookmark à 0 équivaut à un bookmark null.
    - Donner une note, un état ou un bookmark (différent de 0) à un webtoon crée l'entrée webtoonUser si elle n'existe pas.
@@ -14,8 +14,8 @@
 ### webtoon - administration
 1. Seuls les modérateurs ou administrateurs ont accès à l'administration des webtoons. Qui a accès à l'administration des utilisateurs : voir utilisateurs.md, « administration » 1. Dans l'administration des webtoons, un modérateur voit le login des lecteurs mais pas leur fiche.
 2. Tous les webtoons sont visibles dans l'administration et les modo/admin ont un accès complet au webtoon (modification/suppression).
-3. Les modérateurs/administrateurs peuvent publier/dépublier un webtoon (webtoon.publish) depuis l'administration et, en raccourci, depuis la bibliothèque et le catalogue pour les webtoons qu'ils y voient.
-4. En dehors de l'administration, un modérateur/administrateur a les mêmes droits qu'un utilisateur normal : il ne peut modifier/supprimer un webtoon que s'il en est le créateur (voir « modification/suppression »). Seule la publication fait exception. Cette règle est appliquée par le front : l'API ne sait pas d'où vient la requête, et accorde toujours à un modérateur/administrateur ses droits d'administration.
+3. Les modérateurs/administrateurs peuvent publier/dépublier un webtoon (webtoon.publish), depuis l'administration seulement. Dans la bibliothèque, le catalogue et la recherche, la fenêtre d'un webtoon déjà enregistré leur propose un bouton « Administrer le webtoon », qui ouvre sa fiche dans l'administration.
+4. En dehors de l'administration, un modérateur/administrateur a les mêmes droits qu'un utilisateur normal : il ne peut modifier/supprimer un webtoon que s'il en est le créateur (voir « modification/suppression »), et ne peut pas le publier/dépublier (règle 3). Cette règle est appliquée par le front : l'API ne sait pas d'où vient la requête, et accorde toujours à un modérateur/administrateur ses droits d'administration.
 ### webtoon - bibliothèque
 1. Un utilisateur, quel que soit son rôle, ne verra dans l'onglet bibliothèque que les webtoons qu'il suit (voir webtoon - base: règle 3) et les webtoons, dépubliés, qu'il a créés (dans le cas où il ne les suit pas)
 ### webtoon - catalogue
