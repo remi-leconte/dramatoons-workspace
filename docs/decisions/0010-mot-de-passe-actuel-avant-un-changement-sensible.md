@@ -34,7 +34,7 @@ Pour transmettre le mot de passe actuel à la suppression du compte :
 ## Décision
 Le mot de passe actuel est demandé pour choisir un nouveau mot de passe, changer d'email ou supprimer son compte, et vérifié par la contrainte standard de Symfony. Le changement de login et le lien de mot de passe oublié ne le demandent pas ; un administrateur qui modifie le compte d'un autre non plus.
 
-Chaque mot de passe actuel vérifié compte dans le compteur de la connexion, sous le login du compte : un robot qui a la session ne peut pas contourner la limite de la connexion par le profil, et un mot de passe juste remet le compteur à zéro comme une connexion réussie.
+Chaque mot de passe actuel essayé compte dans le compteur de la connexion, sous le login du compte (un champ vide ne compte pas, rien n'étant essayé) : un robot qui a la session ne peut pas contourner la limite de la connexion par le profil, et un mot de passe juste remet le compteur à zéro comme une connexion réussie.
 
 La suppression de son compte passe par une action à part, qui reçoit le mot de passe : la norme HTTP ([RFC 9110, § 9.3.5](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.5)) ne donne aucun sens à des données jointes à une demande de suppression, et certains intermédiaires la refusent. La demande de suppression habituelle reste à l'administrateur, pour le compte d'un autre.
 
