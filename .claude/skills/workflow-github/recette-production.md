@@ -7,7 +7,7 @@
 ## Recette échouée : retour arrière du staging
 Le staging ne se remet que sur la fusion juste avant. On ne revient en arrière que si le ticket refusé est la dernière fusion de chaque dépôt qu'il touche (API, front), et on y remet alors tous ces dépôts ; sinon, il est repris en `Rework`, sans retour arrière. Comment faire : skill `ci-livraison`, [retour-arriere.md](../ci-livraison/retour-arriere.md).
 
-Une PR refusée après fusion (`Rework`) se retravaille sur une branche du même nom, recréée depuis la release à jour : la fusion par commit de fusion a gardé les commits, et la PR fusionnée le lien avec le ticket.
+Une PR refusée après fusion (`Rework`) se retravaille sur une branche du même nom, recréée depuis la release à jour : la fusion par commit de fusion a gardé les commits, et la PR fusionnée le lien avec le ticket. Limite : une ancienne branche dont le nom est hors règle est refusée par le hook `pre-push` ([SKILL.md](SKILL.md), « Branches, commits et PR ») ; elle se recrée alors sous un nom conforme, avec le même numéro de ticket.
 
 ## Mise en production
 1. Quand la recette est bonne, l'utilisateur dit « je valide la recette ». C'est sa demande explicite de fusionner la release dans `main`. Claude :

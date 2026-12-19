@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Refuse le premier envoi d'une branche dont le nom est hors des règles du skill workflow-github.
+
+Installé par clone-all.sh (core.hooksPath) dans le dépôt workspace et dans les autres dépôts du projet.
+"""
+import re
+import sys
+
+NOM_VALIDE = re.compile(
+    r"main"
+    r"|release/v\d+\.\d+\.\d+"
+    r"|(feature|fix|refactor|infra|docs|tests|hotfix)/#\d+-[a-z0-9]+(-[a-z0-9]+){0,2}"
+)
+SHA_NUL = re.compile(r"0+")
+
+refusees = []
+for ligne in sys.stdin:
+    _, sha_local, ref_distante, sha_distant = ligne.split()
+    # Renommer une branche déjà envoyée fermerait sa PR : seule une branche créée par cet envoi est contrôlée.
+    # Une suppression (sha local nul) et un tag passent aussi
+    if not ref_distante.startswith("refs/heads/") or SHA_NUL.fullmatch(sha_local) or not SHA_NUL.fullmatch(sha_distant):
+        continue
+    nom = ref_distante.removeprefix("refs/heads/")
+    if not NOM_VALIDE.fullmatch(nom):
+        refusees.append(nom)
+
+if refusees:
+    print("Envoi refusé (skill workflow-github, « Branches, commits et PR ») :", file=sys.stderr)
+    for nom in refusees:
+        print(f"  - nom de branche hors règle : {nom}", file=sys.stderr)
+    print(
+        "  Noms acceptés : main, release/vX.Y.Z, ou <label>/#<id>-<description>, label parmi feature, fix, refactor,\n"
+        "  infra, docs, tests ou hotfix ; description de 3 mots au plus, séparés par des tirets, chaque mot compté\n"
+        "  (« mot-de-passe » fait 3 mots), en lettres minuscules sans accent et chiffres.\n"
+        "  Renommer avec git branch -m <nouveau-nom>, puis renvoyer.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
