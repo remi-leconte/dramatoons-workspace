@@ -1,7 +1,7 @@
 # Règles métier : webtoons
 
 ### webtoon - base
-1. Tous les utilisateurs peuvent créer un webtoon, il sera alors dépublié (webtoon.publish = 0), quel que soit leur rôle : un modérateur/administrateur le publie ensuite depuis l'administration. L'API accepte toutefois qu'un modérateur/administrateur le crée directement publié, puisqu'il a le droit de le publier ; le site ne s'en sert pas (la fenêtre d'un webtoon n'envoie jamais la publication).
+1. Tous les utilisateurs peuvent créer un webtoon. Tout webtoon créé depuis le site est dépublié (webtoon.publish = 0), quel que soit le rôle : un modérateur/administrateur le publie ensuite depuis l'administration. L'API accepte toutefois qu'un modérateur/administrateur le crée directement publié, puisqu'il a le droit de le publier ; le site ne s'en sert pas (la fenêtre d'un webtoon n'envoie jamais la publication).
 2. Un webtoon est une entrée dans la table webtoon et une ou plusieurs dans la table webtoonTitle. Il a obligatoirement un titre principal. Aucun titre (principal ou secondaire) ne peut être vide ou fait uniquement d'espaces.
 3. Si un utilisateur suit un webtoon cela signifie qu'il existe une entrée dans la table webtoonUser avec l'id du webtoon et l'id de l'utilisateur et qu'au moins 1 champ (rate, state ou bookmark) est renseigné. Un bookmark à 0 équivaut à un bookmark null.
    - Donner une note, un état ou un bookmark (différent de 0) à un webtoon crée l'entrée webtoonUser si elle n'existe pas.
