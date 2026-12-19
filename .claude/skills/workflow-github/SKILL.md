@@ -78,9 +78,13 @@ Ce tableau vaut pour les tickets techniques de l'API et du front, dont `In QA` e
 
 ## Branches, commits et PR
 - `main` : production ; `release/vX.Y.Z` : les développements d'une version, créée depuis `main` et fusionnée dans `main`, dans chaque dépôt concerné. On ne travaille directement sur aucune des deux.
-- Branche de ticket : `<technical label>/#<id>-<description>` depuis la `release/vX.Y.Z` du ticket (ou `main` : [extension.md](extension.md), [depots-main.md](depots-main.md)), fusionnée dans celle-ci par PR (`<description>` : 3 mots maximum, en minuscules, séparés par des tirets ; exemple `fix/#117-recherche-catalogue`). Hotfix : `hotfix/#<id>-<description>` ([hotfix.md](hotfix.md)).
+- Branche de ticket : `<technical label>/#<id>-<description>` depuis la `release/vX.Y.Z` du ticket (ou `main` : [extension.md](extension.md), [depots-main.md](depots-main.md)), fusionnée dans celle-ci par PR (`<description>` : 3 mots maximum, séparés par des tirets, chaque mot compté, même les petits mots d'une expression : `mot-de-passe` en fait 3 ; lettres minuscules sans accent et chiffres ; exemple `fix/#117-recherche-catalogue`). Hotfix : `hotfix/#<id>-<description>` ([hotfix.md](hotfix.md)).
 - Commit : `<technical label>(#<id>): <résumé>` (`hotfix(#<id>)` pour un hotfix), avec le label du ticket même pour corriger un premier commit ; corps facultatif (pourquoi, ce qu'il faut savoir). Résumé en français, au présent, sans majuscule initiale ni point final ; la première ligne, préfixe compris, fait 72 caractères maximum (comptés en caractères, pas en octets) ; il décrit ce que fait le commit. Exemple : `feature(#97): ajoute les titres secondaires`. Un commit = un sujet.
-- Le hook `.githooks/commit-msg` du workspace (branché sur le workspace et les 5 autres dépôts par `clone-all.sh`, `core.hooksPath`) refuse un résumé de plus de 72 caractères, un préfixe absent et `Co-Authored-By` ; les messages de git (`Merge …`, `Revert …`) y échappent. Corriger le message et recommencer, jamais `--no-verify` ; sur un nouveau poste ou un dépôt recloné, relancer `clone-all.sh` pour rebrancher le hook.
+- Les hooks de `.githooks/` du workspace (branchés sur le workspace et les 5 autres dépôts par `clone-all.sh`, `core.hooksPath`) :
+  - `commit-msg` refuse un résumé de plus de 72 caractères, un préfixe absent et `Co-Authored-By` ; les messages de git (`Merge …`, `Revert …`) y échappent ;
+  - `pre-push` refuse le premier envoi d'une branche dont le nom n'est ni `main`, ni `release/vX.Y.Z`, ni une branche de ticket ou de hotfix conforme ; une branche déjà envoyée n'est pas contrôlée, car la renommer fermerait sa PR.
+
+  Corriger le message ou renommer la branche (`git branch -m`) et recommencer, jamais `--no-verify` ; sur un nouveau poste ou un dépôt recloné, relancer `clone-all.sh` pour rebrancher les hooks.
 - PR : titre `#<id> <titre du ticket>` ; description : ce qui change, comment le tester, `Refs #<id>` (ou `Refs remi-leconte/<dépôt>#<id>` si le ticket est dans un autre dépôt) ; cible : la `release/vX.Y.Z` du ticket (ou `main`), dans le même dépôt.
 - Checks obligatoires de chaque PR : skill `ci-livraison`, « CI ».
 
