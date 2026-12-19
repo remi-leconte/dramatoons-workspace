@@ -29,9 +29,10 @@ if refusees:
     for nom in refusees:
         print(f"  - nom de branche hors règle : {nom}", file=sys.stderr)
     print(
-        "  Règle : <label>/#<id>-<description>, label parmi feature, fix, refactor, infra, docs, tests ou hotfix ;\n"
-        "  description de 3 mots au plus, séparés par des tirets, chaque mot compté (« mot-de-passe » fait 3 mots),\n"
-        "  en minuscules sans accent et chiffres. Renommer avec git branch -m <nouveau-nom>, puis renvoyer.",
+        "  Noms acceptés : main, release/vX.Y.Z, ou <label>/#<id>-<description>, label parmi feature, fix, refactor,\n"
+        "  infra, docs, tests ou hotfix ; description de 3 mots au plus, séparés par des tirets, chaque mot compté\n"
+        "  (« mot-de-passe » fait 3 mots), en lettres minuscules sans accent et chiffres.\n"
+        "  Renommer avec git branch -m <nouveau-nom>, puis renvoyer.",
         file=sys.stderr,
     )
     sys.exit(1)
