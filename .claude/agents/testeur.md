@@ -30,6 +30,7 @@ L'agent principal te donne le ticket fonctionnel, les tickets techniques et la l
    - les régressions directes : les appels que fait le front (`front/src`, rechercher `api.`) vers les endpoints touchés restent autorisés pour les rôles qui les utilisent ;
    - côté front : chaque logique modifiée (fonction, composable, store), y compris les cas d'erreur de l'API.
    - Ne liste que ce que le diff change et ses régressions directes, pas toute l'application.
+   - Un script du workspace (hooks de `.githooks/`, `clone-all.sh`) n'a pas de cas à couvrir par un test écrit : l'agent principal l'essaie à la main et note ses essais dans la PR.
 3. Compare cette liste aux tests (ceux du diff, et les tests existants du sujet). Pour chaque cas :
    - **couvert** : un test le vérifie vraiment (bonnes données, bon appel, assertion sur ce que la règle exige) ;
    - **manquant** : aucun test ;
