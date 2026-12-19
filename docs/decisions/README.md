@@ -57,4 +57,5 @@ L'option retenue, et pourquoi au regard des critères.
 | [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | acceptée |
 | [0008](0008-retour-a-la-version-precedente.md) | Pouvoir toujours remettre la version précédente | acceptée |
 | [0009](0009-regles-d-un-nouveau-mot-de-passe.md) | Règles d'un nouveau mot de passe : longueur, et refus des mots de passe fuités | acceptée |
-| [0010](0010-mot-de-passe-actuel-avant-un-changement-sensible.md) | Redemander le mot de passe actuel avant un changement sensible du compte | acceptée |
+| [0010](0010-mot-de-passe-actuel-avant-un-changement-sensible.md) | Redemander le mot de passe actuel avant un changement sensible du compte | remplacée par [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md) |
+| [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md) | Redemander le mot de passe actuel avant un changement sensible du compte, login compris | acceptée |
