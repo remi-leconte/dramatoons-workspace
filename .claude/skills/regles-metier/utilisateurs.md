@@ -19,7 +19,7 @@
    - Le lien reste valable 1 h, même après avoir servi ou après l'envoi d'un autre lien : le réutiliser redit que l'email est vérifié.
    - Un changement d'email rend inutilisables les liens envoyés à l'ancienne adresse.
 2. L'utilisateur peut redemander un lien depuis son profil. La réponse est la même, que l'email soit inconnu, déjà vérifié ou non : le site ne révèle pas si une adresse a un compte.
-3. Créer un webtoon, modifier ou supprimer un webtoon (ses titres, son statut et sa couverture compris), et accéder à l'administration (webtoons, utilisateurs, suivis des autres) demandent un email vérifié, quel que soit le rôle.
+3. Créer un webtoon, modifier ou supprimer un webtoon (ses titres, son statut et sa couverture compris), et accéder à l'administration (webtoons, utilisateurs, suivis des autres) demandent un email vérifié, quel que soit le rôle (le site et la fiche de décision 0013 disent « validé » : c'est le même état, `user.verified`).
    - Sans email vérifié, le bouton de création, les boutons de modification et de suppression d'un webtoon modifiable, et l'administration restent proposés, mais mènent au profil, avec le message « Vous devez valider votre adresse email pour effectuer cette action. », d'où le lien se redemande (règle 2). L'API refuse aussi ces actions.
    - Un modérateur ou un administrateur sans email vérifié garde son rôle, affiché comme tel ; il n'a que les droits d'un utilisateur.
    - Une adresse vérifiée compte aussitôt, sans se reconnecter. Limite acceptée : dans un onglet resté ouvert pendant la vérification, le premier clic sur l'une de ces actions mène encore au profil ; le suivant est accepté.
