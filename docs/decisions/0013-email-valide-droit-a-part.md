@@ -13,7 +13,7 @@ Le site ferme les sessions d'un compte dont le rôle change ([0012](0012-coupure
 - Une adresse validée compte aussitôt, sans reconnexion.
 - Le rôle reste affiché tel quel : un modérateur sans email validé est toujours modérateur.
 - La connexion, la lecture et les suivis restent ouverts sans email validé.
-- Un contrôle d'administration ne peut pas oublier l'email validé.
+- Un seul droit à utiliser pour tout contrôle d'administration, qui comprend l'email validé.
 - Outils standard de Symfony.
 
 ## Options étudiées
@@ -29,7 +29,7 @@ Le rôle ne change pas : le retirer tant que l'email n'est pas validé changerai
 ## Conséquences
 - Une validation compte dès la requête suivante, pour le site comme pour l'extension.
 - Le site affiche toujours les commandes que le lecteur aurait avec un email validé, et le mène au profil ; il apprend l'état de l'email avec la session, et le relit après une validation et à l'ouverture du profil.
-- Tout nouveau contrôle d'administration passe par le droit « rôle et email validé ».
+- Tout nouveau contrôle d'administration passe par le droit « rôle et email validé » : rien ne l'impose automatiquement, la règle est écrite dans la documentation de l'API pour les développeurs.
 - Les comptes qui n'ont jamais validé leur email, le premier administrateur compris, sont limités jusqu'à la validation.
 
 ## Avantages et inconvénients des options
