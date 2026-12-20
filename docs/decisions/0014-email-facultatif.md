@@ -2,7 +2,7 @@
 
 - **État** : acceptée
 - **Date** : 2026-12-20
-- **Tickets** : [dramatoons-workspace#6](https://github.com/remi-leconte/dramatoons-workspace/issues/6), [dramatoons-api#216](https://github.com/remi-leconte/dramatoons-api/issues/216), [dramatoons-front#246](https://github.com/remi-leconte/dramatoons-front/issues/246), [dramatoons-workspace#129](https://github.com/remi-leconte/dramatoons-workspace/issues/129), [dramatoons-exploitation#20](https://github.com/remi-leconte/dramatoons-exploitation/issues/20)
+- **Tickets** : [dramatoons-workspace#6](https://github.com/remi-leconte/dramatoons-workspace/issues/6), [dramatoons-api#216](https://github.com/remi-leconte/dramatoons-api/issues/216), [dramatoons-front#246](https://github.com/remi-leconte/dramatoons-front/issues/246), [dramatoons-workspace#129](https://github.com/remi-leconte/dramatoons-workspace/issues/129)
 
 ## Contexte
 L'email était obligatoire à l'inscription et ne pouvait pas être retiré. Or le RGPD demande de ne collecter que les données nécessaires ([article 5, « minimisation des données »](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679)), et un compte qui ne fait que lire et suivre des webtoons n'a pas besoin d'adresse.
@@ -30,9 +30,9 @@ L'email reste unique quand il est donné, et la base l'impose désormais par un 
 Un autre moyen de récupération n'est pas mis en place pour l'instant : il ajouterait un mécanisme à garder sûr, pour un besoin qui n'est pas encore apparu.
 
 ## Conséquences
-- Un compte sans email validé ne peut pas récupérer son mot de passe oublié, ni recevoir les emails d'alerte sur son compte ; le site l'en avertit.
+- Un compte sans adresse, ou avec une adresse erronée, ne peut pas récupérer son mot de passe oublié, ni ne pourra recevoir les futurs emails d'alerte sur son compte ; le site l'en avertit.
 - Une inscription sans email n'envoie aucun lien de validation.
-- La création de l'index unique échoue s'il existe déjà des adresses en double : on vérifie leur absence avant la livraison.
+- De deux enregistrements simultanés avec la même adresse, la base refuse le second, qui reçoit une réponse « conflit ».
 - Revenir à la version précédente ne perd aucun compte, mais un compte sans email ne peut plus y être modifié sans qu'une adresse soit ajoutée en même temps.
 
 ## Avantages et inconvénients des options
@@ -42,7 +42,7 @@ Un autre moyen de récupération n'est pas mis en place pour l'instant : il ajou
 
 ### Email facultatif avec avertissement
 - Avantage : ne demande que le nécessaire ; contribuer exige toujours une adresse validée.
-- Inconvénient : un compte sans adresse validée qui oublie son mot de passe est perdu.
+- Inconvénient : un compte sans adresse, ou avec une adresse erronée, qui oublie son mot de passe est perdu.
 
 ### Email facultatif avec codes de secours
 - Avantage : un compte sans adresse peut être récupéré.
