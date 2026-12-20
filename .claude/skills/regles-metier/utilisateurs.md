@@ -55,5 +55,5 @@
 
 ### utilisateur - données visibles
 1. Le login, le rôle le plus haut et la date de création d'un compte sont lisibles par tout utilisateur connecté (pas par un visiteur non connecté).
-2. Toutes les autres informations (email, état de vérification, état du compte, liste des rôles, dates de modification et de dernière connexion) ne sont visibles que par l'utilisateur lui-même et les administrateurs.
+2. Toutes les autres informations (email, état de vérification, état du compte, liste des rôles, dates de modification et de dernière connexion) ne sont visibles que par l'utilisateur lui-même et les administrateurs dont l'email est vérifié (« vérification de l'email » 3).
 3. Qui a accès à la liste des utilisateurs : voir « administration » 1 et 2.
