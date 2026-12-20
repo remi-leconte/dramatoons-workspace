@@ -1,7 +1,7 @@
 # Règles métier : utilisateurs
 
 ### utilisateur - compte
-1. Tout le monde peut créer un compte avec un login, un email et un mot de passe. Le login et l'email sont uniques.
+1. Tout le monde peut créer un compte avec un login, un email et un mot de passe. Le login et l'email sont uniques, même pour deux inscriptions envoyées au même instant (la seconde reçoit « Une erreur est survenue lors de l'inscription. ») ; deux adresses qui ne diffèrent que par les majuscules sont la même adresse.
 2. Un nouveau compte a le rôle utilisateur (ROLE_USER), il est actif (user.publish = 1) et son email n'est pas vérifié (user.verified = 0).
 3. On se connecte avec son login (pas son email) et son mot de passe.
 4. Un compte désactivé (user.publish = 0) ne peut pas se connecter (message « Votre compte a été désactivé. »).
