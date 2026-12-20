@@ -5,7 +5,7 @@
 2. Un nouveau compte a le rôle utilisateur (ROLE_USER), il est actif (user.publish = 1) et son email n'est pas vérifié (user.verified = 0).
 3. On se connecte avec son login (pas son email) et son mot de passe.
 4. Un compte désactivé (user.publish = 0) ne peut pas se connecter (message « Votre compte a été désactivé. »).
-5. Un email non vérifié n'empêche pas de se connecter ni d'utiliser le site.
+5. Un email non vérifié n'empêche pas de se connecter, de lire, de suivre des webtoons, ni de supprimer son compte ; ce qu'il empêche : « vérification de l'email » 3.
 6. La session ne finit que si l'utilisateur ne revient pas, ou se déconnecte :
    - site : elle est gardée dans un cookie qu'aucun script de la page ne peut lire, toujours mémorisée (sans case « Se souvenir de moi »), et dure tant que l'utilisateur revient au moins une fois tous les 15 jours, sans durée maximale. Tous les onglets d'un navigateur partagent la même session : une déconnexion dans l'un vaut pour tous, qui l'affichent à leur prochaine action ; un onglet resté ouvert sans être connecté n'affiche une connexion faite dans un autre qu'une fois rechargé ;
    - extension : le jeton dure 15 min et se renouvelle automatiquement ; la session dure tant que l'extension sert au moins une fois tous les 15 jours, et au plus 60 jours après la connexion (même utilisée chaque jour, il faut alors se reconnecter). Chaque renouvellement remplace la clé de renouvellement : une clé déjà utilisée et présentée de nouveau est le signe d'une copie, et coupe cette session (pas les autres sessions du compte) ; la copie est notée dans le journal du serveur (login, nombre de sessions coupées, sans adresse IP), sans prévenir l'utilisateur.
@@ -19,6 +19,11 @@
    - Le lien reste valable 1 h, même après avoir servi ou après l'envoi d'un autre lien : le réutiliser redit que l'email est vérifié.
    - Un changement d'email rend inutilisables les liens envoyés à l'ancienne adresse.
 2. L'utilisateur peut redemander un lien depuis son profil. La réponse est la même, que l'email soit inconnu, déjà vérifié ou non : le site ne révèle pas si une adresse a un compte.
+3. Créer un webtoon, modifier ou supprimer un webtoon (ses titres, son statut et sa couverture compris), et accéder à l'administration (webtoons, utilisateurs, suivis des autres) demandent un email vérifié, quel que soit le rôle.
+   - Sans email vérifié, le bouton de création, les boutons de modification et de suppression d'un webtoon modifiable, et l'administration restent proposés, mais mènent au profil, avec le message « Vous devez valider votre adresse email pour effectuer cette action. », d'où le lien se redemande (règle 2). L'API refuse aussi ces actions.
+   - Un modérateur ou un administrateur sans email vérifié garde son rôle, affiché comme tel ; il n'a que les droits d'un utilisateur.
+   - Une adresse vérifiée compte aussitôt, sans se reconnecter. Limite acceptée : dans un onglet resté ouvert pendant la vérification, le premier clic sur l'une de ces actions mène encore au profil ; le suivant est accepté.
+   - La règle vaut pour tous les comptes, anciens compris, le premier administrateur aussi (« administration » 6).
 
 ### utilisateur - mot de passe oublié
 1. L'utilisateur saisit son email et reçoit un lien, valable 1 h, pour choisir un nouveau mot de passe. Si l'email est inconnu, le site ne le signale pas.
@@ -37,12 +42,12 @@
 4. Le compte « Utilisateur supprimé » ne peut pas être supprimé.
 
 ### utilisateur - administration
-1. Seuls les administrateurs ont accès à l'administration des utilisateurs (les modérateurs n'y ont pas accès).
+1. Seuls les administrateurs dont l'email est vérifié ont accès à l'administration des utilisateurs (les modérateurs n'y ont pas accès ; voir « vérification de l'email » 3).
 2. Un administrateur peut lister, filtrer et trier les utilisateurs, et voir leurs suivis.
 3. Un administrateur peut modifier le login, l'email et le rôle d'un utilisateur (un seul rôle : utilisateur, modérateur ou administrateur). Il ne peut pas modifier son mot de passe : il peut seulement lui envoyer l'email de mot de passe oublié (règle 4). Son propre login et son propre email, il les change depuis son profil, avec son mot de passe actuel (« profil » 1) : l'administration le refuse et renvoie vers le profil (« Pour changer votre propre login ou email, passez par votre profil. »).
 4. Un administrateur peut envoyer à un utilisateur l'email de mot de passe oublié, et supprimer son compte. Il n'envoie pas de lien de vérification : seul un changement d'email en envoie un (voir « vérification de l'email » 1), et l'utilisateur peut le redemander depuis son profil.
 5. Un administrateur peut activer ou désactiver un compte (user.publish). Un compte désactivé est refusé dès sa requête suivante, et ses sessions sont coupées : réactivé, il doit se reconnecter.
-6. Le premier administrateur est créé en ligne de commande (`app:create-admin`).
+6. Le premier administrateur est créé en ligne de commande (`app:create-admin`), avec un email non vérifié : il le vérifie depuis son profil (« vérification de l'email » 2) avant d'accéder à l'administration.
 
 ### utilisateur - rôles
 1. Trois rôles hiérarchiques : utilisateur < modérateur < administrateur. Chaque rôle a tous les droits du rôle inférieur.
