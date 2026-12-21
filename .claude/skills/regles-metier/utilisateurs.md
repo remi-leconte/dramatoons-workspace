@@ -25,7 +25,7 @@
    - Sans email vérifié, le bouton de création, les boutons de modification et de suppression d'un webtoon modifiable, et l'administration restent proposés, mais mènent au profil, avec le message « Vous devez valider votre adresse email pour effectuer cette action. », d'où le lien se redemande (règle 2) ; pour un compte sans email ni adresse en attente, le message est « Ajoutez une adresse email, puis validez-la, pour effectuer cette action. ». L'API refuse aussi ces actions.
    - Un modérateur ou un administrateur sans email vérifié garde son rôle, affiché comme tel ; il n'a que les droits d'un utilisateur.
    - Une adresse vérifiée compte aussitôt, sans se reconnecter. Limite acceptée : dans un onglet resté ouvert pendant la vérification, le premier clic sur l'une de ces actions mène encore au profil ; le suivant est accepté.
-   - La règle vaut pour tous les comptes, anciens compris, le premier administrateur aussi (« administration » 6).
+   - La règle vaut pour tous les comptes, anciens compris, le premier administrateur aussi (administration-utilisateurs.md, « administration » 6).
 
 ### utilisateur - mot de passe oublié
 1. L'utilisateur saisit son email et reçoit un lien, valable 1 h, pour choisir un nouveau mot de passe. Si l'email est inconnu, le site ne le signale pas. Un compte sans email ne peut donc pas récupérer son mot de passe.
@@ -43,14 +43,6 @@
    - publiés, ou dépubliés mais suivis par au moins une autre personne : ils sont attribués au compte « Utilisateur supprimé » (créé à l'installation par `app:create-deleted-user`).
 4. Le compte « Utilisateur supprimé » ne peut pas être supprimé.
 
-### utilisateur - administration
-1. Seuls les administrateurs dont l'email est vérifié ont accès à l'administration des utilisateurs (les modérateurs n'y ont pas accès ; voir « vérification de l'email » 3).
-2. Un administrateur peut lister, filtrer et trier les utilisateurs, et voir leurs suivis.
-3. Un administrateur peut modifier le login, l'email (retrait compris) et le rôle d'un utilisateur (un seul rôle : utilisateur, modérateur ou administrateur). Dans la liste des utilisateurs, un compte sans email affiche un tiret à la place de l'adresse. Il ne peut pas modifier son mot de passe : il peut seulement lui envoyer l'email de mot de passe oublié (règle 4). Son propre login et son propre email, il les change depuis son profil, avec son mot de passe actuel (« profil » 1) : l'administration le refuse et renvoie vers le profil (« Pour changer votre propre login ou email, passez par votre profil. »).
-4. Un administrateur peut envoyer à un utilisateur l'email de mot de passe oublié (bouton grisé pour un compte sans email), et supprimer son compte. Il n'envoie pas de lien de vérification : seul un changement d'email en envoie un (voir « vérification de l'email » 1), et l'utilisateur peut le redemander depuis son profil.
-5. Un administrateur peut activer ou désactiver un compte (user.publish). Un compte désactivé est refusé dès sa requête suivante, et ses sessions sont coupées : réactivé, il doit se reconnecter.
-6. Le premier administrateur est créé en ligne de commande (`app:create-admin`), avec un email non vérifié : il le vérifie depuis son profil (« vérification de l'email » 2) avant d'accéder à l'administration.
-
 ### utilisateur - rôles
 1. Trois rôles hiérarchiques : utilisateur < modérateur < administrateur. Chaque rôle a tous les droits du rôle inférieur.
 2. Le modérateur a des droits étendus sur les webtoons (voir webtoons.md). Ce qu'il peut voir et faire des suivis des autres utilisateurs : voir webtoons.md, « webtoon - autres » 1. Sur les comptes, il n'a que les droits d'un utilisateur (voir « administration » 1).
@@ -58,4 +50,4 @@
 ### utilisateur - données visibles
 1. Le login, le rôle le plus haut et la date de création d'un compte sont lisibles par tout utilisateur connecté (pas par un visiteur non connecté).
 2. Toutes les autres informations (email, adresse en attente, état de vérification, état du compte, liste des rôles, dates de modification et de dernière connexion) ne sont visibles que par l'utilisateur lui-même et les administrateurs dont l'email est vérifié (« vérification de l'email » 3).
-3. Qui a accès à la liste des utilisateurs : voir « administration » 1 et 2.
+3. Qui a accès à la liste des utilisateurs : voir administration-utilisateurs.md, « administration » 1 et 2.
