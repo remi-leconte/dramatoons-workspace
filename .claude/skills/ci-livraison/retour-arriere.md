@@ -2,6 +2,8 @@
 
 Revenir en arrière consiste à redéployer l'image précédente, en recette comme en production. Les migrations de l'API ne sont pas défaites (l'entrypoint de l'ancienne image ignore celles qu'il ne connaît pas), et il n'y a pas à le faire : la version précédente doit toujours fonctionner sur la base de la nouvelle (fiche [0008](../../../docs/decisions/0008-retour-a-la-version-precedente.md)). Ce n'est garanti que pour la version juste avant : en production, la dernière version livrée avant celle-ci ; en recette, l'image de la fusion juste avant.
 
+**Emails en attente** : une version ou une fusion d'avant l'envoi des emails en arrière-plan (fiche [0016](../../../docs/decisions/0016-envoi-des-emails-en-arriere-plan.md)) ne lit pas leur file, et n'enverrait jamais ceux qui y attendent. Avant d'y revenir, vérifier que la file est vide (commande : dépôt privé `exploitation/`, « Commandes courantes »), en recette comme en production.
+
 ## Recette
 - Dans GitHub, ouvrir le run « Publication » de la fusion juste avant (pour la première fusion d'une release : la dernière de la release précédente) et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
 - Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu.

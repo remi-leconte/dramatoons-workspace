@@ -63,3 +63,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0013](0013-email-valide-droit-a-part.md) | L'email validé, un droit à part et non un rôle | acceptée |
 | [0014](0014-email-facultatif.md) | L'email facultatif, unique quand il est donné | acceptée |
 | [0015](0015-adresse-email-en-attente.md) | L'adresse email en attente jusqu'à sa validation | acceptée |
+| [0016](0016-envoi-des-emails-en-arriere-plan.md) | L'envoi des emails en arrière-plan | acceptée |

@@ -78,8 +78,8 @@ flowchart TB
     subgraph apic["API"]
         apinginx["nginx<br/>serveur web"]
         php["php-fpm<br/>Symfony, API Platform"]
-        worker["worker<br/>tâches planifiées"]
-        mariadb[("MariaDB<br/>comptes, webtoons, suivis")]
+        worker["worker<br/>emails, tâches planifiées"]
+        mariadb[("MariaDB<br/>comptes, webtoons, suivis,<br/>emails à envoyer")]
         redis[("Redis<br/>sessions, cache,<br/>limites")]
         couv[("Couvertures<br/>volume de fichiers")]
     end
@@ -96,10 +96,10 @@ flowchart TB
     php --> mariadb
     php --> redis
     php -->|"enregistre"| couv
-    php --> emails
     php -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
     worker --> mariadb
     worker --> redis
+    worker --> emails
 
     classDef conteneur fill:#438dd5,color:#fff,stroke:#2e6295
     classDef donnees fill:#2e6295,color:#fff,stroke:#1d4060
@@ -116,13 +116,13 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | Site | Application d'une seule page : catalogue, fiche d'un webtoon, bibliothèque, compte, administration. Il lit l'adresse de l'API au démarrage, pour que la même image serve la recette et la production. | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) |
 | Extension | Surligne les webtoons suivis dans les pages visitées ; seul son arrière-plan appelle l'API. | [dramatoons-browser-extension](https://github.com/remi-leconte/dramatoons-browser-extension) |
 | API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
-| worker | Même image que l'API, exécute les tâches planifiées (nettoyage des sessions expirées de l'extension). | dramatoons-api |
-| MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. | dramatoons-api |
+| worker | Même image que l'API. Envoie les emails que l'API a mis en file, avec de nouveaux essais pendant une panne du service d'envoi, et exécute les tâches planifiées (nettoyage des sessions expirées de l'extension). | dramatoons-api |
+| MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. File des emails à envoyer, et emails gardés de côté après l'échec de tous leurs essais. | dramatoons-api |
 | Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, état des tâches planifiées. | dramatoons-api |
 | Couvertures | Images de couverture envoyées depuis le site, servies directement par le serveur web de l'API. | dramatoons-api |
 | Proxy | Seule entrée depuis Internet : HTTPS, aiguillage vers le site ou l'API, adresse du visiteur transmise à l'API, recette réservée aux appareils autorisés. | [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) (modèle public) |
 
-Pourquoi le site et l'API partagent un même domaine : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md).
+Pourquoi le site et l'API partagent un même domaine : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md). Pourquoi les emails partent en arrière-plan, par le worker : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md).
 
 ## 5. Déploiement et environnements
 
