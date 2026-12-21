@@ -21,7 +21,7 @@ La documentation de Symfony prévoit l'envoi des emails en arrière-plan, par un
 - Envoi en arrière-plan, file gardée dans Redis.
 
 ## Décision
-Envoi en arrière-plan, file gardée dans la base de données. L'API met l'email dans la file et répond aussitôt ; le worker, qui exécutait déjà les tâches planifiées, l'envoie. Un envoi qui échoue est réessayé, de plus en plus espacé, pendant moins de 15 minutes, bien avant l'expiration des liens ; ensuite, l'email est gardé de côté pour l'administrateur, et la personne redemande le lien.
+Envoi en arrière-plan, file gardée dans la base de données. L'API met l'email dans la file et répond aussitôt ; le worker, qui exécutait déjà les tâches planifiées, l'envoie. Un envoi qui échoue est réessayé, de plus en plus espacé, pendant un temps court qui se termine bien avant l'expiration des liens ; ensuite, l'email est gardé de côté pour l'administrateur, et la personne redemande le lien.
 
 La base de données plutôt que Redis : la file est comprise dans ses sauvegardes, et le transport de Symfony pour Redis demande une extension de PHP que l'image de l'API n'a pas.
 
@@ -29,6 +29,7 @@ La base de données plutôt que Redis : la file est comprise dans ses sauvegarde
 - Une panne du service d'envoi ne se voit plus sur le site ; l'email arrive quelques secondes après la demande, ou après la panne.
 - Un email qui n'a pas pu partir pendant les nouveaux essais n'est pas renvoyé tout seul : la personne redemande le lien.
 - Le worker devient nécessaire à l'envoi des emails : s'il est arrêté, les emails attendent dans la file.
+- Limite acceptée : un email en file contient son lien, alors que la base ne garde d'habitude qu'une empreinte du lien de mot de passe oublié. Pendant une panne de l'envoi, un lien encore valable reste donc lisible dans la base, et dans une sauvegarde faite à ce moment, jusqu'à son expiration. Ne pas garder le lien demanderait du code fait maison (chiffrer la file, ou fabriquer le lien au moment de l'envoi), alors que l'envoi en arrière-plan est la pratique standard.
 - Un retour arrière vers une version qui ne lit pas la file laisserait les emails en attente sans les envoyer : la file doit être vide avant d'y revenir.
 - Les emails ajoutés ensuite passent aussi par la file, sans rien à prévoir de plus.
 
