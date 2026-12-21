@@ -1,6 +1,6 @@
 # 0004. Limite des tentatives de connexion, commune au site et à l'extension
 
-- **État** : acceptée
+- **État** : remplacée par [0017](0017-limite-des-tentatives-de-connexion-par-compte.md)
 - **Date** : 2026-12-06
 - **Tickets** : [dramatoons-workspace#7](https://github.com/remi-leconte/dramatoons-workspace/issues/7), [dramatoons-api#185](https://github.com/remi-leconte/dramatoons-api/issues/185), [dramatoons-front#223](https://github.com/remi-leconte/dramatoons-front/issues/223), [dramatoons-browser-extension#25](https://github.com/remi-leconte/dramatoons-browser-extension/issues/25)
 

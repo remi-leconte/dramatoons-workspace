@@ -51,7 +51,7 @@ L'option retenue, et pourquoi au regard des critères.
 | [0001](0001-livraison-par-version.md) | Livraison par version, recettée avant la production | acceptée |
 | [0002](0002-relecture-ia-des-pr.md) | Relecture IA de chaque pull request dans GitHub Actions | acceptée |
 | [0003](0003-sessions-du-site-et-de-l-extension.md) | Session du site par cookie protégé, session de l'extension par jetons renouvelés | acceptée |
-| [0004](0004-limite-des-tentatives-de-connexion.md) | Limite des tentatives de connexion, commune au site et à l'extension | acceptée |
+| [0004](0004-limite-des-tentatives-de-connexion.md) | Limite des tentatives de connexion, commune au site et à l'extension | remplacée par [0017](0017-limite-des-tentatives-de-connexion-par-compte.md) |
 | [0005](0005-recette-reservee-aux-appareils-autorises.md) | Recette réservée aux appareils autorisés par VPN, plutôt que protégée par mot de passe | acceptée |
 | [0006](0006-depots-et-workspace-commun.md) | Un dépôt par partie, et un workspace commun | acceptée |
 | [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | remplacée par [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md) |
@@ -64,3 +64,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0014](0014-email-facultatif.md) | L'email facultatif, unique quand il est donné | acceptée |
 | [0015](0015-adresse-email-en-attente.md) | L'adresse email en attente jusqu'à sa validation | acceptée |
 | [0016](0016-envoi-des-emails-en-arriere-plan.md) | L'envoi des emails en arrière-plan | acceptée |
+| [0017](0017-limite-des-tentatives-de-connexion-par-compte.md) | Limite des tentatives de connexion, par adresse et par compte | acceptée |
