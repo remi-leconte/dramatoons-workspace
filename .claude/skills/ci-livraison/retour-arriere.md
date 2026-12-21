@@ -4,6 +4,7 @@ Revenir en arrière consiste à redéployer l'image précédente, en recette com
 
 **Emails en attente** : une version ou une fusion d'avant l'envoi des emails en arrière-plan (fiche [0016](../../../docs/decisions/0016-envoi-des-emails-en-arriere-plan.md)) ne lit pas leur file, et n'enverrait jamais ceux qui y attendent. Avant d'y revenir, en recette comme en production, attendre que la file des emails à envoyer soit vide, nouveaux essais compris (mesure : dépôt privé `exploitation/`, « Commandes courantes »). Cela prend au plus la durée des nouveaux essais, même pendant une panne du service d'envoi. Les emails gardés de côté ne comptent pas : aucune des deux versions ne les envoie seule.
 - Limite acceptée : un email mis en file entre cette vérification et le redéploiement ne part pas ; la personne redemande le lien.
+- Si le worker de la version en place ne traite plus la file, elle ne se vide pas : revenir quand même ; les emails encore en attente ne partent pas, et les personnes redemandent le lien.
 
 ## Recette
 - Dans GitHub, ouvrir le run « Publication » de la fusion juste avant (pour la première fusion d'une release : la dernière de la release précédente) et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
