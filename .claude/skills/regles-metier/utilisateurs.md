@@ -45,7 +45,7 @@
 
 ### utilisateur - rôles
 1. Trois rôles hiérarchiques : utilisateur < modérateur < administrateur. Chaque rôle a tous les droits du rôle inférieur.
-2. Le modérateur a des droits étendus sur les webtoons (voir webtoons.md). Ce qu'il peut voir et faire des suivis des autres utilisateurs : voir webtoons.md, « webtoon - autres » 1. Sur les comptes, il n'a que les droits d'un utilisateur (voir « administration » 1).
+2. Le modérateur a des droits étendus sur les webtoons (voir webtoons.md). Ce qu'il peut voir et faire des suivis des autres utilisateurs : voir webtoons.md, « webtoon - autres » 1. Sur les comptes, il n'a que les droits d'un utilisateur (voir administration-utilisateurs.md, « administration » 1).
 
 ### utilisateur - données visibles
 1. Le login, le rôle le plus haut et la date de création d'un compte sont lisibles par tout utilisateur connecté (pas par un visiteur non connecté).
