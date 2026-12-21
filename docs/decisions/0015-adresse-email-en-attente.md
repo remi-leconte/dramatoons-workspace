@@ -7,7 +7,7 @@
 ## Contexte
 Une adresse saisie à l'inscription ou dans le profil devient aussitôt celle du compte, même jamais validée : elle reçoit le lien de mot de passe oublié. Changer d'adresse remplace aussitôt l'ancienne, sans la prévenir, et le compte perd sa validation.
 
-Le site refuse aussi une adresse déjà utilisée par un autre compte, ce qui permet à n'importe qui de savoir qu'une adresse a un compte. La pratique de référence demande la même réponse dans les deux cas ([OWASP, messages d'erreur de l'authentification](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-and-error-messages)). Or si le site répond qu'un compte est créé, la personne qui teste une adresse peut ensuite essayer de s'y connecter : l'échec trahirait l'adresse.
+Le site refuse aussi une adresse déjà utilisée par un autre compte, ce qui permet à n'importe qui de savoir qu'une adresse a un compte. La pratique de référence demande la même réponse dans les deux cas ([OWASP, messages d'erreur de l'authentification](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-and-error-messages)). Or répondre « compte créé » sans en créer ne suffit pas : la personne qui teste une adresse peut ensuite essayer de s'y connecter, et l'échec trahirait l'adresse.
 
 Pour un changement d'adresse, la même source recommande de garder la nouvelle adresse comme un changement en attente, de ne l'appliquer qu'après confirmation par un lien envoyé à cette adresse, et de prévenir l'ancienne ([OWASP, changer l'adresse email d'un compte](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#changing-a-users-registered-email-address)).
 
@@ -23,7 +23,7 @@ Pour un changement d'adresse, la même source recommande de garder la nouvelle a
 - Connexion autorisée seulement après la validation de l'adresse.
 
 ## Décision
-Adresse en attente jusqu'à sa validation, à l'inscription comme dans le profil : l'adresse du compte n'est jamais qu'une adresse validée. Une adresse saisie est gardée à part, reçoit le lien de validation, et ne devient l'adresse du compte qu'à l'ouverture de ce lien ; jusque-là, l'ancienne adresse reste celle du compte.
+Adresse en attente jusqu'à sa validation, à l'inscription comme dans le profil : l'adresse du compte n'est jamais qu'une adresse validée. Une adresse saisie est gardée à part, reçoit le lien de validation, et ne devient l'adresse du compte qu'à l'ouverture de ce lien ; jusque-là, l'ancienne adresse reste celle du compte. À l'inscription, le compte est donc vraiment créé, avec l'adresse en attente : sa connexion réussit, que l'adresse ait déjà un compte ou non, et ne révèle rien.
 
 La connexion après validation est écartée : un compte sans email ne pourrait jamais se connecter, ce qui contredit [0014](0014-email-facultatif.md).
 
@@ -43,5 +43,5 @@ La connexion après validation est écartée : un compte sans email ne pourrait 
 - Inconvénient : un lecteur qui ne valide pas son adresse ne peut pas récupérer son mot de passe ; une donnée de plus par compte, et deux versions pour la livrer.
 
 ### Connexion après validation
-- Avantage : ferme aussi l'essai de connexion après une inscription.
+- Avantage : l'adresse saisie reste la seule, sans donnée en plus ; aucun compte non validé ne se connecte, donc la connexion ne révèle rien.
 - Inconvénient : incompatible avec l'email facultatif, et oblige chaque nouveau lecteur à ouvrir un email avant sa première connexion.
