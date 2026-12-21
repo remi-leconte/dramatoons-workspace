@@ -2,7 +2,7 @@
 
 - **État** : acceptée
 - **Date** : 2026-12-20
-- **Tickets** : [dramatoons-workspace#6](https://github.com/remi-leconte/dramatoons-workspace/issues/6), [dramatoons-api#216](https://github.com/remi-leconte/dramatoons-api/issues/216), [dramatoons-front#246](https://github.com/remi-leconte/dramatoons-front/issues/246), [dramatoons-workspace#129](https://github.com/remi-leconte/dramatoons-workspace/issues/129)
+- **Tickets** : préparation, [dramatoons-workspace#131](https://github.com/remi-leconte/dramatoons-workspace/issues/131), [dramatoons-api#216](https://github.com/remi-leconte/dramatoons-api/issues/216), [dramatoons-front#246](https://github.com/remi-leconte/dramatoons-front/issues/246), [dramatoons-workspace#132](https://github.com/remi-leconte/dramatoons-workspace/issues/132) ; email facultatif, [dramatoons-workspace#6](https://github.com/remi-leconte/dramatoons-workspace/issues/6), [dramatoons-api#218](https://github.com/remi-leconte/dramatoons-api/issues/218), [dramatoons-front#248](https://github.com/remi-leconte/dramatoons-front/issues/248), [dramatoons-workspace#129](https://github.com/remi-leconte/dramatoons-workspace/issues/129)
 
 ## Contexte
 L'email était obligatoire à l'inscription et ne pouvait pas être retiré. Or le RGPD demande de ne collecter que les données nécessaires ([article 5, « minimisation des données »](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679)), et un compte qui ne fait que lire et suivre des webtoons n'a pas besoin d'adresse.
@@ -33,7 +33,7 @@ Un autre moyen de récupération n'est pas mis en place pour l'instant : il ajou
 - Un compte sans adresse, ou avec une adresse erronée, ne peut pas récupérer son mot de passe oublié, ni ne pourra recevoir les futurs emails d'alerte sur son compte ; le site l'en avertit.
 - Une inscription sans email n'envoie aucun lien de validation.
 - De deux enregistrements simultanés avec la même adresse, la base refuse le second, qui reçoit une réponse « conflit ».
-- Revenir à la version précédente ne perd aucun compte, mais un compte sans email ne peut plus y être modifié sans qu'une adresse soit ajoutée en même temps.
+- Le changement est livré en deux versions ([0008](0008-retour-a-la-version-precedente.md)) : la première sait déjà afficher et modifier un compte sans email, et impose l'unicité en base ; la seconde rend l'email facultatif. Revenir de la seconde à la première ne gêne donc aucun compte.
 
 ## Avantages et inconvénients des options
 ### Email obligatoire
