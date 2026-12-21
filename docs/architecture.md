@@ -205,7 +205,7 @@ Ce schéma vaut pour l'API et le front. Pour en savoir plus :
 ## 7. Concepts transverses
 
 ### Comptes, rôles et droits
-Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-metier/). Où ces droits sont contrôlés : ligne « API » du tableau de la section 4. Pourquoi l'email validé est un droit à part et non un rôle : [0013](decisions/0013-email-valide-droit-a-part.md). Pourquoi l'email est facultatif, et unique en base quand il est donné : [0014](decisions/0014-email-facultatif.md).
+Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-metier/). Où ces droits sont contrôlés : ligne « API » du tableau de la section 4. Pourquoi l'email validé est un droit à part et non un rôle : [0013](decisions/0013-email-valide-droit-a-part.md). Pourquoi l'email est facultatif, et unique en base quand il est donné : [0014](decisions/0014-email-facultatif.md). Pourquoi une adresse saisie reste en attente jusqu'à sa validation : [0015](decisions/0015-adresse-email-en-attente.md).
 
 ### Sessions
 - Comment le site et l'extension gardent une session, et les protections de chacun : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md).

@@ -62,3 +62,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md) | Couper toutes les sessions d'un compte, et mettre à jour la protection des mots de passe à la connexion | acceptée |
 | [0013](0013-email-valide-droit-a-part.md) | L'email validé, un droit à part et non un rôle | acceptée |
 | [0014](0014-email-facultatif.md) | L'email facultatif, unique quand il est donné | acceptée |
+| [0015](0015-adresse-email-en-attente.md) | L'adresse email en attente jusqu'à sa validation | acceptée |
