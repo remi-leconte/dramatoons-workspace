@@ -43,6 +43,7 @@ flowchart TB
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
     dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login"| emails
     dramatoons -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
+    lecteur -.->|"répond à un email du site<br/>(boîte de l'administrateur)"| modo
     dev -->|"tickets, code, validation"| github
     github -->|"livre le site et l'API"| dramatoons
 
@@ -221,7 +222,7 @@ Règles d'un nouveau mot de passe, vérification des fuites, ce qui se passe qua
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
 
 ### Emails
-Les emails partent en arrière-plan, par une file gardée dans la base : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md). Limite acceptée : pendant une panne de l'envoi, un email en attente garde dans la base, et dans une sauvegarde faite à ce moment, un lien encore valable (mot de passe oublié ou validation de l'adresse), jusqu'à son expiration.
+Les emails partent en arrière-plan, par une file gardée dans la base : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md). Ils partent de l'adresse de contact du domaine, qui reçoit aussi les réponses des lecteurs : une réponse arrive dans la boîte de l'administrateur, sans passer par les serveurs de Dramatoons. Limite acceptée : pendant une panne de l'envoi, un email en attente garde dans la base, et dans une sauvegarde faite à ce moment, un lien encore valable (mot de passe oublié ou validation de l'adresse), jusqu'à son expiration.
 
 ### Secrets
 Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret a au plus une copie de conservation : aucune s'il se régénère, sinon dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
