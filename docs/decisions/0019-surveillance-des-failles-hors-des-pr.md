@@ -15,7 +15,7 @@ Les contrôles des tickets ne lançaient déjà pas cet outil : une faille publi
 - Repérer les failles de l'API sans attendre que GitHub les revoie.
 - Ne bloquer ni un ticket ni une livraison à cause d'une faille sans rapport avec eux : la correction se fait par un ticket dédié.
 - Pas de procédure avec des exceptions à retenir.
-- Outils standard, sans programme maison.
+- Outils standard : rien à entretenir au-delà d'une courte mise en forme du résultat dans le workflow.
 
 ## Options étudiées
 - Alertes de GitHub seules.
@@ -28,7 +28,7 @@ Les contrôles des tickets ne lançaient déjà pas cet outil : une faille publi
 ## Décision
 La vérification planifiée, toujours réussie : `composer audit` passe chaque jour sur la version en production, à chaque modification d'une version, et à la main. Il donne le décompte des failles par gravité dans un avertissement, fait pour être lu par la ligne des failles des tickets, qu'apporte un ticket à part. Les alertes de GitHub restent activées.
 
-C'est la seule option qui repère les failles non revues sans rien bloquer et sans programme maison. Une vérification en échec bloquerait : GitHub attache le résultat d'une vérification au dernier état du code sur lequel elle a tourné, et une vérification en échec apparaîtrait donc en rouge dans chaque demande de fusion qui part de cet état (mise en production, report de la production dans la version suivante, correction urgente), où la règle du projet arrête la fusion. Il faudrait alors une exception à chacun de ces endroits.
+C'est la seule option qui repère les failles non revues sans rien bloquer et sans autre programme qu'une courte mise en forme du résultat (tableau et décompte). Une vérification en échec bloquerait : GitHub attache le résultat d'une vérification au dernier état du code sur lequel elle a tourné, et une vérification en échec apparaîtrait donc en rouge dans chaque demande de fusion qui part de cet état (mise en production, report de la production dans la version suivante, correction urgente), où la règle du projet arrête la fusion. Il faudrait alors une exception à chacun de ces endroits.
 
 ## Conséquences
 - Une faille ne se voit pas d'un coup d'œil dans GitHub par une croix rouge, seulement dans l'avertissement de la vérification ; c'est la ligne des failles des tickets qui doit prévenir. Jusqu'à l'arrivée de cette ligne, une faille ne se voit qu'en ouvrant la vérification dans GitHub.
@@ -55,4 +55,4 @@ C'est la seule option qui repère les failles non revues sans rien bloquer et sa
 
 ### Résultat converti au format des alertes de code de GitHub
 - Avantage : toutes les failles au même endroit dans GitHub.
-- Inconvénient : l'outil ne produit pas ce format ; il faudrait écrire et entretenir un programme de conversion.
+- Inconvénient : l'outil ne produit pas ce format, bien plus riche qu'un tableau et un décompte (description de chaque règle, emplacement de chaque faille dans le code) ; il faudrait écrire et entretenir un programme de conversion, et envoyer ses résultats à GitHub par une étape de plus.
