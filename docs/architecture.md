@@ -41,7 +41,7 @@ flowchart TB
     modo -->|"publie, modère"| dramatoons
     lecteur -.->|"lit les webtoons"| plateformes
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
-    dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse"| emails
+    dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative"| emails
     dramatoons -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
     dev -->|"tickets, code, validation"| github
     github -->|"livre le site et l'API"| dramatoons
@@ -118,7 +118,7 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
 | worker | Même image que l'API. Envoie les emails que l'API a mis en file, avec de nouveaux essais pendant une panne du service d'envoi, et exécute les tâches planifiées (nettoyage des sessions expirées de l'extension). | dramatoons-api |
 | MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. File des emails à envoyer, et emails gardés de côté après l'échec de tous leurs essais. | dramatoons-api |
-| Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, état des tâches planifiées. | dramatoons-api |
+| Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion et des emails de tentative, état des tâches planifiées. | dramatoons-api |
 | Couvertures | Images de couverture envoyées depuis le site, servies directement par le serveur web de l'API. | dramatoons-api |
 | Proxy | Seule entrée depuis Internet : HTTPS, aiguillage vers le site ou l'API, adresse du visiteur transmise à l'API, recette réservée aux appareils autorisés. | [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) (modèle public) |
 
@@ -227,7 +227,7 @@ Les emails partent en arrière-plan, par une file gardée dans la base : [0016](
 Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret a au plus une copie de conservation : aucune s'il se régénère, sinon dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
 
 ### Données
-MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API en recette et en production. La version précédente doit toujours fonctionner sur la base de la nouvelle : [0008](decisions/0008-retour-a-la-version-precedente.md).
+MariaDB garde les données de référence ; Redis ne garde que ce qui peut se perdre (une session perdue est recréée par le cookie « se souvenir de moi », un compteur perdu redonne quelques essais de connexion, ou un email de tentative avant la fin des 20 minutes). Le schéma de la base évolue par migrations, appliquées au démarrage de l'API en recette et en production. La version précédente doit toujours fonctionner sur la base de la nouvelle : [0008](decisions/0008-retour-a-la-version-precedente.md).
 
 ### Sauvegardes et reprise
 Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
