@@ -26,13 +26,13 @@ Les contrôles des tickets ne lançaient déjà pas cet outil : une faille publi
 - Résultat converti au format des alertes de code de GitHub, pour l'afficher à côté des alertes des composants.
 
 ## Décision
-La vérification planifiée, toujours réussie : `composer audit` passe chaque jour sur la version en production, à chaque modification d'une version, et à la main. Il donne le décompte des failles par gravité dans un avertissement, que la ligne des failles des tickets relaie. Les alertes de GitHub restent activées.
+La vérification planifiée, toujours réussie : `composer audit` passe chaque jour sur la version en production, à chaque modification d'une version, et à la main. Il donne le décompte des failles par gravité dans un avertissement, fait pour être lu par la ligne des failles des tickets, qu'apporte un ticket à part. Les alertes de GitHub restent activées.
 
-Elle seule repère les failles non revues sans jamais bloquer : GitHub attache le résultat d'une vérification au dernier état du code sur lequel elle a tourné, et une vérification en échec apparaîtrait donc en rouge dans chaque demande de fusion qui part de cet état (mise en production, report de la production dans la version suivante, correction urgente), où la règle du projet arrête la fusion. Il faudrait alors une exception à chacun de ces endroits.
+C'est la seule option qui repère les failles non revues sans rien bloquer et sans programme maison. Une vérification en échec bloquerait : GitHub attache le résultat d'une vérification au dernier état du code sur lequel elle a tourné, et une vérification en échec apparaîtrait donc en rouge dans chaque demande de fusion qui part de cet état (mise en production, report de la production dans la version suivante, correction urgente), où la règle du projet arrête la fusion. Il faudrait alors une exception à chacun de ces endroits.
 
 ## Conséquences
-- Une faille ne se voit pas d'un coup d'œil dans GitHub par une croix rouge, seulement dans l'avertissement de la vérification ; c'est la ligne des failles des tickets qui prévient.
-- Une vérification qui n'a pas pu se faire donne aussi un avertissement, et non un échec.
+- Une faille ne se voit pas d'un coup d'œil dans GitHub par une croix rouge, seulement dans l'avertissement de la vérification ; c'est la ligne des failles des tickets qui doit prévenir. Jusqu'à l'arrivée de cette ligne, une faille ne se voit qu'en ouvrant la vérification dans GitHub.
+- Une vérification qui n'a pas pu se faire donne aussi un avertissement, et non un échec. Seule une panne pendant la préparation de la machine (installation des outils) peut encore la mettre en échec ; elle se relance alors.
 - GitHub arrête les vérifications planifiées d'un dépôt public sans activité depuis 60 jours ; elles se réactivent à la main.
 - Le site garde les alertes de GitHub, qui signalent déjà ses failles.
 
