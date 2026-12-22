@@ -42,7 +42,7 @@ flowchart TB
     lecteur -.->|"lit les webtoons"| plateformes
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
     dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login"| emails
-    dramatoons -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
+    dramatoons -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
     dev -->|"tickets, code, validation"| github
     github -->|"livre le site et l'API"| dramatoons
 
@@ -96,7 +96,7 @@ flowchart TB
     php --> mariadb
     php --> redis
     php -->|"enregistre"| couv
-    php -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
+    php -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
     worker --> mariadb
     worker --> redis
     worker --> emails
@@ -215,7 +215,7 @@ Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-m
 Ce qui est limité (par adresse et par compte), et comment l'adresse du visiteur est connue : [0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md). Les mêmes compteurs reçoivent les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
 
 ### Mots de passe
-Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
+Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md). Changement imposé d'un mot de passe fuité, repéré à la connexion : [0018](decisions/0018-changement-impose-d-un-mot-de-passe-fuite.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
 
 ### Échanges et chiffrement
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).

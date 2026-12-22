@@ -65,3 +65,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0015](0015-adresse-email-en-attente.md) | L'adresse email en attente jusqu'à sa validation | acceptée |
 | [0016](0016-envoi-des-emails-en-arriere-plan.md) | L'envoi des emails en arrière-plan | acceptée |
 | [0017](0017-limite-des-tentatives-de-connexion-par-compte.md) | Limite des tentatives de connexion, par adresse et par compte | acceptée |
+| [0018](0018-changement-impose-d-un-mot-de-passe-fuite.md) | Changement imposé d'un mot de passe fuité, repéré à la connexion | acceptée |
