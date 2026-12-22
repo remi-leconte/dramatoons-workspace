@@ -42,7 +42,7 @@ flowchart TB
     lecteur -.->|"lit les webtoons"| plateformes
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
     dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login"| emails
-    dramatoons -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
+    dramatoons -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
     dev -->|"tickets, code, validation"| github
     github -->|"livre le site et l'API"| dramatoons
 
@@ -96,7 +96,7 @@ flowchart TB
     php --> mariadb
     php --> redis
     php -->|"enregistre"| couv
-    php -->|"début de l'empreinte<br/>d'un mot de passe choisi"| fuites
+    php -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
     worker --> mariadb
     worker --> redis
     worker --> emails
@@ -212,10 +212,10 @@ Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-m
 - Ce qui coupe les sessions d'un compte, et la mise à jour de la protection des mots de passe à la connexion : [0012](decisions/0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md).
 
 ### Tentatives de connexion
-Ce qui est limité (par adresse et par compte), et comment l'adresse du visiteur est connue : [0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md). Les mêmes compteurs reçoivent les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
+Ce qui est limité (par adresse et par compte), et comment l'adresse du visiteur est connue : [0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md). Les mêmes compteurs reçoivent les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md), et par le changement imposé d'un mot de passe fuité, sans session : [0018](decisions/0018-regles-des-mots-de-passe-et-changement-impose.md).
 
 ### Mots de passe
-Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
+Règles d'un nouveau mot de passe, vérification des fuites, ce qui se passe quand le service ne répond pas, et changement imposé d'un mot de passe fuité repéré à la connexion : [0018](decisions/0018-regles-des-mots-de-passe-et-changement-impose.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
 
 ### Échanges et chiffrement
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
@@ -233,7 +233,7 @@ MariaDB garde les données de référence ; Redis ne garde que ce qui peut se pe
 Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
 
 ### Journaux
-Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée, mot de passe accepté sans vérification des fuites), sans adresse IP.
+Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée, mot de passe accepté, au choix ou à la connexion, sans vérification des fuites), sans adresse IP.
 
 ## 8. Choix d'architecture
 
@@ -245,6 +245,6 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 - **Un seul développeur** : la relecture humaine des changements est faite avant le commit, puis complétée par la relecture IA ; la documentation (skills, fiches, ce dossier) doit rester à jour pour qu'un autre puisse reprendre le projet.
 - **Cache évincé sous pression mémoire** : ce que garde le cache est à la ligne « Redis » du tableau de la section 4, et l'effet d'une perte dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md), [0012](decisions/0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md)).
 - **Blocage d'un compte par un tiers** : quelqu'un qui connaît un login peut empêcher pour un temps les nouvelles connexions de ce compte ; ses sessions ouvertes continuent, et le mot de passe oublié le débloque, sauf un compte sans adresse email, qui attend la fin du blocage ([0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md)).
-- **Base des mots de passe fuités** : service extérieur ; s'il ne répond pas, un nouveau mot de passe est accepté sans cette vérification ([0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md)).
+- **Base des mots de passe fuités** : service extérieur ; s'il ne répond pas, un nouveau mot de passe est accepté sans cette vérification ; la connexion par mot de passe l'attend aussi (délai court), puis se fait sans vérification : un mot de passe fuité se connecte pendant la panne ([0018](decisions/0018-regles-des-mots-de-passe-et-changement-impose.md)).
 - **Dépendance à GitHub** : tickets, intégration continue, registre d'images et relecture IA y sont ; sans GitHub, plus de livraison automatique, mais le site continue de tourner.
 - **Relecture IA** : son coût et ses limites sont dans sa fiche ([0002](decisions/0002-relecture-ia-des-pr.md)).

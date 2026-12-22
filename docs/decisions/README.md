@@ -56,7 +56,7 @@ L'option retenue, et pourquoi au regard des critères.
 | [0006](0006-depots-et-workspace-commun.md) | Un dépôt par partie, et un workspace commun | acceptée |
 | [0007](0007-coupure-des-sessions-d-un-compte.md) | Couper toutes les sessions d'un compte | remplacée par [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md) |
 | [0008](0008-retour-a-la-version-precedente.md) | Pouvoir toujours remettre la version précédente | acceptée |
-| [0009](0009-regles-d-un-nouveau-mot-de-passe.md) | Règles d'un nouveau mot de passe : longueur, et refus des mots de passe fuités | acceptée |
+| [0009](0009-regles-d-un-nouveau-mot-de-passe.md) | Règles d'un nouveau mot de passe : longueur, et refus des mots de passe fuités | remplacée par [0018](0018-regles-des-mots-de-passe-et-changement-impose.md) |
 | [0010](0010-mot-de-passe-actuel-avant-un-changement-sensible.md) | Redemander le mot de passe actuel avant un changement sensible du compte | remplacée par [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md) |
 | [0011](0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md) | Redemander le mot de passe actuel avant un changement sensible du compte, login compris | acceptée |
 | [0012](0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md) | Couper toutes les sessions d'un compte, et mettre à jour la protection des mots de passe à la connexion | acceptée |
@@ -65,3 +65,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0015](0015-adresse-email-en-attente.md) | L'adresse email en attente jusqu'à sa validation | acceptée |
 | [0016](0016-envoi-des-emails-en-arriere-plan.md) | L'envoi des emails en arrière-plan | acceptée |
 | [0017](0017-limite-des-tentatives-de-connexion-par-compte.md) | Limite des tentatives de connexion, par adresse et par compte | acceptée |
+| [0018](0018-regles-des-mots-de-passe-et-changement-impose.md) | Règles d'un nouveau mot de passe, et changement imposé d'un mot de passe fuité repéré à la connexion | acceptée |

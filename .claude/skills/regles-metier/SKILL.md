@@ -11,7 +11,7 @@ Ne lire que le fichier correspondant au sujet de la tâche. Quand une règle ren
 | --- | --- |
 | Webtoons : création, visibilité (bibliothèque, catalogue, recherche, administration), publication, modification/suppression, suivis | [webtoons.md](webtoons.md) |
 | Utilisateurs : comptes, rôles, données visibles | [utilisateurs.md](utilisateurs.md) |
-| Tentatives de connexion : limites, blocage, messages | [connexion.md](connexion.md) |
+| Connexion : tentatives (limites, blocage, messages), changement imposé d'un mot de passe fuité | [connexion.md](connexion.md) |
 | Alertes par email après un nouveau mot de passe ou un nouveau login | [alertes.md](alertes.md) |
 | Administration des utilisateurs | [administration-utilisateurs.md](administration-utilisateurs.md) |
 | Extension navigateur | [extension.md](extension.md) |
