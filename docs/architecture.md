@@ -212,7 +212,7 @@ Qui peut voir et faire quoi : skill [`regles-metier`](../.claude/skills/regles-m
 - Ce qui coupe les sessions d'un compte, et la mise à jour de la protection des mots de passe à la connexion : [0012](decisions/0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md).
 
 ### Tentatives de connexion
-Ce qui est limité (par adresse et par compte), et comment l'adresse du visiteur est connue : [0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md). Les mêmes compteurs reçoivent les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
+Ce qui est limité (par adresse et par compte), et comment l'adresse du visiteur est connue : [0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md). Les mêmes compteurs reçoivent les mots de passe actuels vérifiés par le profil : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md), et par le changement imposé d'un mot de passe fuité, sans session : [0018](decisions/0018-changement-impose-d-un-mot-de-passe-fuite.md).
 
 ### Mots de passe
 Règles d'un nouveau mot de passe, vérification des fuites et ce qui se passe quand le service ne répond pas : [0009](decisions/0009-regles-d-un-nouveau-mot-de-passe.md). Changement imposé d'un mot de passe fuité, repéré à la connexion : [0018](decisions/0018-changement-impose-d-un-mot-de-passe-fuite.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
@@ -233,7 +233,7 @@ MariaDB garde les données de référence ; Redis ne garde que ce qui peut se pe
 Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
 
 ### Journaux
-Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée, mot de passe accepté sans vérification des fuites), sans adresse IP.
+Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée, mot de passe accepté, au choix ou à la connexion, sans vérification des fuites), sans adresse IP.
 
 ## 8. Choix d'architecture
 
