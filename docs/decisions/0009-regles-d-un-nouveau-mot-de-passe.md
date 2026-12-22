@@ -1,6 +1,6 @@
 # 0009. Règles d'un nouveau mot de passe : longueur, et refus des mots de passe fuités
 
-- **État** : acceptée
+- **État** : remplacée par [0018](0018-regles-des-mots-de-passe-et-changement-impose.md)
 - **Date** : 2026-12-18
 - **Tickets** : [dramatoons-workspace#2](https://github.com/remi-leconte/dramatoons-workspace/issues/2), [dramatoons-api#176](https://github.com/remi-leconte/dramatoons-api/issues/176), [dramatoons-front#219](https://github.com/remi-leconte/dramatoons-front/issues/219), [dramatoons-workspace#94](https://github.com/remi-leconte/dramatoons-workspace/issues/94)
 
