@@ -5,6 +5,7 @@
 2. Un webtoon est une entrée dans la table webtoon et une ou plusieurs dans la table webtoonTitle. Il a obligatoirement un titre principal. Aucun titre (principal ou secondaire) ne peut être vide ou fait uniquement d'espaces.
 3. Si un utilisateur suit un webtoon cela signifie qu'il existe une entrée dans la table webtoonUser avec l'id du webtoon et l'id de l'utilisateur et qu'au moins 1 champ (rate, state ou bookmark) est renseigné. Un bookmark à 0 équivaut à un bookmark null.
    - Donner une note, un état ou un bookmark (différent de 0) à un webtoon crée l'entrée webtoonUser si elle n'existe pas.
+   - Un utilisateur a au plus une entrée webtoonUser par webtoon, même après deux choix très rapprochés sur la vignette d'un webtoon pas encore suivi (les deux choix sont enregistrés, dans l'ordre, sans message) ou deux demandes simultanées (depuis deux onglets : la seconde est refusée, et sa vignette revient au choix précédent ; le suivi apparaît au rechargement). L'API refuse un second suivi du même webtoon (« Vous suivez déjà ce webtoon. »).
    - Retirer la note, l'état et le bookmark (bookmark à 0 ou vide) supprime l'entrée webtoonUser : il n'existe jamais d'entrée webtoonUser vide. C'est le front qui envoie alors la suppression : l'API refuse (422) de vider un suivi.
 4. Un utilisateur non connecté n'a accès à aucun webtoon.
 5. Un webtoon peut être visible via : l'onglet bibliothèque, l'onglet catalogue, l'administration, les extensions navigateurs et la barre de recherche principale du site dans l'entête.
