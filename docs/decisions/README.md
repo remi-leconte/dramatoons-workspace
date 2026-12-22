@@ -66,3 +66,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0016](0016-envoi-des-emails-en-arriere-plan.md) | L'envoi des emails en arrière-plan | acceptée |
 | [0017](0017-limite-des-tentatives-de-connexion-par-compte.md) | Limite des tentatives de connexion, par adresse et par compte | acceptée |
 | [0018](0018-regles-des-mots-de-passe-et-changement-impose.md) | Règles d'un nouveau mot de passe, et changement imposé d'un mot de passe fuité repéré à la connexion | acceptée |
+| [0019](0019-surveillance-des-failles-hors-des-pr.md) | Surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer | acceptée |
