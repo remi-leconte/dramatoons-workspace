@@ -6,6 +6,8 @@ Revenir en arrière consiste à redéployer l'image précédente, en recette com
 - Limite acceptée : un email mis en file entre cette vérification et le redéploiement ne part pas ; la personne redemande le lien.
 - Si le worker de la version en place ne traite plus la file, elle ne se vide pas : revenir quand même ; les emails encore en attente ne partent pas, et les personnes redemandent le lien.
 
+**Tâches planifiées** : une version d'avant la séparation des workers (api#254) les exécute dans son seul `worker`. Le script de déploiement supprime le service `scheduler`, que son fichier compose ne connaît pas : les tâches ne tournent pas deux fois.
+
 ## Recette
 - Dans GitHub, ouvrir le run « Publication » de la fusion juste avant (pour la première fusion d'une release : la dernière de la release précédente) et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
 - Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu.

@@ -79,7 +79,8 @@ flowchart TB
     subgraph apic["API"]
         apinginx["nginx<br/>serveur web"]
         php["php-fpm<br/>Symfony, API Platform"]
-        worker["worker<br/>emails, tâches planifiées"]
+        worker["worker<br/>emails"]
+        scheduler["scheduler<br/>tâches planifiées"]
         mariadb[("MariaDB<br/>comptes, webtoons, suivis,<br/>emails à envoyer")]
         redis[("Redis<br/>sessions, cache,<br/>limites")]
         couv[("Couvertures<br/>volume de fichiers")]
@@ -101,11 +102,13 @@ flowchart TB
     worker --> mariadb
     worker --> redis
     worker --> emails
+    scheduler --> mariadb
+    scheduler --> redis
 
     classDef conteneur fill:#438dd5,color:#fff,stroke:#2e6295
     classDef donnees fill:#2e6295,color:#fff,stroke:#1d4060
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
-    class page,ext,proxy,frontnginx,apinginx,php,worker conteneur
+    class page,ext,proxy,frontnginx,apinginx,php,worker,scheduler conteneur
     class mariadb,redis,couv donnees
     class emails,fuites externe
 ```
@@ -117,7 +120,8 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | Site | Application d'une seule page : catalogue, fiche d'un webtoon, bibliothèque, compte, administration. Il lit l'adresse de l'API au démarrage, pour que la même image serve la recette et la production. | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) |
 | Extension | Surligne les webtoons suivis dans les pages visitées ; seul son arrière-plan appelle l'API. | [dramatoons-browser-extension](https://github.com/remi-leconte/dramatoons-browser-extension) |
 | API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
-| worker | Même image que l'API. Envoie les emails que l'API a mis en file, avec de nouveaux essais pendant une panne du service d'envoi, et exécute les tâches planifiées (nettoyage des sessions expirées de l'extension). | dramatoons-api |
+| worker | Même image que l'API. Envoie les emails que l'API a mis en file, avec de nouveaux essais pendant une panne du service d'envoi. | dramatoons-api |
+| scheduler | Même image que l'API. Exécute les tâches planifiées (nettoyage des sessions expirées de l'extension), à part du worker : des emails retenus par le plafond d'envoi ne les retardent pas. | dramatoons-api |
 | MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. File des emails à envoyer, et emails gardés de côté après l'échec de tous leurs essais. | dramatoons-api |
 | Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, des emails de tentative et des limites des emails (liens de validation par adresse et pour tout le site, inscriptions, plafond d'envoi), état des tâches planifiées. | dramatoons-api |
 | Couvertures | Images de couverture envoyées depuis le site, servies directement par le serveur web de l'API. | dramatoons-api |
@@ -139,11 +143,11 @@ flowchart TB
         proxy["Proxy"]
         subgraph prod["Production"]
             frontp["Front"]
-            apip["API, worker,<br/>MariaDB, Redis, couvertures"]
+            apip["API, workers,<br/>MariaDB, Redis, couvertures"]
         end
         subgraph recette["Recette"]
             fronts["Front"]
-            apis["API, worker,<br/>MariaDB, Redis, couvertures"]
+            apis["API, workers,<br/>MariaDB, Redis, couvertures"]
         end
         script["Script de déploiement"]
     end
@@ -220,7 +224,7 @@ Ce qui est limité (par adresse et par compte), et comment l'adresse du visiteur
 Règles d'un nouveau mot de passe, vérification des fuites, ce qui se passe quand le service ne répond pas, et changement imposé d'un mot de passe fuité repéré à la connexion : [0018](decisions/0018-regles-des-mots-de-passe-et-changement-impose.md). Mot de passe actuel demandé avant de changer de mot de passe, d'email ou de login, ou de supprimer son compte : [0011](decisions/0011-mot-de-passe-actuel-avant-un-changement-sensible-login-compris.md).
 
 ### Échanges et chiffrement
-Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et son worker, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
+Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et ses workers, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md).
 
 ### Emails
 Les emails partent en arrière-plan, par une file gardée dans la base : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md). Le worker plafonne leur nombre sur 24 heures, sous le quota du service d'envoi, et des limites par adresse email, par adresse internet et pour tout le site freinent un envoi massif : [0020](decisions/0020-limites-contre-l-envoi-massif-d-emails.md), détail dans le skill `regles-metier` (limites des emails). Ils partent de l'adresse de contact du domaine, qui reçoit aussi les réponses des lecteurs : une réponse arrive dans la boîte de l'administrateur, sans passer par les serveurs de Dramatoons. Limite acceptée : pendant une panne de l'envoi, un email en attente garde dans la base, et dans une sauvegarde faite à ce moment, un lien encore valable (mot de passe oublié ou validation de l'adresse), jusqu'à son expiration.
