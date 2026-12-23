@@ -46,3 +46,6 @@ La base de données plutôt que Redis : la file est comprise dans ses sauvegarde
 ### Arrière-plan, file dans Redis
 - Avantage : file rapide, dans un service déjà présent.
 - Inconvénient : demande une extension de PHP absente de l'image ; Redis vide ses données les moins utilisées quand sa mémoire est pleine, ce qui pourrait perdre un email en attente.
+
+## Notes
+- **2026-12-23** ([dramatoons-workspace#191](https://github.com/remi-leconte/dramatoons-workspace/issues/191)) : erreur de fait. L'extension Redis de PHP est installée dans l'image de l'API depuis le 2026-08-22, avant cette décision. Le transport de Symfony pour Redis était donc utilisable, et les deux passages qui disent le contraire (section « Décision », et inconvénient de l'option « file dans Redis ») sont faux. La décision ne change pas : la file reste comprise dans les sauvegardes de la base, et Redis peut vider ses données les moins utilisées quand sa mémoire est pleine, ce qui pourrait perdre un email en attente.
