@@ -8,7 +8,8 @@ Un choix d'architecture est un choix entre plusieurs options raisonnables qui to
 ## Règles
 - Une fiche par décision, dans ce dossier, nommée `NNNN-titre-court.md` : numéro à quatre chiffres, jamais réutilisé, puis le titre en minuscules, séparé par des tirets.
 - **État** : `proposée` (encore en discussion), `acceptée`, ou `remplacée par NNNN`. Une fiche écrite dans un ticket validé est `acceptée`.
-- Une fiche acceptée ne se réécrit pas. Quand une décision change, une nouvelle fiche la remplace et renvoie à l'ancienne ; l'ancienne ne change que d'état, avec le lien vers la nouvelle. Seule une fiche `proposée` se modifie.
+- Une fiche acceptée ne se réécrit pas. Quand une décision change, une nouvelle fiche la remplace et renvoie à l'ancienne ; l'ancienne ne change que d'état, avec le lien vers la nouvelle. Seule une fiche `proposée` se modifie, à la note datée près (ci-dessous).
+- Une erreur de fait dans une fiche acceptée, qui ne change pas la décision, se corrige par une note datée dans sa section « Notes », en fin de fiche, avec le lien vers le ticket ; le texte d'origine ne change pas. Une note ne change jamais la décision : c'est le rôle d'une nouvelle fiche.
 - **Date** : celle de la décision. Pour une décision prise avant ce dossier, la date d'origine, et le renvoi au ticket qui l'a introduite quand il existe.
 - **Options** : une option écartée dont on ne retrouve pas la trace est notée « non documentée », jamais reconstituée après coup.
 - Ce dossier est public : aucune information sur le serveur réel (adresse, port, nom de dossier ou de compte), aucun réglage de sécurité précis (durée, seuil, restriction), aucun secret. Une fiche dit le principe d'un choix, pas son dispositif.
@@ -42,6 +43,9 @@ L'option retenue, et pourquoi au regard des critères.
 ### Option A
 - Avantage : …
 - Inconvénient : …
+
+## Notes
+- **AAAA-MM-JJ** (lien vers le ticket) : erreur de fait corrigée (section ajoutée seulement quand il y en a une).
 ```
 
 ## Fiches
