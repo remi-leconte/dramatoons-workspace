@@ -191,7 +191,7 @@ jobs:
             fonctionnel="dramatoons-workspace $(jq -r .number <<<"$principal")"
           fi
 
-          # Les PR ouvertes des autres tickets : l'API et le front livrent par release, et ont toujours la même version ;
+          # Les PR des autres tickets : l'API et le front livrent par release, et ont toujours la même version ;
           # les autres dépôts fusionnent dans main
           jq -r '.[] | "\(.repository.name) \(.number)"' "$dossier/tickets.json" |
             while read -r depot numero; do
@@ -210,17 +210,24 @@ jobs:
               # Mêmes critères que le périmètre : une PR d'un fork ou d'un autre auteur n'est jamais lue comme PR liée.
               # --limit lit jusqu'à 1000 PR ouvertes, au lieu des 30 premières : la PR du ticket, ou une seconde PR
               # ambiguë, pourrait sinon sortir de la liste
+              filtre="[.[] | select(.headRefName | test(\"^[a-z]+/#$numero-\")) | select($base)
+                | select(.isCrossRepository == false and .author.login == \"remi-leconte\") | .number]"
               autre=$(gh pr list -R "$proprietaire/$depot" --state open --limit 1000 \
-                --json number,headRefName,baseRefName,isCrossRepository,author \
-                --jq "[.[] | select(.headRefName | test(\"^[a-z]+/#$numero-\")) | select($base)
-                  | select(.isCrossRepository == false and .author.login == \"remi-leconte\") | .number] | join(\" \")")
+                --json number,headRefName,baseRefName,isCrossRepository,author --jq "$filtre | join(\" \")")
               if [[ $autre == *" "* ]]; then
                 echo "$depot : plusieurs PR ouvertes vers $cible pour le ticket #$numero ($autre)" >>"$dossier/pr-liees-ambigues.txt"
                 continue
               fi
+              # Sans PR ouverte, la PR déjà fusionnée (la plus récente) : une correction ajoutée après la fusion des autres
+              # PR du ticket se relit avec elles
               if [[ -z $autre ]]; then
-                echo "$depot : aucune PR ouverte vers $cible pour le ticket #$numero" >>"$dossier/pr-liees-manquantes.txt"
-                continue
+                autre=$(gh pr list -R "$proprietaire/$depot" --state merged --limit 1000 \
+                  --json number,headRefName,baseRefName,isCrossRepository,author --jq "$filtre | max // empty")
+                if [[ -z $autre ]]; then
+                  echo "$depot : aucune PR ouverte ni fusionnée vers $cible pour le ticket #$numero" >>"$dossier/pr-liees-manquantes.txt"
+                  continue
+                fi
+                echo "$depot : PR #$autre déjà fusionnée vers $cible pour le ticket #$numero" >>"$dossier/pr-liees-fusionnees.txt"
               fi
               gh pr view "$autre" -R "$proprietaire/$depot" \
                 --json number,title,body,baseRefName,headRefName,files,commits >"$dossier/$depot-$autre.json"
