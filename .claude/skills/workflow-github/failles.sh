@@ -32,7 +32,8 @@ ajoute() {
     morceaux="$morceaux${morceaux:+ ; }$1"
 }
 
-# Alertes ouvertes seulement : celles des dépendances de développement sont classées par la règle prédéfinie de GitHub
+# Alertes ouvertes seulement, dépendances de développement comprises : seules celles à faible impact sont classées
+# auto_dismissed par la règle prédéfinie de GitHub
 dependabot() {
     if ! gravites=$(gh api "repos/$proprietaire/$2/dependabot/alerts?state=open&per_page=100" --paginate \
         --jq '.[].security_advisory.severity' 2>/dev/null); then
