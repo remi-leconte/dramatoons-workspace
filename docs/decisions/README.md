@@ -72,3 +72,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0018](0018-regles-des-mots-de-passe-et-changement-impose.md) | Règles d'un nouveau mot de passe, et changement imposé d'un mot de passe fuité repéré à la connexion | acceptée |
 | [0019](0019-surveillance-des-failles-hors-des-pr.md) | Surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer | acceptée |
 | [0020](0020-limites-contre-l-envoi-massif-d-emails.md) | Limites contre l'envoi massif d'emails : par adresse email, par adresse internet, pour tout le site, et plafond de l'envoi | acceptée |
+| [0021](0021-file-des-liens-et-limites-des-autres-emails.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte | acceptée |
