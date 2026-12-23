@@ -22,6 +22,8 @@ Ce qui bloque une PR et le calcul du compteur des mineures : skill `ci-livraison
 **Extension (#<n>) : relecture validée ; prochaines relectures bloquées par des mineures seules : 2**
 - Relecture 1 (actuelle) : 0 bloquante, 0 mineure
 ```
+Après la dernière PR, le compte rendu donne la ligne de [failles.sh](failles.sh), lancé à ce moment, si elle n'est pas vide.
+
 Le nombre du titre est celui de la dernière ligne du commentaire de la relecture : le nombre de relectures à venir que des mineures seules bloqueront encore, jamais celles déjà faites. À 0, et seulement à 0, le compte rendu annonce que la relecture suivante passera avec des mineures seules. Si le commentaire de la relecture actuelle n'a pas été publié, ce nombre est celui du dernier commentaire publié de la PR (2 s'il n'y en a aucun), pas celui du journal du run. Le compte rendu ne prédit rien d'autre.
 Historique : un commentaire `relecture-ia gravite` par relecture sur la PR, plus une relecture au commentaire non publié (journal du run).
 Relecture validée avec la marque `gravite=mineure` (nombre déjà à 0, remarques mineures non publiées) : sa ligne devient « Relecture N (actuelle) : 0 bloquante », sans compte des mineures. Ces remarques ne se cherchent pas (ni dans le journal du run ni ailleurs), ne se traitent pas et ne donnent lieu à aucune proposition de ticket.
