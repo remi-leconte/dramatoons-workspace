@@ -218,8 +218,8 @@ jobs:
                 echo "$depot : plusieurs PR ouvertes vers $cible pour le ticket #$numero ($autre)" >>"$dossier/pr-liees-ambigues.txt"
                 continue
               fi
-              # Sans PR ouverte, la PR déjà fusionnée (la plus récente) : une correction ajoutée après la fusion des autres
-              # PR du ticket se relit avec elles
+              # Sans PR ouverte, la PR déjà fusionnée la plus récemment créée (seule lue, même après un Rework) : une
+              # correction ajoutée après la fusion des autres PR du ticket se relit avec elles
               if [[ -z $autre ]]; then
                 autre=$(gh pr list -R "$proprietaire/$depot" --state merged --limit 1000 \
                   --json number,headRefName,baseRefName,isCrossRepository,author --jq "$filtre | max // empty")
