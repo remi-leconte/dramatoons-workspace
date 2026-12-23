@@ -47,7 +47,7 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 
 ## Statuts
 Le ticket fonctionnel suit les mêmes statuts que ses tickets techniques ([SKILL.md](SKILL.md), « Statuts des tickets » ; différences de l'extension : [extension.md](extension.md) ; du workspace, de l'exploitation et du modèle du proxy : [depots-main.md](depots-main.md)). Aucun workflow ne le touche : Claude le fait avancer à la main, au même moment qu'eux. Il n'est jamais plus avancé que le moins avancé d'entre eux, sauf pour la recette, qui se fait sur lui :
-- `In QA` : posé par Claude, quand il a vérifié que tous ses tickets techniques y sont ;
+- `In QA` : posé par Claude, quand il a vérifié que tous ses tickets techniques y sont, ou après une correction fusionnée quand les autres sont plus avancés ([cas-particuliers.md](cas-particuliers.md), « PR ajoutée après la fusion des autres PR du ticket ») ;
 - `Ready to Deploy` ou `Rework` : posé par l'utilisateur, selon le résultat de la recette (seul le `Rework` dû à un check rouge, sur un ticket déjà passé par la recette, est posé par Claude) ;
 - `Done` : posé par Claude, quand tous ses tickets techniques y sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production.
 
