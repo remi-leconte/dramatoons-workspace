@@ -17,7 +17,7 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 ### site - liens de mot de passe oublié pour tout le site
 1. Le site envoie au plus un lien de mot de passe oublié d'un coup, puis un de plus toutes les 15 minutes, toutes adresses confondues, en plus de la limite de chaque compte. Chaque demande compte, que l'adresse ait un compte ou non, celles d'un administrateur depuis l'administration comprises.
 2. Au-delà, rien ne part. La page de mot de passe oublié et le bouton de l'administration affichent « Trop de demandes en ce moment. Réessayez dans N minutes. » (mêmes variantes que ci-dessus). Ce refus ne révèle pas si une adresse a un compte.
-3. Limite acceptée : pendant une attaque, les lecteurs ne peuvent pas obtenir de lien de mot de passe oublié tant qu'elle dure ; ils voient le message et réessaient plus tard.
+3. Limite acceptée : pendant une attaque, les lecteurs ne peuvent pas obtenir de lien de mot de passe oublié tant qu'elle dure ; ils voient le message et réessaient plus tard. Un lecteur dont le login est bloqué exprès par la même personne ne peut donc pas se débloquer par ce lien, et attend la fin du blocage (connexion.md, « tentatives de connexion » 1).
 
 ### utilisateur - email de tentative
 1. L'email qui prévient le titulaire d'une adresse saisie par un autre compte (utilisateurs.md, « vérification de l'email » 1) part au plus une fois toutes les 20 minutes par compte : les tentatives suivantes reçoivent la même réponse, sans email (limite acceptée : dans de rares cas, mémoire du serveur saturée, un second email part avant la fin des 20 minutes).
@@ -37,7 +37,7 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 
 ### site - plafond d'envoi
 1. Le site envoie au plus 250 emails par période de 24 heures, et le staging au plus 50, tous emails confondus : pour le site, jusqu'à 5 d'un coup, puis environ un toutes les 6 minutes. Au-delà, les emails attendent leur tour et partent dès que le plafond le permet : aucun n'est perdu.
-2. Limite acceptée : lors d'un pic, les emails partent en retard. Un lien reste valable 1 h à partir de la demande : arrivé en retard, il peut être expiré, et le lecteur le redemande.
+2. Limite acceptée : lors d'un pic, les emails partent en retard. Un lien reste valable 1 h à partir de la demande : sur le site, il arrive encore valable (règle 3) ; sur le staging, il peut arriver expiré, et le lecteur le redemande.
 3. Les liens de validation et de mot de passe oublié partent avant tous les autres emails. Sur le site, leurs limites pour tout le site les gardent sous le plafond d'envoi : même pendant une attaque, un lien attend au plus une quarantaine de minutes et arrive encore valable. Limite acceptée : le staging, au plafond plus bas, peut faire attendre ses liens plus longtemps, jusqu'à les livrer expirés.
 4. Limite acceptée : pendant une attaque menée avec beaucoup de comptes à l'adresse validée, les alertes et les avis arrivent en retard tant qu'elle dure, mais aucun n'est perdu ; ils donnent la date et l'heure du changement.
 5. Limite acceptée : un lien demandé au moment même d'un retour à la version précédente du site ne part qu'une fois la version suivante remise en place, souvent expiré : le lecteur le redemande.

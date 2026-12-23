@@ -34,8 +34,9 @@ Sans file des liens, protéger les liens aurait demandé une limite des changeme
 
 ## Conséquences
 - Pendant une attaque, les liens arrivent à temps ; les alertes et les avis peuvent arriver en retard, mais aucun n'est perdu, et ils donnent la date et l'heure du changement.
-- Pendant une attaque, les lecteurs ne peuvent pas obtenir de lien de mot de passe oublié tant qu'elle dure ; ils voient pourquoi et combien de temps attendre.
+- Pendant une attaque, les lecteurs ne peuvent pas obtenir de lien de mot de passe oublié tant qu'elle dure ; ils voient pourquoi et combien de temps attendre. Un lecteur dont le login est bloqué exprès par la même personne ne peut donc pas se débloquer par ce lien (fiche 0017) : il attend la fin du blocage.
 - Pendant une attaque, un titulaire dont l'adresse est saisie par un autre compte peut ne pas être prévenu.
+- Elle modifie une conséquence de la fiche 0016, dont la décision ne change pas : un nouvel email n'est plus mis en file sans rien à prévoir ; s'il contient un lien, il doit être envoyé dans la file des liens, sinon des alertes et des avis en attente le retardent.
 - La limite acceptée de la fiche 0020 sur les autres emails qui font grossir la file est levée pour les liens ; elle reste pour les alertes et les avis, qui partent en retard.
 - La version d'avant ce choix ne lit pas la file des liens : avant d'y revenir, il faut attendre que cette file soit vide. Un lien demandé au moment même du retour ne part qu'une fois la version suivante remise en place.
 - Le plafond d'envoi reste juste tant qu'un seul programme envoie les emails, des deux files.
