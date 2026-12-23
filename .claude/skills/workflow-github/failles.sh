@@ -52,7 +52,7 @@ dependabot() {
 api() {
     depot=$proprietaire/dramatoons-api
     if ! run=$(gh run list -R "$depot" --workflow failles.yml --branch main --status completed --limit 1 \
-        --json databaseId,conclusion,createdAt --jq '.[0] // empty | "\(.databaseId) \(.conclusion) \(.createdAt)"' 2>/dev/null); then
+        --json databaseId,conclusion,startedAt --jq '.[0] // empty | "\(.databaseId) \(.conclusion) \(.startedAt)"' 2>/dev/null); then
         a_signaler=oui
         ajoute "API : décompte impossible (vérifications illisibles)"
         return
@@ -104,7 +104,8 @@ api() {
 
 dependabot Front dramatoons-front
 api
-dependabot Extension dramatoons-browser-extension
+# Dependabot ne lit que main, qui précède la publication de l'extension sur les stores
+dependabot "Extension (prochaine version)" dramatoons-browser-extension
 
 if [ "$a_signaler" = oui ]; then
     echo "Failles ouvertes en production : $morceaux"
