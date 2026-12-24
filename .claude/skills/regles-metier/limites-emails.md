@@ -32,7 +32,7 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 
 ### utilisateur - inscriptions par adresse internet
 1. Une même adresse internet (en IPv6, un même réseau `/64`) crée au plus 5 comptes par heure. Au-delà, l'inscription est refusée avec « Trop d'inscriptions depuis votre connexion. Réessayez dans N minutes. » (mêmes variantes que ci-dessus), et aucun compte n'est créé ; le refus se lève seul à la fin de l'attente.
-2. Une inscription refusée pour une autre raison (login déjà pris, mot de passe refusé) ne compte pas. Limite acceptée : deux inscriptions envoyées au même instant avec le même login comptent toutes les deux, même celle qui est refusée.
+2. Une inscription refusée pour une autre raison (login déjà pris ou hors règle, mot de passe refusé) ne compte pas. Limite acceptée : deux inscriptions envoyées au même instant avec le même login comptent toutes les deux, même celle qui est refusée.
 3. Limite acceptée : des lecteurs qui partagent une même adresse internet (box, réseau d'entreprise, accès mobile) partagent cette limite.
 
 ### site - plafond d'envoi
