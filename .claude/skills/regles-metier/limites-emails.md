@@ -25,14 +25,14 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 3. Limite acceptée : pendant une attaque, un titulaire dont l'adresse est saisie par un autre compte peut ne pas être prévenu.
 
 ### utilisateur - changements du compte
-1. Un utilisateur enregistre au plus 5 changements de son mot de passe, de son login ou de son email (ajout, changement ou retrait) par heure depuis son profil. Un enregistrement compte pour un, même s'il change plusieurs de ces champs. Un changement refusé pour une autre raison (mot de passe actuel incorrect, login déjà pris, nouveau mot de passe refusé) ne compte pas. Limite acceptée : un changement refusé parce que le login a été pris au même instant par une autre requête compte quand même.
+1. Un utilisateur enregistre au plus 5 changements de son mot de passe, de son login ou de son email (ajout, changement ou retrait) par heure depuis son profil. Un enregistrement compte pour un, même s'il change plusieurs de ces champs. Un changement refusé pour une autre raison (mot de passe actuel incorrect, login déjà pris ou hors règle, nouveau mot de passe refusé) ne compte pas. Limite acceptée : un changement refusé parce que le login a été pris au même instant par une autre requête compte quand même.
 2. Au-delà, rien n'est enregistré, aucun email ne part, et le profil affiche « Trop de modifications de votre compte. Réessayez dans N minutes. » (mêmes variantes que ci-dessus) ; le refus se lève seul à la fin de l'attente.
 3. Ne sont pas limités et ne comptent pas : les changements faits par un administrateur sur le compte d'un autre, le nouveau mot de passe choisi par le lien de mot de passe oublié et celui imposé à la connexion quand l'actuel a fuité.
 4. C'est le changement qui est limité, jamais son alerte ou son avis : chaque changement accepté envoie toujours le sien (alertes.md).
 
 ### utilisateur - inscriptions par adresse internet
 1. Une même adresse internet (en IPv6, un même réseau `/64`) crée au plus 5 comptes par heure. Au-delà, l'inscription est refusée avec « Trop d'inscriptions depuis votre connexion. Réessayez dans N minutes. » (mêmes variantes que ci-dessus), et aucun compte n'est créé ; le refus se lève seul à la fin de l'attente.
-2. Une inscription refusée pour une autre raison (login déjà pris, mot de passe refusé) ne compte pas. Limite acceptée : deux inscriptions envoyées au même instant avec le même login comptent toutes les deux, même celle qui est refusée.
+2. Une inscription refusée pour une autre raison (login déjà pris ou hors règle, mot de passe refusé) ne compte pas. Limite acceptée : deux inscriptions envoyées au même instant avec le même login comptent toutes les deux, même celle qui est refusée.
 3. Limite acceptée : des lecteurs qui partagent une même adresse internet (box, réseau d'entreprise, accès mobile) partagent cette limite.
 
 ### site - plafond d'envoi
