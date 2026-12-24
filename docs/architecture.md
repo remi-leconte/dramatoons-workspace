@@ -206,7 +206,8 @@ Ce schéma vaut pour l'API et le front. Pour en savoir plus :
 - skill [`workflow-github`](../.claude/skills/workflow-github/SKILL.md) : cycle d'un ticket et protection des branches ; chemin du [workspace, de l'exploitation et du modèle du proxy](../.claude/skills/workflow-github/depots-main.md), dépôts sans branche `release/*` ;
 - skill `ci-livraison`, [`extension.md`](../.claude/skills/ci-livraison/extension.md) : livraison de l'extension, elle aussi sans branche `release/*`, et son installation sur chaque navigateur ;
 - fiche [0002](decisions/0002-relecture-ia-des-pr.md) : pourquoi une relecture IA, et ses limites ;
-- fiche [0019](decisions/0019-surveillance-des-failles-hors-des-pr.md) : surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer.
+- fiche [0019](decisions/0019-surveillance-des-failles-hors-des-pr.md) : surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer ;
+- fiche [0022](decisions/0022-actions-epinglees-sur-un-commit.md) : actions des workflows épinglées sur un commit, avec le réglage de GitHub qui l'exige.
 
 ## 7. Concepts transverses
 
