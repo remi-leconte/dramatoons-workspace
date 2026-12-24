@@ -13,7 +13,7 @@ Ne lire que le fichier correspondant au sujet de la tâche. Quand une règle ren
 | Utilisateurs : comptes, rôles, données visibles | [utilisateurs.md](utilisateurs.md) |
 | Connexion : tentatives (limites, blocage, messages), refus d'un compte désactivé, changement imposé d'un mot de passe fuité | [connexion.md](connexion.md) |
 | Alertes par email après un nouveau mot de passe ou un nouveau login | [alertes.md](alertes.md) |
-| Limites des emails : liens de validation par adresse, inscriptions par adresse internet, plafond d'envoi par jour | [limites-emails.md](limites-emails.md) |
+| Limites des emails : liens de validation, mot de passe oublié, email de tentative, changements du compte, inscriptions par adresse internet, plafond et ordre d'envoi | [limites-emails.md](limites-emails.md) |
 | Administration des utilisateurs | [administration-utilisateurs.md](administration-utilisateurs.md) |
 | Extension navigateur | [extension.md](extension.md) |
 
