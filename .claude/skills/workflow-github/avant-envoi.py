@@ -4,8 +4,11 @@
 Usage : avant-envoi.py <numéro du ticket fonctionnel dans dramatoons-workspace>
 Sortie vide et code 0 si tout va bien ; une ligne par problème et code 1 sinon ; code 2 si l'argument est invalide ;
 code 3 si le contrôle n'a pas pu se faire (gh absent ou en échec, réponse inattendue).
-Mêmes critères que la collecte des PR liées de relecture.yml, pour annoncer ce que la relecture IA réclamera.
+Mêmes critères que la collecte des PR liées de relecture.yml, pour annoncer ce que la relecture IA réclamera,
+en plus strict sur deux points : la cible des PR de l'API et du front est comparée au champ Release de chaque sous-ticket,
+et non à la release de la PR relue ; 50 sous-tickets sont lus, contre 20 dans relecture.yml.
 """
+# Python 3.7 au minimum : avant, cette ligne arrête le script avec le code 1 sans rien avoir contrôlé.
 from __future__ import annotations
 
 import json
