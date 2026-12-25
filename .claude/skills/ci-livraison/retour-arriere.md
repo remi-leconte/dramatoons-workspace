@@ -11,8 +11,8 @@ Revenir en arrière consiste à redéployer l'image précédente, en recette com
 
 ## Recette
 - Dans GitHub, ouvrir le run « Publication » de la fusion juste avant (pour la première fusion d'une release : la dernière de la release précédente) et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
-- Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu.
+- Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu. Sans empreinte, le script reprend celle qu'il a notée pour ce commit (à son déploiement en recette, ou à la mise en place du déploiement par empreinte pour celui qui tournait alors), et refuse un commit qu'il n'a pas noté.
 
 ## Production
-- **Revenir à la version précédente**, dans chaque dépôt livré dans cette version (API et front), tous ensemble : dans le run « Livraison » de cette version, relancer **seulement** « Déploiement production » (dans les 30 jours, nouvelle approbation), ou lancer à la main sur le serveur le script de déploiement avec son `vX.Y.Z`.
+- **Revenir à la version précédente**, dans chaque dépôt livré dans cette version (API et front), tous ensemble : dans le run « Livraison » de cette version, relancer **seulement** « Déploiement production » (dans les 30 jours, nouvelle approbation), ou lancer à la main sur le serveur le script de déploiement avec son `vX.Y.Z`. Le script reprend l'empreinte qu'il a notée pour cette version : à sa livraison, ou à la mise en place du déploiement par empreinte pour celle qui tournait alors.
 - **Données abîmées**, et seulement dans ce cas : restaurer la sauvegarde faite juste avant le déploiement (dépôt privé `exploitation/`, « Sauvegardes et restauration »). Ce que les lecteurs ont saisi depuis est perdu.
