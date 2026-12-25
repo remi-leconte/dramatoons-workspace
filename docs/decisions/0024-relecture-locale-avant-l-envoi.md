@@ -28,6 +28,7 @@ Le fonctionnement détaillé est dans le skill `workflow-github` (étapes 2 et 4
 
 ## Conséquences
 - `relecteur` s'ajoute à la relecture IA sans la remplacer : il ne donne aucun verdict, ne pose aucun check et ne fusionne rien. L'option écartée par [0002](0002-relecture-ia-des-pr.md), un agent local lancé par la session qui avait écrit le code, était la seule relecture des PR, sans check, et fusionnait lui-même ; `relecteur`, lui aussi lancé par cette session, ne fait que s'ajouter à la relecture IA, qui reste le check exigé avant la fusion.
+- `relecteur` est en lecture seule par sa consigne, pas par un réglage : son outil Bash n'est pas restreint, comme pour `testeur`, et `gh` y a les droits d'écriture. C'est un écart accepté avec le critère « il ne peut rien modifier » de [0002](0002-relecture-ia-des-pr.md), sans effet sur la relecture IA, qui reste seule juge.
 - La relecture IA fera encore des remarques : la relecture locale ne trouve pas tout, ni les mêmes choses à chaque passage.
 - Trois ou quatre relectures de plus par ticket, sur le quota de l'abonnement, en échange de tours de relecture IA évités.
 - La consigne de `relecteur` est lue dans la copie de travail : un ticket qui la modifie est relu par sa version modifiée ; le relecteur compare alors sa consigne à celle de `main`, et la relecture IA reste juge de ce changement.

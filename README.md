@@ -52,7 +52,8 @@ Le développeur décide, Claude Code exécute. Pour en savoir plus :
 - [dossier d'architecture](docs/architecture.md), « Chaîne de livraison » : le chemin d'une modification, du ticket à la production ;
 - skill [`workflow-github`](.claude/skills/workflow-github/SKILL.md) : le cycle d'un ticket, de sa discussion à sa fusion ;
 - skill [`ci-livraison`](.claude/skills/ci-livraison/SKILL.md) : les vérifications, la relecture IA et les déploiements automatiques ;
-- fiche [0002](docs/decisions/0002-relecture-ia-des-pr.md) : pourquoi chaque pull request est relue par une IA.
+- fiche [0002](docs/decisions/0002-relecture-ia-des-pr.md) : pourquoi chaque pull request est relue par une IA ;
+- fiche [0024](docs/decisions/0024-relecture-locale-avant-l-envoi.md) : pourquoi le travail est relu par des agents indépendants et contrôlé automatiquement avant l'envoi en relecture IA.
 
 ## Démarrer
 
