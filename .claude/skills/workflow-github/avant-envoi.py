@@ -6,6 +6,8 @@ Sortie vide et code 0 si tout va bien ; une ligne par problème et code 1 sinon 
 code 3 si le contrôle n'a pas pu se faire (gh absent ou en échec, réponse inattendue).
 Mêmes critères que la collecte des PR liées de relecture.yml, pour annoncer ce que la relecture IA réclamera.
 """
+from __future__ import annotations
+
 import json
 import re
 import subprocess
