@@ -123,7 +123,7 @@ def controle(fonctionnel: str) -> list[str]:
             if fusionnees:
                 problemes.append(f"{depot}#{numero} : PR déjà fusionnée (#{fusionnees[0]['number']}), aucune ouverte : la relecture IA la réclamera")
             else:
-                problemes.append(f"{depot}#{numero} : aucune PR ouverte vers {cible or 'une release'} (PR à ouvrir ou à recibler, ticket à détacher)")
+                problemes.append(f"{depot}#{numero} : aucune PR ouverte vers {cible or 'une release'} (PR à ouvrir, ou à fermer et rouvrir vers la bonne cible, jamais recibler : relecture-ia.md du skill ci-livraison ; ou ticket à détacher)")
         elif len(prs) > 1:
             problemes.append(f"{depot}#{numero} : plusieurs PR ouvertes ({', '.join('#' + str(pr['number']) for pr in prs)})")
         for pr in prs:

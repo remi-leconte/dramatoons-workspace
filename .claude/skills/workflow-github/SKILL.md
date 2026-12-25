@@ -15,7 +15,7 @@ Ce fichier couvre le cycle d'un ticket. Ne lire les autres fichiers que pour leu
 | Ticket du workspace, de l'exploitation ou du modèle du proxy | [depots-main.md](depots-main.md) |
 | Résultat des checks (étape 5 du cycle d'un ticket) | [resultat-checks.md](resultat-checks.md) |
 | Hotfix | [hotfix.md](hotfix.md) |
-| Cas rares : ticket mis de côté (« mets le ticket xxx de côté »), PR extérieure, ticket qui ne touche que la CI, relecture IA ou passage de `relecteur` en échec, règle cassée par une fusion | [cas-particuliers.md](cas-particuliers.md) |
+| Cas rares : ticket mis de côté (« mets le ticket xxx de côté »), PR extérieure, ticket qui ne touche que la CI, relecture IA, contrôle avant envoi ou passage de `relecteur` en échec, règle cassée par une fusion | [cas-particuliers.md](cas-particuliers.md) |
 
 ## Règles de base
 - **Ne jamais commiter de lui-même**, dans aucun dépôt (workspace compris) : laisser les changements non commités jusqu'à ce que l'utilisateur les ait relus et demande le commit (pour un ticket : « je valide le ticket xxx », qui vaut aussi demande de fusionner ses PR une fois vertes).
