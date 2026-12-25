@@ -6,6 +6,8 @@ Tout ticket a un ticket fonctionnel, même un ticket purement technique (CI, ref
 - Dans `dramatoons-workspace`, à partir d'un modèle de `.github/ISSUE_TEMPLATE/` : `evolution.md` (nouveau besoin, changement, ticket technique) ou `anomalie.md` (problème constaté). Claude suit le modèle et crée le ticket avec `gh issue create -R remi-leconte/dramatoons-workspace --title … --body-file …`.
 - Ajouté au projet avec sa Release, celle de ses tickets techniques, et ses Functional labels (ci-dessous) ; pas de Technical label : il n'a ni branche ni PR.
 - Les tickets techniques s'y rattachent comme sous-tickets : `gh api -X POST repos/remi-leconte/dramatoons-workspace/issues/<n>/sub_issues -F sub_issue_id=<id>`, où `<id>` est l'identifiant interne du ticket technique (`gh api repos/remi-leconte/<dépôt>/issues/<numéro> --jq .id`), pas son numéro.
+- Chaque ticket est ajouté au projet avec sa Release (les jobs de statut lisent celle du ticket lui-même), et chaque ticket technique avec son Technical label ; un autre champ vide d'un ticket technique reprend la valeur du ticket fonctionnel.
+- Les numéros sont propres à chaque dépôt (le #12 du front n'est pas le #12 de l'API) : une branche, ses commits et sa PR portent le numéro du ticket technique **de son dépôt**.
 
 ## Functional labels
 Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticket fonctionnel (les tickets techniques ne le remplissent pas). Chaque valeur a sa description dans le projet. On met :
@@ -14,6 +16,15 @@ Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticke
 - **une ou plusieurs parties concernées** : Compte, Bibliothèque et suivis, Catalogue et webtoons, Recherche, Administration, Extension navigateur, Site web (le site en général, sans partie précise) ; plus Sécurité si le ticket touche aux données exposées, aux mots de passe ou aux droits d'accès.
 
 `gh project item-edit` ne sait pas écrire un champ à plusieurs valeurs : passer par `gh api graphql`, mutation `updateProjectV2ItemFieldValue` avec `value: {multiSelectOptionIds: [...]}` (champ `PVTMSF_lAHOAjbdoM4BgsYhzho02fY`). Les identifiants des valeurs se lisent par `node(id: "<champ>") { ... on ProjectV2MultiSelectField { multiSelectOptions { id name } } }`.
+
+## Identifiants du projet
+- Projet GitHub **Dramatoons** (n° 4, propriétaire `remi-leconte`), commun aux dépôts. Champs : **Release** (version), **Technical label** (une valeur parmi `feature`, `fix`, `refactor`, `infra`, `docs`, `tests`, préfixe de la branche), **Functional labels** (plusieurs valeurs, du ticket fonctionnel : [ticket-fonctionnel.md](ticket-fonctionnel.md)). Les labels des dépôts (`bug`, `enhancement`…) ne servent plus.
+- Identifiants pour `gh project item-edit --project-id <projet> --id <élément> --field-id <champ> --single-select-option-id <option>` :
+  - projet `PVT_kwHOAjbdoM4BgsYh` ;
+  - élément d'un ticket : `gh project item-list 4 --owner remi-leconte --limit 300 --format json --jq '.items[]|select(.content.number==<n> and (.content.repository|test("<dépôt>")))|.id'` (ou la sortie de `gh project item-add`) ;
+  - Status `PVTSSF_lAHOAjbdoM4BgsYhzhfq9h4` : Backlog `f75ad846`, In Progress `47fc9ee4`, In Review `cbf9c796`, In QA `df73e18b`, Ready to Deploy `e68189a9`, Done `98236657`, Rework `8951dce6` ;
+  - Technical label `PVTSSF_lAHOAjbdoM4BgsYhzho0vg0` : feature `90b002fc`, fix `29404bc6`, refactor `1644b5e5`, infra `8b2d1021`, docs `4096153b`, tests `292f7597` ;
+  - Release `PVTSSF_lAHOAjbdoM4BgsYhzhgjZuY` : une option par version, à lire avec `gh project field-list 4 --owner remi-leconte --format json`.
 
 ## Écriture : pour quelqu'un qui connaît le métier, pas le code
 - **Seulement ce qui intéresse le lecteur** (métier, utilisateur, testeur) : ce qu'il voit, ce qu'il fait, ce qu'il vérifie. Pas le travail de mise en place (commandes, réglages du serveur, étapes de l'administrateur) : il va dans le ticket technique. Un ticket fonctionnel n'est pas une documentation.
@@ -41,9 +52,17 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 
 ## Dans le cycle d'un ticket
 - **Étape 1** : Claude propose d'abord le ticket fonctionnel, puis les tickets techniques qui le réalisent, dans la conversation ; l'utilisateur valide les deux.
-- **Étape 2** : Claude crée le ticket fonctionnel, puis les tickets techniques rattachés. Il donne à `testeur` le ticket fonctionnel et les tickets techniques : chaque critère d'acceptation que le diff touche est un cas à couvrir.
+- **Étape 2** : Claude crée le ticket fonctionnel, puis les tickets techniques rattachés. Il donne à `testeur` et à `relecteur` le ticket fonctionnel et les tickets techniques : pour `testeur`, chaque critère d'acceptation que le diff touche est un cas à couvrir ; `relecteur` vérifie que tout ce que les tickets annoncent est fait, et que tout ce qui est fait est annoncé.
 - **Étape 4** : le ticket fonctionnel est relu contre le diff, comme les tickets techniques : un critère changé en route y est corrigé. Un critère qui crée ou change une règle métier met à jour le skill `regles-metier` dans le ticket technique.
 - **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne éventuelle dans `pr-liees-manquantes.txt` n'est pas une remarque (`relecture/consignes.md`).
+
+### Comparer aux pratiques professionnelles
+À l'étape 1, Claude se demande comment une équipe professionnelle traite le problème du ticket, dans tous les domaines : code, données, environnements, exploitation, façon de travailler.
+- **Le projet suit déjà la pratique** : une phrase le dit, sans plus.
+- **Le projet s'en écarte** : la pratique est présentée en premier, comparée à ce que fait le projet et avec son coût, même si elle remet en cause le ticket ou l'existant. L'utilisateur choisit.
+- **Source** : une pratique qui change la recommandation est vérifiée dans une source reconnue (documentation officielle, ouvrage ou site de référence), citée avec son lien, jamais donnée de mémoire ; si aucune n'est trouvée, Claude le dit.
+- **Taille du projet** : pour une pratique pensée pour de grandes équipes, Claude dit si elle vaut son coût pour un site tenu par une seule personne, ou s'il en existe une version plus légère. Ce qui compte alors est l'effort qu'elle demande au quotidien, pas le nombre de changements à faire pour l'adopter.
+- **Signal d'alerte** : une procédure difficile à expliquer, ou pleine d'étapes manuelles et d'exceptions, est signalée à l'utilisateur, et la pratique standard est cherchée au lieu d'améliorer la procédure.
 
 ## Statuts
 Le ticket fonctionnel suit les mêmes statuts que ses tickets techniques ([SKILL.md](SKILL.md), « Statuts des tickets » ; différences de l'extension : [extension.md](extension.md) ; du workspace, de l'exploitation et du modèle du proxy : [depots-main.md](depots-main.md)). Aucun workflow ne le touche : Claude le fait avancer à la main, au même moment qu'eux. Il n'est jamais plus avancé que le moins avancé d'entre eux, sauf pour la recette, qui se fait sur lui :

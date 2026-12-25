@@ -12,3 +12,16 @@ Un ticket qui ne modifie que des workflows de CI (`.github/workflows/`), que PHP
 
 ## Relecture IA en échec sans verdict
 Lire l'erreur du job (`gh run view <run> --log-failed`). Quota de l'abonnement atteint ou panne : ce n'est pas une remarque, le dire à l'utilisateur et relancer le job plus tard (`gh run rerun <run> --failed`). Erreur explicite sur la PR (dossier réservé `_relecture/` ou `_workspace/` versionné) : la corriger comme une remarque.
+
+## Contrôle avant envoi en échec
+`avant-envoi.py` qui s'arrête avec un code autre que 0 ou 1 (2 : argument invalide ; 3 : `gh` non connecté, GitHub injoignable, ticket introuvable) n'a rien contrôlé, même si sa sortie standard est vide : le message est sur la sortie d'erreur. Claude le dit à l'utilisateur et ne passe pas les PR prêtes avant un contrôle réussi ; avant un push suivant, PR déjà prêtes, il ne pousse pas non plus avant un contrôle réussi, car chaque push relance la relecture IA.
+
+## Passage de `relecteur` en échec
+Quota de l'abonnement atteint, `gh` non connecté (tickets illisibles) ou réponse sans ligne « Bilan » : le passage ne compte pas. Claude le dit à l'utilisateur, relance le passage plus tard, et ne présente pas le travail comme relu.
+
+## Règle cassée par une fusion
+Une règle `.claude/rules/` peut viser un fichier disparu sans que `pre-commit` ait tourné : deux PR fusionnées sur GitHub (l'une supprime le fichier, l'autre ajoute son chemin à la règle) ou une fusion locale sans conflit. Tout commit du dépôt est alors refusé. Comme pour un dépassement des 18 000 caractères causé par un autre ticket dans un fichier que le ticket en cours touche, Claude propose un ticket dédié, créé aussitôt avec l'accord de l'utilisateur et traité avant le ticket en cours : son commit corrige l'en-tête `paths:`, que le hook laisse donc passer ; jamais `--no-verify`.
+
+Dans ces deux cas, avant de créer la branche du ticket dédié, Claude met de côté les changements non commités du ticket en cours (`git stash push -u`), pour que le ticket dédié parte d'une copie de travail propre et que sa PR ne contienne que lui ; pas « Mettre un ticket de côté », dont le commit serait refusé par le même hook. Une fois la PR du ticket dédié fusionnée, Claude revient sur la branche du ticket en cours, y fusionne la release (ou `main`) à jour (`git merge`, jamais de rebase d'une branche déjà envoyée), puis reprend les changements (`git stash pop`) ; un conflit sur le fichier que les deux tickets touchent se résout dans la copie de travail, puis `git stash drop`, car git garde la copie mise de côté quand la reprise a eu un conflit. Sans cette fusion, la branche n'a pas la correction et le hook refuse encore le commit.
+
+Limite : une fusion qui a eu un conflit se termine par un commit qui passe par `pre-commit`, lequel contrôle tous les fichiers apportés par la fusion, y compris ceux que le ticket ne touche pas. Si la release (ou `main`) contient un fichier trop long ou une règle cassée, le ticket dédié se traite donc avant cette fusion, même dans le cas « juste après » de l'étape 4 de [SKILL.md](SKILL.md) ; jamais `--no-verify`.
