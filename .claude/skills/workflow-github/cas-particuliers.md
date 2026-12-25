@@ -12,3 +12,9 @@ Un ticket qui ne modifie que des workflows de CI (`.github/workflows/`), que PHP
 
 ## Relecture IA en échec sans verdict
 Lire l'erreur du job (`gh run view <run> --log-failed`). Quota de l'abonnement atteint ou panne : ce n'est pas une remarque, le dire à l'utilisateur et relancer le job plus tard (`gh run rerun <run> --failed`). Erreur explicite sur la PR (dossier réservé `_relecture/` ou `_workspace/` versionné) : la corriger comme une remarque.
+
+## Passage de `relecteur` en échec
+Quota de l'abonnement atteint, `gh` non connecté (tickets illisibles) ou réponse sans ligne « Bilan » : le passage ne compte pas. Claude le dit à l'utilisateur, relance le passage plus tard, et ne présente pas le travail comme relu.
+
+## Règle cassée par une fusion
+Une règle `.claude/rules/` peut viser un fichier disparu sans que `pre-commit` ait tourné : deux PR fusionnées sur GitHub (l'une supprime le fichier, l'autre ajoute son chemin à la règle) ou une fusion locale sans conflit. Tout commit du dépôt est alors refusé. Claude corrige l'en-tête `paths:` dans le ticket en cours et l'annonce dans le ticket technique et la description de la PR, comme un déplacement pour la limite des 18 000 caractères ; jamais `--no-verify`.

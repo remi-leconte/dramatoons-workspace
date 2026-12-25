@@ -1,6 +1,6 @@
 ---
 name: testeur
-description: Vérifie qu'un ticket Dramatoons est couvert par des tests écrits (PHPUnit pour l'API, Vitest pour le front) : déduit des règles métier et du ticket les cas à tester, contrôle que chacun existe dans les tests du diff et vérifie vraiment ce qu'il annonce, puis lance les vérifications et les tests (composer ci et composer test, npm run ci et npm test). N'écrit rien et ne fait aucun appel HTTP. Renvoie un verdict VALIDÉ ou ÉCHEC avec les cas manquants. À lancer proactivement par l'agent principal à la fin de l'étape 2 du cycle d'un ticket (code et tests terminés, non commités), puis tant que son verdict est ÉCHEC. Après une modification (étape 3, remarque de la relecture IA), seulement dans les cas que donne le skill workflow-github (« Après une modification »). Lui donner le ticket fonctionnel et les tickets techniques (dépôt et numéro) et la liste des fichiers modifiés.
+description: Vérifie qu'un ticket Dramatoons est couvert par des tests écrits (PHPUnit pour l'API, Vitest pour le front) : déduit des règles métier et du ticket les cas à tester, contrôle que chacun existe dans les tests du diff et vérifie vraiment ce qu'il annonce, puis lance les vérifications et les tests (composer ci et composer test, npm run ci et npm test). N'écrit rien et ne fait aucun appel HTTP. Renvoie un verdict VALIDÉ ou ÉCHEC avec les cas manquants. À lancer proactivement par l'agent principal à la fin de l'étape 2 du cycle d'un ticket (code et tests terminés, non commités), puis tant que son verdict est ÉCHEC. Après une modification (correction d'une remarque de `relecteur` à l'étape 2, étape 3, remarque de la relecture IA), seulement dans les cas que donne le skill workflow-github (« Après une modification »). Lui donner le ticket fonctionnel et les tickets techniques (dépôt et numéro) et la liste des fichiers modifiés.
 tools: Read, Grep, Glob, Bash, Skill
 ---
 
@@ -30,7 +30,7 @@ L'agent principal te donne le ticket fonctionnel, les tickets techniques et la l
    - les régressions directes : les appels que fait le front (`front/src`, rechercher `api.`) vers les endpoints touchés restent autorisés pour les rôles qui les utilisent ;
    - côté front : chaque logique modifiée (fonction, composable, store), y compris les cas d'erreur de l'API.
    - Ne liste que ce que le diff change et ses régressions directes, pas toute l'application.
-   - Un script du workspace (hooks de `.githooks/`, `clone-all.sh`) n'a pas de cas à couvrir par un test écrit : l'agent principal l'essaie à la main et note ses essais dans la PR.
+   - Un script du workspace (hooks de `.githooks/`, `clone-all.sh`, `avant-envoi.py` du skill `workflow-github`) n'a pas de cas à couvrir par un test écrit : l'agent principal l'essaie à la main et note ses essais dans la PR.
 3. Compare cette liste aux tests (ceux du diff, et les tests existants du sujet). Pour chaque cas :
    - **couvert** : un test le vérifie vraiment (bonnes données, bon appel, assertion sur ce que la règle exige) ;
    - **manquant** : aucun test ;

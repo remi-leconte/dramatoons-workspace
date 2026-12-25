@@ -26,6 +26,7 @@ Tout tourne dans Docker, en développement comme en production.
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/skills/ci-livraison/`](.claude/skills/ci-livraison/SKILL.md) | Workflows GitHub Actions des dépôts : vérifications, relecture IA, publication, livraison, retour arrière |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
+| [`.claude/agents/relecteur.md`](.claude/agents/relecteur.md) | Agent qui relit le travail d'un ticket avec les consignes de la relecture IA, avant de le présenter au développeur |
 | [`docs/architecture.md`](docs/architecture.md) | Dossier d'architecture technique : vue d'ensemble des parties du projet, de leurs échanges, des environnements, de la livraison et de la sécurité |
 | [`docs/decisions/`](docs/decisions/) | Fiches de décision d'architecture : pourquoi chaque choix a été fait, et les options écartées |
 | [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans chaque dépôt du projet |
