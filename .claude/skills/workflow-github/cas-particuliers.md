@@ -14,7 +14,7 @@ Un ticket qui ne modifie que des workflows de CI (`.github/workflows/`), que PHP
 Lire l'erreur du job (`gh run view <run> --log-failed`). Quota de l'abonnement atteint ou panne : ce n'est pas une remarque, le dire à l'utilisateur et relancer le job plus tard (`gh run rerun <run> --failed`). Erreur explicite sur la PR (dossier réservé `_relecture/` ou `_workspace/` versionné) : la corriger comme une remarque.
 
 ## Contrôle avant envoi en échec
-`avant-envoi.py` qui s'arrête avec un code autre que 0 ou 1 (2 : argument invalide ; 3 : `gh` non connecté, GitHub injoignable, ticket introuvable) n'a rien contrôlé, même si sa sortie standard est vide : le message est sur la sortie d'erreur. Claude le dit à l'utilisateur et ne passe pas les PR prêtes avant un contrôle réussi.
+`avant-envoi.py` qui s'arrête avec un code autre que 0 ou 1 (2 : argument invalide ; 3 : `gh` non connecté, GitHub injoignable, ticket introuvable) n'a rien contrôlé, même si sa sortie standard est vide : le message est sur la sortie d'erreur. Claude le dit à l'utilisateur et ne passe pas les PR prêtes avant un contrôle réussi ; avant un push suivant, PR déjà prêtes, il ne pousse pas non plus avant un contrôle réussi, car chaque push relance la relecture IA.
 
 ## Passage de `relecteur` en échec
 Quota de l'abonnement atteint, `gh` non connecté (tickets illisibles) ou réponse sans ligne « Bilan » : le passage ne compte pas. Claude le dit à l'utilisateur, relance le passage plus tard, et ne présente pas le travail comme relu.

@@ -4,6 +4,8 @@
 Installé par clone-all.sh (core.hooksPath) dans le dépôt workspace et dans les autres dépôts du projet.
 Lit ce qui sera enregistré (l'index), pas la copie de travail.
 """
+from __future__ import annotations
+
 import re
 import subprocess
 import sys
