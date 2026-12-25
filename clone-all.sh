@@ -1,6 +1,6 @@
 #!/bin/sh
 # Clone les autres dépôts de Dramatoons dans l'espace de travail, et branche sur chacun, comme sur le workspace,
-# les hooks de .githooks/ (format des messages de commit et des noms de branche). Les dossiers déjà présents ne sont pas reclonés.
+# les hooks de .githooks/ (format des messages de commit et des noms de branche, taille des fichiers chargés en entier, chemins visés par les règles). Les dossiers déjà présents ne sont pas reclonés.
 set -e
 cd "$(dirname "$0")"
 

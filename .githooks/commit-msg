@@ -4,11 +4,13 @@
 Installé par clone-all.sh (core.hooksPath) dans le dépôt workspace et dans les autres dépôts du projet.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 LONGUEUR_MAX = 72
 PREFIXE = re.compile(r"^(feature|fix|refactor|infra|docs|tests|hotfix)\(#\d+\): \S")
+BRANCHE_DE_TICKET = re.compile(r"(feature|fix|refactor|infra|docs|tests|hotfix)/#(\d+)-")
 # Messages produits par git lui-même, qui ne suivent pas le format des tickets
 MESSAGES_DE_GIT = ("Merge ", "Revert ", "fixup! ", "squash! ", "amend! ")
 
@@ -24,6 +26,13 @@ if not resume.startswith(MESSAGES_DE_GIT):
         erreurs.append(f"le résumé fait {len(resume)} caractères, {LONGUEUR_MAX} au maximum")
     if not PREFIXE.match(resume):
         erreurs.append("le résumé doit commencer par « <label>(#<id>): » (feature, fix, refactor, infra, docs, tests ou hotfix)")
+    # Hors d'une branche de ticket (main, release, tête détachée pendant un rebase), rien à comparer
+    branche = subprocess.run(["git", "symbolic-ref", "--short", "-q", "HEAD"], capture_output=True, text=True).stdout.strip()
+    ticket = BRANCHE_DE_TICKET.match(branche)
+    if ticket:
+        attendu = f"{ticket.group(1)}(#{ticket.group(2)}): "
+        if PREFIXE.match(resume) and not resume.startswith(attendu):
+            erreurs.append(f"le résumé doit commencer par « {attendu.strip()} », d'après la branche {branche}")
 
 if any(re.match(r"\s*co-authored-by:", ligne, re.IGNORECASE) for ligne in lignes):
     erreurs.append("pas de ligne Co-Authored-By")
