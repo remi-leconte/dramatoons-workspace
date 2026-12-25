@@ -27,6 +27,7 @@ if not resume.startswith(MESSAGES_DE_GIT):
     if not PREFIXE.match(resume):
         erreurs.append("le résumé doit commencer par « <label>(#<id>): » (feature, fix, refactor, infra, docs, tests ou hotfix)")
     # Hors d'une branche de ticket (main, release, tête détachée pendant un rebase), rien à comparer
+    # Python 3.7 au minimum (capture_output) : avant, le hook s'arrête en erreur et refuse tout commit.
     branche = subprocess.run(["git", "symbolic-ref", "--short", "-q", "HEAD"], capture_output=True, text=True).stdout.strip()
     ticket = BRANCHE_DE_TICKET.match(branche)
     if ticket:

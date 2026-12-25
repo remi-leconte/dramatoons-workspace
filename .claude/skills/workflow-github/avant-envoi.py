@@ -28,7 +28,7 @@ NOMS_COURTS = {
 LIVRES_PAR_RELEASE = {"dramatoons-api", "dramatoons-front"}
 # Un numéro compte comme une PR annoncée quand le mot le plus proche avant lui, sur la ligne, est « PR » et non « ticket ».
 # Limites : un numéro d'une liste à puces sous une ligne « PR liées : » n'est pas lu, et « PR #45, qui ferme front#300 »
-# prend front#300 pour une PR annoncée
+# prend front#300 pour une PR annoncée ; un numéro juste après « ( », comme « PR (#45) », n'est pas lu
 MOT_OU_REFERENCE = re.compile(
     r"\b((?i:PRs?)|(?i:tickets?|sous-tickets?))\b"
     r"|(?:(?:remi-leconte/)?(?i:(dramatoons-[a-z-]+|skeleton-reverse-proxy))|\b(?i:(" + "|".join(NOMS_COURTS) + r")))?(?<![/(])#(\d+)"

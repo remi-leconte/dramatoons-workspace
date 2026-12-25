@@ -4,6 +4,7 @@
 Installé par clone-all.sh (core.hooksPath) dans le dépôt workspace et dans les autres dépôts du projet.
 Lit ce qui sera enregistré (l'index), pas la copie de travail.
 """
+# Python 3.7 au minimum : avant, le hook s'arrête en erreur et refuse tout commit.
 from __future__ import annotations
 
 import re
