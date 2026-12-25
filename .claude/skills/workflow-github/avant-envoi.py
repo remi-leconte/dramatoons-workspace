@@ -26,7 +26,7 @@ LIVRES_PAR_RELEASE = {"dramatoons-api", "dramatoons-front"}
 # prend front#300 pour une PR annoncée
 MOT_OU_REFERENCE = re.compile(
     r"\b((?i:PRs?)|(?i:tickets?|sous-tickets?))\b"
-    r"|(?:(?:remi-leconte/)?(?i:(dramatoons-[a-z-]+|skeleton-reverse-proxy))|\b(?i:(" + "|".join(NOMS_COURTS) + r")))?#(\d+)"
+    r"|(?:(?:remi-leconte/)?(?i:(dramatoons-[a-z-]+|skeleton-reverse-proxy))|\b(?i:(" + "|".join(NOMS_COURTS) + r")))?(?<![/(])#(\d+)"
 )
 
 

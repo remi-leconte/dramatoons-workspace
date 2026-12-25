@@ -18,6 +18,7 @@ Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticke
 `gh project item-edit` ne sait pas écrire un champ à plusieurs valeurs : passer par `gh api graphql`, mutation `updateProjectV2ItemFieldValue` avec `value: {multiSelectOptionIds: [...]}` (champ `PVTMSF_lAHOAjbdoM4BgsYhzho02fY`). Les identifiants des valeurs se lisent par `node(id: "<champ>") { ... on ProjectV2MultiSelectField { multiSelectOptions { id name } } }`.
 
 ## Identifiants du projet
+- Projet GitHub **Dramatoons** (n° 4, propriétaire `remi-leconte`), commun aux dépôts. Champs : **Release** (version), **Technical label** (une valeur parmi `feature`, `fix`, `refactor`, `infra`, `docs`, `tests`, préfixe de la branche), **Functional labels** (plusieurs valeurs, du ticket fonctionnel : [ticket-fonctionnel.md](ticket-fonctionnel.md)). Les labels des dépôts (`bug`, `enhancement`…) ne servent plus.
 - Identifiants pour `gh project item-edit --project-id <projet> --id <élément> --field-id <champ> --single-select-option-id <option>` :
   - projet `PVT_kwHOAjbdoM4BgsYh` ;
   - élément d'un ticket : `gh project item-list 4 --owner remi-leconte --limit 300 --format json --jq '.items[]|select(.content.number==<n> and (.content.repository|test("<dépôt>")))|.id'` (ou la sortie de `gh project item-add`) ;
