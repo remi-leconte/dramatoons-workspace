@@ -5,7 +5,7 @@
 - **Tickets** : [dramatoons-workspace#226](https://github.com/remi-leconte/dramatoons-workspace/issues/226), [dramatoons-workspace#228](https://github.com/remi-leconte/dramatoons-workspace/issues/228)
 
 ## Contexte
-La relecture IA de chaque pull request ([0002](0002-relecture-ia-des-pr.md)) trouvait beaucoup de problèmes qui auraient pu l'être avant l'envoi : documentation pas mise à jour partout, cas rares non écrits comme limites, garanties trop larges, oublis dans le suivi des tickets. Chaque remarque coûte un tour de relecture de plus, qui relit toutes les PR du ticket et consomme le quota de l'abonnement. Avant ce choix, le travail d'un ticket de l'API ou du front n'était relu, avant sa présentation au développeur, que par ses tests ; celui du workspace et de l'exploitation était relu par la session même qui l'avait écrit, sans sous-agent.
+La relecture IA de chaque pull request ([0002](0002-relecture-ia-des-pr.md)) trouvait beaucoup de problèmes qui auraient pu l'être avant l'envoi : documentation pas mise à jour partout, cas rares non écrits comme limites, garanties trop larges, oublis dans le suivi des tickets. Chaque remarque coûte un tour de relecture de plus, qui relit toutes les PR du ticket et consomme le quota de l'abonnement. Avant ce choix, le travail d'un ticket de l'API ou du front n'était relu, avant sa présentation au développeur, que par ses tests ; celui du workspace, de l'exploitation et du modèle du proxy était relu par la session même qui l'avait écrit, sans sous-agent.
 
 ## Critères du choix
 - Trouver avant l'envoi le plus possible des remarques que ferait la relecture IA, mesuré sur d'anciens tickets.
