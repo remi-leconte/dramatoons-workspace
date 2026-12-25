@@ -174,7 +174,7 @@ Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur
 | | Développement | Recette | Production |
 | --- | --- | --- | --- |
 | Où | poste du développeur | serveur | serveur |
-| Images | construites sur le poste, code monté | publiées par l'intégration continue | l'image recettée, réétiquetée |
+| Images | construites sur le poste, code monté | publiées par l'intégration continue, déployées par leur empreinte | l'image recettée, par l'empreinte que le serveur a notée en recette ([0023](decisions/0023-production-par-l-empreinte-recettee.md)) |
 | Accès | le poste seulement | appareils autorisés par le VPN ([0005](decisions/0005-recette-reservee-aux-appareils-autorises.md)) | tout Internet |
 | Données | données de test, recréées à la demande | données de test | données réelles |
 | Version | la branche en cours | la dernière fusion de la release en recette (laquelle : [0001](decisions/0001-livraison-par-version.md), « Conséquences ») | la dernière version livrée |
@@ -207,7 +207,8 @@ Ce schéma vaut pour l'API et le front. Pour en savoir plus :
 - skill `ci-livraison`, [`extension.md`](../.claude/skills/ci-livraison/extension.md) : livraison de l'extension, elle aussi sans branche `release/*`, et son installation sur chaque navigateur ;
 - fiche [0002](decisions/0002-relecture-ia-des-pr.md) : pourquoi une relecture IA, et ses limites ;
 - fiche [0019](decisions/0019-surveillance-des-failles-hors-des-pr.md) : surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer ;
-- fiche [0022](decisions/0022-actions-epinglees-sur-un-commit.md) : actions des workflows épinglées sur un commit, avec le réglage de GitHub qui l'exige.
+- fiche [0022](decisions/0022-actions-epinglees-sur-un-commit.md) : actions des workflows épinglées sur un commit, avec le réglage de GitHub qui l'exige ;
+- fiche [0023](decisions/0023-production-par-l-empreinte-recettee.md) : images déployées par leur empreinte, la production ne reprenant que celle notée par le serveur en recette.
 
 ## 7. Concepts transverses
 

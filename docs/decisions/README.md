@@ -74,3 +74,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0020](0020-limites-contre-l-envoi-massif-d-emails.md) | Limites contre l'envoi massif d'emails : par adresse email, par adresse internet, pour tout le site, et plafond de l'envoi | acceptée |
 | [0021](0021-file-des-liens-et-limites-des-autres-emails.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte | acceptée |
 | [0022](0022-actions-epinglees-sur-un-commit.md) | Actions des workflows épinglées sur un commit, avec le réglage qui l'exige | acceptée |
+| [0023](0023-production-par-l-empreinte-recettee.md) | Images déployées par leur empreinte, la production reprenant celle notée par le serveur en recette | acceptée |
