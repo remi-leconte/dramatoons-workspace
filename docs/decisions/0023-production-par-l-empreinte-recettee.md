@@ -30,6 +30,7 @@ La vérification de la provenance est renvoyée à un ticket à étudier ([drama
 - L'étiquette `vX.Y.Z` reste posée sur l'image, pour la lecture ; elle ne choisit plus l'image déployée.
 - Le serveur refuse une image qu'il n'a pas notée : une relance ou un déploiement à la main sans empreinte ne vaut que pour un commit déjà recetté ou une version déjà livrée.
 - Ce qui est noté fait partie des données du serveur : sur un serveur reconstruit sans sauvegarde, la version remise en place est reprise d'après son étiquette dans le registre, tant que ces données ne sont pas copiées hors du serveur.
+- Un job de livraison en production compromis choisit encore la version et le commit qu'il transmet : il peut faire redéployer une image plus ancienne, déjà recettée (par exemple d'avant un correctif de sécurité). La décision empêche seulement une image jamais recettée.
 - Une image piégée publiée avant la recette serait recettée puis livrée : cette décision garantit que la production fait tourner l'image recettée, pas qui l'a fabriquée. De même, une chaîne de recette compromise (publication ou déploiement de recette) peut faire recetter une image de son choix, livrée ensuite si la recette ne la remarque pas : la protection porte sur le registre et sur la livraison en production, pas sur la chaîne de recette.
 
 ## Avantages et inconvénients des options
