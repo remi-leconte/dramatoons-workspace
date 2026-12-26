@@ -1,5 +1,5 @@
 # Configuration des serveurs
-Le serveur réel (inventaire, dossiers, comptes, script de déploiement, sauvegardes, proxy, liste des secrets) est décrit dans le dépôt privé `exploitation/` (DEX, PRA, journal) : le lire pour toute question sur le serveur ; ne jamais en recopier le contenu dans un dépôt public.
+Tout ce qui est propre au serveur réel est décrit dans le dépôt privé `exploitation/` (DEX, PRA, journal) : le lire pour toute question sur le serveur ; ne jamais en recopier le contenu dans un dépôt public.
 
 Chaque serveur a un `.env.local` non versionné, passé à Compose par `docker compose --env-file .env.local --env-file .env.image …`. `.env.image` ne contient que l'image qui tourne, écrite par le script de déploiement : `IMAGE_DIGEST` (son empreinte, `sha256:…`, par laquelle `compose.prod.yaml` la désigne) et `IMAGE_TAG` (son étiquette, `sha-<commit>` en recette, `vX.Y.Z` en prod, suivie de l'empreinte : `v2.13.0@sha256:…`) ; sans lui, Compose refuse. Sans `--env-file .env.local`, une commande `docker compose` lit le `.env` de dev et vise la pile de dev. Compose remplace les `$` : une valeur qui en contient se met entre apostrophes.
 
