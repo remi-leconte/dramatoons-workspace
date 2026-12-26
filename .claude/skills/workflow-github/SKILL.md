@@ -9,7 +9,7 @@ Ce fichier couvre le cycle d'un ticket. Ne lire les autres fichiers que pour leu
 
 | Sujet | Fichier |
 | --- | --- |
-| Ticket fonctionnel et tickets techniques : organisation, écriture, modèles, statuts, taille d'un ticket, comparaison aux pratiques professionnelles, relecture et validation de la proposition, identifiants du projet GitHub (**à lire dès l'étape 1 de tout ticket**) | [ticket-fonctionnel.md](ticket-fonctionnel.md) |
+| Tickets fonctionnel et techniques : création, rattachement, numéros, écriture, modèles, statuts, taille d'un ticket, comparaison aux pratiques professionnelles, relecture et validation de la proposition, identifiants du projet GitHub (**à lire dès l'étape 1 de tout ticket**) | [ticket-fonctionnel.md](ticket-fonctionnel.md) |
 | Recette, retour arrière du staging, PR à reprendre après fusion (`Rework`), mise en production d'une release (« je valide la recette »), préparation de la version suivante | [recette-production.md](recette-production.md) |
 | Ticket de l'extension navigateur (branches, version, statuts, publication : « je publie la X.Y.Z ») | [extension.md](extension.md) |
 | Ticket du workspace, de l'exploitation ou du modèle du proxy | [depots-main.md](depots-main.md) |

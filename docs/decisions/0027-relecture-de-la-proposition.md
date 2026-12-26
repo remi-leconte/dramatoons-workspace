@@ -22,20 +22,20 @@ La proposition d'un ticket (ce qui sera fait, et comment) n'était relue que par
 - Un relecteur, deux passages au plus, pour les seuls tickets à risque.
 
 ## Décision
-Un agent `relecteur-proposition`, en lecture seule par sa consigne, relit la proposition d'un ticket à risque avant sa présentation au développeur : il la joue dans le rôle de chaque personne concernée, puis en vérifie les faits, les garanties et les documents oubliés. Un second passage n'a lieu que si le premier a trouvé un défaut qui change la proposition, ou si le développeur choisit une autre solution. Une proposition validée n'est rouverte par la session que pour un défaut qui oblige à changer ce qui a été validé, ou si le projet a changé depuis sur ce qu'elle touche.
+Un agent `relecteur-proposition`, en lecture seule par sa consigne, relit la proposition d'un ticket à risque avant sa présentation au développeur : il la joue dans le rôle de chaque personne concernée, puis en vérifie les faits, les garanties et les documents oubliés. Un second passage n'a lieu que si le premier a trouvé un défaut qui change la proposition, ou si le développeur choisit une autre solution pendant la discussion. Une proposition validée n'est rouverte par la session que pour un défaut qui oblige à changer ce qui a été validé, ou si le projet a changé depuis sur ce qu'elle touche.
 
 La consigne a été essayée avant d'être adoptée, trois fois sur chacun de trois anciens tickets, avec un résultat attendu fixé avant l'essai : au moins la moitié des problèmes connus retrouvés en moyenne, au plus une remarque sans fondement sur quatre.
 - **Problèmes retrouvés** : l'objectif n'est pas atteint. Sur les deux tickets neufs, l'agent en voit 31 % en entier, 40 % en comptant pour un demi ceux qu'il voit à moitié ; avec le troisième, qui avait servi à mettre au point la méthode voisine de `relecteur` et l'avantageait sans doute, 46 % et 52 %.
 - **Remarques sans fondement** : une sur 63, l'objectif est largement tenu.
 
-Le développeur l'a adoptée en connaissant ces chiffres : presque toutes ses remarques sont justes, il a trouvé des défauts que personne n'avait vus, et il coûte peu. Quelques précisions ajoutées à la consigne après l'essai (tickets ouverts, branche où lire le code et les règles, fichiers à exclure des recherches, définition d'une remarque et de sa gravité) n'ont pas été essayées.
+Le développeur l'a adoptée en connaissant ces chiffres : presque toutes ses remarques sont justes, il a trouvé des défauts que personne n'avait vus, et il coûte peu. Quelques précisions ajoutées à la consigne après l'essai (tickets ouverts, branche où lire le code et les règles, fichiers à exclure des recherches, comparaison de sa consigne à celle de `main`, définition d'une remarque et de sa gravité) n'ont pas été essayées.
 
 Les cas concernés et la marche à suivre sont dans le skill `workflow-github` (`ticket-fonctionnel.md`, « Relecture de la proposition »).
 
 ## Conséquences
 - Cette relecture s'ajoute aux autres sans en remplacer aucune : elle manque plus de la moitié des problèmes de cadrage d'un ticket neuf, ne trouve pas les mêmes choses à chaque passage, et certains défauts ne se voient qu'une fois le travail fait.
 - Une ou deux relectures de plus par ticket à risque, d'environ deux minutes chacune à l'essai, sur le quota de l'abonnement ; la discussion d'un tel ticket commence un peu plus tard.
-- Un détail découvert après la validation se règle pendant le développement, sans nouvelle discussion.
+- Un détail découvert après la validation se règle pendant le développement, sans rouvrir la proposition ; les questions que le développement pose déjà au développeur demeurent.
 - Une proposition rouverte, ou une autre solution choisie après la validation, est une nouvelle proposition : elle a ses propres passages.
 - Quand la relecture est impossible (quota, panne), le développement d'un ticket à risque attend, sauf correctif urgent si le développeur le décide.
 - L'agent est en lecture seule par sa consigne, pas par un réglage, comme `relecteur` ([0024](0024-relecture-locale-avant-l-envoi.md)). Il peut en plus lire des pages publiques sur Internet, pour vérifier le comportement d'un outil ; seule sa consigne lui interdit d'y envoyer quelque chose du projet : écart accepté.
