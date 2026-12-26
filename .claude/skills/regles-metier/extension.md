@@ -17,7 +17,7 @@ Ces règles valent pour l'extension `dramatoons-browser-extension` (version 2.5.
    - le bouton « Rafraîchir : », seulement si l'onglet est activé et que l'accès aux sites est accordé (voir « liste des webtoons » et « activation » 6) ;
    - le bouton « Déconnexion ».
 4. Si l'API ne répond pas à l'ouverture de la fenêtre, celle-ci affiche « Erreur de connexion au serveur. », sans déconnecter l'utilisateur ; seul le message d'accès aux sites (« activation » 6) peut s'y ajouter.
-5. Ouvrir la fenêtre fait un seul appel à l'API, `GET /me`, qui donne le login et ce nombre (`total`, compté comme la bibliothèque). La liste des webtoons n'est chargée que pour un onglet activé ; les appels qui ouvrent, prolongent ou ferment la session ne dépendent d'aucun onglet.
+5. Ouvrir la fenêtre fait un seul appel à l'API, `GET /me`, qui donne le login et ce nombre (`total`, compté comme la bibliothèque). En dehors d'un onglet activé, seuls cet appel et ceux qui ouvrent, prolongent ou ferment la session sont faits.
 6. Sa présentation : cartes blanches sur fond gris clair, interrupteur et bouton « rafraîchir » verts, bouton de déconnexion rouge.
 
 ### extension - connexion
