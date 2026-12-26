@@ -79,3 +79,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0025](0025-https-impose-et-politique-de-contenu.md) | HTTPS imposé au navigateur par le proxy, sans préchargement, et politique de contenu envoyée par le site | acceptée |
 | [0026](0026-deconnexion-de-l-extension.md) | Déconnexion de l'extension : clé renouvelée, puis révoquée sur l'API | acceptée |
 | [0027](0027-relecture-de-la-proposition.md) | Relecture de la proposition d'un ticket à risque par un agent indépendant, avant le développement | acceptée |
+| [0028](0028-pare-feu-sur-le-serveur.md) | Pare-feu sur le serveur, fermé par défaut | acceptée |
