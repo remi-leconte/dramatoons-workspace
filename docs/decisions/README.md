@@ -77,3 +77,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0023](0023-production-par-l-empreinte-recettee.md) | Images déployées par leur empreinte, la production reprenant celle notée par le serveur en recette | acceptée |
 | [0024](0024-relecture-locale-avant-l-envoi.md) | Relecture locale par des agents indépendants, et contrôles automatiques, avant l'envoi en relecture IA | acceptée |
 | [0025](0025-https-impose-et-politique-de-contenu.md) | HTTPS imposé au navigateur par le proxy, sans préchargement, et politique de contenu envoyée par le site | acceptée |
+| [0026](0026-deconnexion-de-l-extension.md) | Déconnexion de l'extension : clé renouvelée, puis révoquée sur l'API | acceptée |

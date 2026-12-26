@@ -17,16 +17,21 @@ Ces règles valent pour l'extension `dramatoons-browser-extension` (version 2.5.
    - le bouton « Rafraîchir : », seulement si l'onglet est activé et que l'accès aux sites est accordé (voir « liste des webtoons » et « activation » 6) ;
    - le bouton « Déconnexion ».
 4. Si l'API ne répond pas à l'ouverture de la fenêtre, celle-ci affiche « Erreur de connexion au serveur. », sans déconnecter l'utilisateur ; seul le message d'accès aux sites (« activation » 6) peut s'y ajouter.
-5. Ouvrir la fenêtre fait un seul appel à l'API, `GET /me`, qui donne le login et ce nombre (`total`, compté comme la bibliothèque) : c'est le seul appel fait en dehors d'un onglet activé.
+5. Ouvrir la fenêtre fait un seul appel à l'API, `GET /me`, qui donne le login et ce nombre (`total`, compté comme la bibliothèque). En dehors d'un onglet activé, seuls cet appel et ceux qui ouvrent, prolongent ou ferment la session sont faits.
 6. Sa présentation : cartes blanches sur fond gris clair, interrupteur et bouton « rafraîchir » verts, bouton de déconnexion rouge.
 
 ### extension - connexion
 1. L'utilisateur se connecte avec son compte Dramatoons, avec les mêmes règles que sur le site (voir utilisateurs.md, « compte » 3 à 5).
 2. Si la connexion est refusée, la fenêtre affiche le message de l'API pour un refus qu'elle reconnaît à son identifiant, quel que soit son code : compte désactivé (connexion.md, « compte désactivé » 1) ou mot de passe fuité (connexion.md, « mot de passe fuité » 1) ; pour tout autre refus, « Identifiants invalides. » ; après trop d'essais, le message de la règle « tentatives de connexion » 1 (connexion.md) ; si l'API ne répond pas ou est en erreur, « Erreur de connexion au serveur. ».
 3. Après la connexion, aucun onglet n'est activé (voir règles 4 et 6) : chacun s'active avec son interrupteur.
-4. La session se prolonge automatiquement (durées : utilisateurs.md, « compte » 6) : quand l'API refuse le jeton, qu'il ait expiré ou que l'API ait coupé la session (cas : utilisateurs.md, « compte » 6 et 7, « profil » 1 et 2 ; administration-utilisateurs.md, « administration » 5), l'extension tente un renouvellement ; s'il échoue (session expirée, arrivée à sa durée maximale ou coupée), l'utilisateur est déconnecté comme par le bouton « Déconnexion » (règle 6) et doit se reconnecter.
+4. La session se prolonge automatiquement (durées : utilisateurs.md, « compte » 6) : quand l'API refuse le jeton, qu'il ait expiré ou que l'API ait coupé la session (cas : utilisateurs.md, « compte » 6 et 7, « profil » 1 et 2 ; administration-utilisateurs.md, « administration » 5), l'extension tente un renouvellement ; s'il échoue (session expirée, arrivée à sa durée maximale ou coupée), l'utilisateur est déconnecté dans son navigateur comme par le bouton « Déconnexion » (règle 6) et doit se reconnecter. Si l'API refuse encore le jeton tout juste renouvelé, il est déconnecté de même, et la session est aussi fermée sur l'API.
 5. La session est gardée à la fermeture du navigateur : l'utilisateur reste connecté jusqu'à sa déconnexion ou l'échec du renouvellement.
 6. La déconnexion, demandée ou due à une session expirée, efface la session, retire le surlignage de tous les onglets activés, les désactive et oublie leur liste : après une reconnexion, avec le même compte ou un autre, aucun onglet ne surligne avant d'être réactivé, et la liste d'un utilisateur ne s'affiche jamais chez un autre.
+7. La déconnexion demandée est immédiate dans le navigateur, puis ferme la session sur l'API, sans que l'utilisateur attende l'API ni voie de message : une copie de la clé de renouvellement ne sert plus, et une copie qui avait déjà servi est repérée (utilisateurs.md, « compte » 6) et coupée. Seule la session de ce navigateur est fermée, et une reconnexion immédiate n'est pas touchée. Limites acceptées :
+   - un jeton déjà émis reste valable jusqu'à sa fin ;
+   - si l'API ne répond pas à ce moment, ou si le navigateur est fermé juste après, la session reste ouverte sur l'API jusqu'à la fin prévue par « compte » 6, ou jusqu'à une coupure de toutes les sessions du compte ;
+   - si l'API a oublié qu'une clé avait déjà servi (mémoire saturée), la copie n'est pas coupée ;
+   - si une copie prolonge la session au même instant que la déconnexion, elle peut ne pas être repérée ni coupée.
 
 ### extension - activation
 1. L'extension s'active onglet par onglet, avec l'interrupteur de sa fenêtre. Un nouvel onglet est désactivé.
