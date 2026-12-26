@@ -28,7 +28,7 @@ La consigne a été essayée avant d'être adoptée, trois fois sur chacun de tr
 - **Problèmes retrouvés** : l'objectif n'est pas atteint. Sur les deux tickets neufs, l'agent en voit 31 % en entier, 40 % en comptant pour un demi ceux qu'il voit à moitié ; avec le troisième, qui avait servi à mettre au point la méthode voisine de `relecteur` et l'avantageait sans doute, 46 % et 52 %.
 - **Remarques sans fondement** : une sur 63, l'objectif est largement tenu.
 
-Le développeur l'a adoptée en connaissant ces chiffres : presque toutes ses remarques sont justes, il a trouvé des défauts que personne n'avait vus, et il coûte peu. Quelques précisions ajoutées à la consigne après l'essai (tickets ouverts, branche où lire le code et les règles, fichiers à exclure des recherches, comparaison de sa consigne à celle de `main`, définition d'une remarque et de sa gravité) n'ont pas été essayées.
+Le développeur l'a adoptée en connaissant ces chiffres : presque toutes ses remarques sont justes, il a trouvé des défauts que personne n'avait vus, et il coûte peu. Quelques précisions ajoutées à la consigne après l'essai (tickets ouverts, pas d'accès aux sites, branche où lire le code et les règles, fichiers à exclure des recherches, comparaison de sa consigne à celle de `main`, définition d'une remarque et de sa gravité) n'ont pas été essayées.
 
 Les cas concernés et la marche à suivre sont dans le skill `workflow-github` (`ticket-fonctionnel.md`, « Relecture de la proposition »).
 
@@ -38,7 +38,7 @@ Les cas concernés et la marche à suivre sont dans le skill `workflow-github` (
 - Un détail découvert après la validation se règle pendant le développement, sans rouvrir la proposition ; les questions que le développement pose déjà au développeur demeurent.
 - Une proposition rouverte, ou une autre solution choisie après la validation, est une nouvelle proposition : elle a ses propres passages.
 - Quand la relecture est impossible (quota, panne), le développement d'un ticket à risque attend, sauf correctif urgent si le développeur le décide.
-- L'agent est en lecture seule par sa consigne, pas par un réglage, comme `relecteur` ([0024](0024-relecture-locale-avant-l-envoi.md)). Il peut en plus lire des pages publiques sur Internet, pour vérifier le comportement d'un outil ; seule sa consigne lui interdit d'y envoyer quelque chose du projet : écart accepté.
+- L'agent est en lecture seule par sa consigne, pas par un réglage, comme `relecteur` ([0024](0024-relecture-locale-avant-l-envoi.md)). Pour qu'un texte écrit par un inconnu ne puisse pas lui donner d'instructions, sa consigne lui fait lire seulement les tickets du responsable du projet, sans leurs commentaires, et aucun site : il n'a pas d'outil de lecture de pages, et liste ce qui est à vérifier dans la documentation d'un outil, que la session principale vérifie.
 - L'essai porte sur peu de tickets, et ses remarques ont été jugées par la session qui a écrit la consigne : ses chiffres sont un ordre de grandeur.
 
 ## Avantages et inconvénients des options
