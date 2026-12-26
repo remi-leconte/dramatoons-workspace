@@ -25,6 +25,17 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 
 **Une information à un seul endroit** : elle s'écrit dans le document dont c'est le sujet. Les autres y renvoient par un lien qui dit ce qu'on y trouve, sans la recopier ni la résumer ; ici, le renvoi dit aussi quand ouvrir le document. Une valeur écrite dans une commande ou un bloc à copier n'est pas une recopie, car cette commande ou ce bloc doit fonctionner tel quel. Une interdiction importante peut être rappelée en clair à côté du lien. Exceptions : le résumé des règles métier ci-dessous, gardé parce qu'il est chargé à chaque session, et les fiches de décision acceptées, qui ne se réécrivent pas.
 
+**Une règle s'écrit par son principe**, dans les règles métier comme dans la documentation technique : une règle qui vaut pour tous les cas d'une famille dit ce qui les réunit (« tout essai qui vérifie le mot de passe actuel compte »), sans les énumérer, pour rester vraie quand un cas s'ajoute.
+- Une **liste ouverte** est une énumération qui tient lieu de règle, et qui devient fausse quand un cas s'ajoute. Seules ces cinq listes n'en sont pas et restent :
+  - une liste volontairement limitée, qui dit qu'elle est complète (« seuls… ») ; si elle ne le dit pas encore, le ticket qui la touche l'y ajoute au lieu de la réécrire ; une liste dont un cas absent est déjà traité par le code comme les autres n'est pas limitée, mais ouverte ;
+  - une liste qui dit de chaque cas quelque chose qui lui est propre (son message, son comportement, son rôle) ;
+  - des exemples annoncés comme tels à côté du principe (« par exemple », « … »), qui ne se complètent pas quand un cas s'ajoute ;
+  - une énumération qui décrit sans fixer de règle (sommaire, inventaire), qui reçoit chaque nouveau cas ;
+  - une liste lue par un outil (en-tête `paths:`, configuration).
+- Un nouveau cas qui doit échapper à une règle écrite par son principe s'écrit comme exception dans cette règle, dans le ticket qui l'ajoute.
+- Un ticket réécrit par son principe chaque liste ouverte qu'il **touche** : il modifie la règle qui la contient (la phrase, ou seulement la partie entre deux points-virgules quand une phrase enchaîne plusieurs règles), ou il crée un cas de sa famille, même si rien d'autre ne change dans ce fichier, et quel que soit le dépôt. Les autres listes restent telles quelles, même dans la même phrase ou le même paragraphe, et une fiche de décision acceptée ne se réécrit jamais.
+- La réécriture garde le sens de la règle : un cas oublié dans la liste, auquel la règle s'applique déjà dans le code, est couvert ; un cas qui y échappe s'écrit comme exception. Marche à suivre (recherche des listes, vérification dans le code, annonce) : `ticket-fonctionnel.md` du skill `workflow-github`, « Dans le cycle d'un ticket ».
+
 **Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
 
 En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.
