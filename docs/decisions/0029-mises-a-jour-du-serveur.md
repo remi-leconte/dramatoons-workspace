@@ -1,4 +1,4 @@
-# 0029. Mises à jour de sécurité du serveur installées automatiquement, avec redémarrage de nuit
+# 0029. Mises à jour du système du serveur installées automatiquement, avec redémarrage de nuit
 
 - **État** : acceptée
 - **Date** : 2026-12-26
@@ -22,7 +22,7 @@ L'installation automatique des correctifs de sécurité est une pratique que [De
 - La même chose, moteur des conteneurs compris.
 
 ## Décision
-Les paquets du système s'installent automatiquement la nuit, et le serveur redémarre aussitôt après quand l'un d'eux le demande. Un site tenu par une seule personne supporte mieux une courte coupure de nuit qu'un correctif qui attend.
+Les mises à jour de Debian s'installent automatiquement la nuit, et le serveur redémarre aussitôt après quand l'une d'elles le demande. Ce sont les correctifs de sécurité et les versions intermédiaires de la version en place, réservées à des corrections ; le passage à une nouvelle version de Debian reste une décision. Un site tenu par une seule personne supporte mieux une courte coupure de nuit qu'un correctif qui attend.
 
 Le moteur des conteneurs reste mis à jour à la main : sa mise à jour relance tout le site, et son dépôt mélange correctifs et versions majeures. Un paquet dont la mise à jour toucherait une configuration du projet est lui aussi laissé de côté.
 
