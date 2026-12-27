@@ -36,13 +36,17 @@ flowchart TB
     emails["Service d'envoi des emails"]
     github["GitHub<br/>dépôts, tickets, intégration continue,<br/>registre d'images, relecture IA"]
     fuites["Have I Been Pwned<br/>mots de passe fuités"]
+    surveillance["UptimeRobot, Healthchecks.io<br/>surveillance"]
 
     lecteur -->|"consulte, suit, note"| dramatoons
     modo -->|"publie, modère"| dramatoons
     lecteur -.->|"lit les webtoons"| plateformes
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
-    dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login,<br/>avis du serveur<br/>à l'administrateur"| emails
+    dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login,<br/>avis du serveur<br/>à l'administrateur,<br/>signal quotidien<br/>à la surveillance"| emails
     dramatoons -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
+    surveillance -->|"ouvre le site et l'adresse<br/>de santé de l'API"| dramatoons
+    dramatoons -->|"signaux du serveur"| surveillance
+    surveillance -.->|"alerte de panne"| modo
     lecteur -.->|"répond à un email du site<br/>(boîte de l'administrateur)"| modo
     dev -->|"tickets, code, validation"| github
     github -->|"livre le site et l'API"| dramatoons
@@ -52,7 +56,7 @@ flowchart TB
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
     class lecteur,modo,dev personne
     class dramatoons systeme
-    class plateformes,emails,github,fuites externe
+    class plateformes,emails,github,fuites,surveillance externe
 ```
 
 Légende : bleu foncé, les personnes ; bleu, Dramatoons ; gris, les systèmes extérieurs ; en pointillé, ce qui ne passe par aucun serveur de Dramatoons.
@@ -88,9 +92,11 @@ flowchart TB
 
     emails["Service d'envoi des emails"]
     fuites["Have I Been Pwned"]
+    surveillance["Surveillance extérieure"]
 
     page -->|"HTTPS : pages, appels<br/>avec le cookie de session"| proxy
     ext -->|"HTTPS : appels, jetons"| proxy
+    surveillance -->|"HTTPS : site,<br/>adresse de santé"| proxy
     proxy --> frontnginx
     proxy -->|"ajoute l'adresse du visiteur"| apinginx
     apinginx -->|"couvertures"| couv
@@ -110,7 +116,7 @@ flowchart TB
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
     class page,ext,proxy,frontnginx,apinginx,php,worker,scheduler conteneur
     class mariadb,redis,couv donnees
-    class emails,fuites externe
+    class emails,fuites,surveillance externe
 ```
 
 Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des données ; gris, les systèmes extérieurs.
@@ -119,8 +125,8 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | --- | --- | --- |
 | Site | Application d'une seule page : catalogue, fiche d'un webtoon, bibliothèque, compte, administration. Il lit l'adresse de l'API au démarrage, pour que la même image serve la recette et la production. | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) |
 | Extension | Surligne les webtoons suivis dans les pages visitées ; seul son arrière-plan appelle l'API. | [dramatoons-browser-extension](https://github.com/remi-leconte/dramatoons-browser-extension) |
-| API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
-| worker | Même image que l'API. Envoie les emails que l'API a mis en file (ceux du serveur à l'administrateur partent du système, hors des conteneurs : section 7, « Emails »), les liens de validation et de mot de passe oublié avant les autres, avec de nouveaux essais pendant une panne du service d'envoi. | dramatoons-api |
+| API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. Une adresse publique dit à la surveillance si la base et le cache répondent, sans détail. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
+| worker | Même image que l'API. Envoie les emails que l'API a mis en file (ceux du serveur partent du système, hors des conteneurs : section 7, « Emails »), les liens de validation et de mot de passe oublié avant les autres, avec de nouveaux essais pendant une panne du service d'envoi. | dramatoons-api |
 | scheduler | Même image que l'API. Exécute les tâches planifiées (nettoyage des sessions expirées de l'extension), à part du worker : des emails retenus par le plafond d'envoi ne les retardent pas. | dramatoons-api |
 | MariaDB | Données de référence : comptes, webtoons et leurs titres, suivis, sessions de l'extension et marques de coupure des sessions. Files des emails à envoyer (liens d'abord, puis les autres), et emails gardés de côté après l'échec de tous leurs essais. | dramatoons-api |
 | Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, des emails de tentative et des limites des emails (liens de validation par adresse et pour tout le site, mot de passe oublié et emails de tentative pour tout le site, changements du compte, inscriptions, plafond d'envoi), clés de l'extension déjà utilisées, état des tâches planifiées. | dramatoons-api |
@@ -150,7 +156,10 @@ flowchart TB
             apis["API, workers,<br/>MariaDB, Redis, couvertures"]
         end
         script["Script de déploiement"]
+        controles["Script de surveillance<br/>(contrôle aussi<br/>le serveur lui-même)"]
     end
+
+    surveillance["Surveillance extérieure"]
 
     internet -->|"HTTPS"| proxy
     autorises -->|"tunnel"| vpn --> proxy
@@ -160,16 +169,20 @@ flowchart TB
     actions -->|"lance"| script
     script -->|"récupère l'image"| ghcr
     script -->|"redémarre"| prod & recette
+    surveillance -->|"ouvre le site<br/>et l'adresse de santé"| proxy
+    controles -->|"signaux"| surveillance
+    controles -->|"contrôle"| prod
+    controles -->|"contrôle<br/>les certificats"| proxy
 
     classDef noeud fill:#438dd5,color:#fff,stroke:#2e6295
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
     classDef personne fill:#08427b,color:#fff,stroke:#052e56
-    class vpn,proxy,frontp,apip,fronts,apis,script noeud
-    class ghcr,actions externe
+    class vpn,proxy,frontp,apip,fronts,apis,script,controles noeud
+    class ghcr,actions,surveillance externe
     class internet,autorises personne
 ```
 
-Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur ; gris, les services de GitHub.
+Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur ; gris, les services extérieurs.
 
 | | Développement | Recette | Production |
 | --- | --- | --- | --- |
@@ -232,7 +245,7 @@ Règles d'un nouveau mot de passe, vérification des fuites, ce qui se passe qua
 Tout passe en HTTPS jusqu'au proxy ; l'API n'accepte les appels d'une page web que depuis le site. La base et le cache ne sont joignables que par l'API et ses workers, sur un réseau interne à Docker. Accès à la recette : [0005](decisions/0005-recette-reservee-aux-appareils-autorises.md). Le serveur refuse par défaut toute connexion entrante, pour qu'un port ou un service ouvert par erreur reste injoignable : [0028](decisions/0028-pare-feu-sur-le-serveur.md). Les mises à jour de son système (correctifs de sécurité et versions intermédiaires) s'installent seules, avec un redémarrage quand elles le demandent, et l'administrateur en est averti par email, comme d'un pare-feu inactif après un démarrage : [0029](decisions/0029-mises-a-jour-du-serveur.md). Le proxy impose HTTPS au navigateur, et le site lui dit ce que ses pages ont le droit de charger et qu'aucun autre site ne peut les afficher dans un cadre : [0025](decisions/0025-https-impose-et-politique-de-contenu.md).
 
 ### Emails
-Les emails partent en arrière-plan, par une file gardée dans la base : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md). Le worker plafonne leur nombre sur 24 heures, sous le quota du service d'envoi, et des limites par adresse email, par adresse internet et pour tout le site freinent un envoi massif : [0020](decisions/0020-limites-contre-l-envoi-massif-d-emails.md). Les liens passent par une file que le worker lit en premier, et les changements du compte sont limités plutôt que leurs alertes : [0021](decisions/0021-file-des-liens-et-limites-des-autres-emails.md), détail dans le skill `regles-metier` (limites des emails). Ils partent de l'adresse de contact du domaine, qui reçoit aussi les réponses des lecteurs : une réponse arrive dans la boîte de l'administrateur, sans passer par les serveurs de Dramatoons. Le serveur lui-même envoie aussi quelques emails, à l'administrateur seulement, par le même service d'envoi mais hors de la file et du plafond de l'API : [0029](decisions/0029-mises-a-jour-du-serveur.md). Le login, recopié dans les emails, ne peut contenir ni phrase ni adresse de site, pour qu'un robot ne fasse pas porter un message trompeur par un email du site : skill `regles-metier` (nom d'utilisateur). Limite acceptée : pendant une panne de l'envoi, un email en attente garde dans la base, et dans une sauvegarde faite à ce moment, un lien encore valable (mot de passe oublié ou validation de l'adresse), jusqu'à son expiration.
+Les emails partent en arrière-plan, par une file gardée dans la base : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md). Le worker plafonne leur nombre sur 24 heures, sous le quota du service d'envoi, et des limites par adresse email, par adresse internet et pour tout le site freinent un envoi massif : [0020](decisions/0020-limites-contre-l-envoi-massif-d-emails.md). Les liens passent par une file que le worker lit en premier, et les changements du compte sont limités plutôt que leurs alertes : [0021](decisions/0021-file-des-liens-et-limites-des-autres-emails.md), détail dans le skill `regles-metier` (limites des emails). Ils partent de l'adresse de contact du domaine, qui reçoit aussi les réponses des lecteurs : une réponse arrive dans la boîte de l'administrateur, sans passer par les serveurs de Dramatoons. Le serveur lui-même envoie aussi quelques emails, à l'administrateur et, pour prouver qu'ils arrivent, à la surveillance ([0030](decisions/0030-surveillance-depuis-l-exterieur.md)), par le même service d'envoi mais hors de la file et du plafond de l'API : [0029](decisions/0029-mises-a-jour-du-serveur.md). Le login, recopié dans les emails, ne peut contenir ni phrase ni adresse de site, pour qu'un robot ne fasse pas porter un message trompeur par un email du site : skill `regles-metier` (nom d'utilisateur). Limite acceptée : pendant une panne de l'envoi, un email en attente garde dans la base, et dans une sauvegarde faite à ce moment, un lien encore valable (mot de passe oublié ou validation de l'adresse), jusqu'à son expiration.
 
 ### Secrets
 Aucun secret n'est versionné, même dans la documentation privée : les réglages secrets du serveur sont sur le serveur ; les secrets du déploiement sont dans les environnements protégés de GitHub, réservés aux branches qui déploient ; le jeton de la relecture IA est un secret de dépôt, jamais utilisé pour une pull request extérieure. Chaque secret a au plus une copie de conservation : aucune s'il se régénère, sinon dans un gestionnaire de mots de passe. Les journaux de l'intégration continue, publics, n'en affichent aucun.
@@ -242,6 +255,9 @@ MariaDB garde les données de référence ; Redis ne garde que ce qui peut se pe
 
 ### Sauvegardes et reprise
 Ce qui est sauvegardé, où, et la reconstruction sur un serveur neuf sont décrits dans la documentation d'exploitation privée (dossier d'exploitation et plan de reprise d'activité), présentée dans le [README du workspace](../README.md), « Exploitation ».
+
+### Surveillance
+Deux services extérieurs préviennent l'administrateur par email : l'un ouvre le site et l'adresse de santé de l'API, l'autre attend des signaux du serveur et alerte s'ils manquent ou annoncent un problème. La recette n'est surveillée que pour son certificat. Ils ne reçoivent aucune donnée de lecteur, et leurs alertes ne passent pas par le service d'envoi du projet : [0030](decisions/0030-surveillance-depuis-l-exterieur.md).
 
 ### Journaux
 Chaque conteneur écrit ses journaux dans ceux de Docker ; l'API écrit en plus les événements de sécurité (copie de session repérée, mot de passe accepté, au choix ou à la connexion, sans vérification des fuites), sans adresse IP.
@@ -253,7 +269,8 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 ## 9. Risques et limites
 
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
-- **Mises à jour automatiques du serveur** : le site est coupé quelques minutes certaines nuits, sans personne pour surveiller ; un site qui ne revient pas après un redémarrage n'est pas signalé, et une mise à jour fautive s'installe aussi toute seule ([0029](decisions/0029-mises-a-jour-du-serveur.md)).
+- **Mises à jour automatiques du serveur** : le site est coupé quelques minutes certaines nuits, et une mise à jour fautive s'installe aussi toute seule ([0029](decisions/0029-mises-a-jour-du-serveur.md)) ; un site qui ne revient pas est signalé, mais l'alerte peut n'être lue que le matin.
+- **Surveillance** : si l'un des deux services extérieurs s'arrête, rien ne le signale ([0030](decisions/0030-surveillance-depuis-l-exterieur.md)).
 - **Un seul développeur** : la relecture humaine des changements est faite avant le commit, sur un travail déjà relu par un agent local avec les consignes de la relecture IA ([0024](decisions/0024-relecture-locale-avant-l-envoi.md)), puis complétée par la relecture IA des pull requests ; la proposition d'un ticket à risque est en plus relue par un agent avant le développement ([0027](decisions/0027-relecture-de-la-proposition.md)) ; la documentation (skills, fiches, ce dossier) doit rester à jour pour qu'un autre puisse reprendre le projet.
 - **Cache évincé sous pression mémoire** : ce que garde le cache est à la ligne « Redis » du tableau de la section 4, et l'effet d'une perte dans « Données » ; conséquences pour la sécurité dans les fiches de décision ([0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md), [0012](decisions/0012-coupure-des-sessions-et-mise-a-jour-de-la-protection.md), [0026](decisions/0026-deconnexion-de-l-extension.md)).
 - **Blocage d'un compte par un tiers** : quelqu'un qui connaît un login peut empêcher pour un temps les nouvelles connexions de ce compte ; ses sessions ouvertes continuent, et le mot de passe oublié le débloque, sauf un compte sans adresse email, ou pendant une attaque qui occupe aussi la limite des liens de mot de passe oublié : il attend alors la fin du blocage ([0021](decisions/0021-file-des-liens-et-limites-des-autres-emails.md), [0017](decisions/0017-limite-des-tentatives-de-connexion-par-compte.md)).
