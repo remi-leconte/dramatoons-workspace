@@ -45,7 +45,7 @@ flowchart TB
     dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login,<br/>avis du serveur<br/>à l'administrateur,<br/>signal quotidien<br/>à la surveillance"| emails
     dramatoons -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
     surveillance -->|"ouvre le site et l'adresse<br/>de santé de l'API"| dramatoons
-    dramatoons -->|"signaux du serveur<br/>(un par email)"| surveillance
+    dramatoons -->|"signaux du serveur"| surveillance
     surveillance -.->|"alerte de panne"| modo
     lecteur -.->|"répond à un email du site<br/>(boîte de l'administrateur)"| modo
     dev -->|"tickets, code, validation"| github
@@ -156,7 +156,7 @@ flowchart TB
             apis["API, workers,<br/>MariaDB, Redis, couvertures"]
         end
         script["Script de déploiement"]
-        controles["Script de surveillance"]
+        controles["Script de surveillance<br/>(contrôle aussi<br/>le serveur lui-même)"]
     end
 
     surveillance["Surveillance extérieure"]
@@ -172,6 +172,7 @@ flowchart TB
     surveillance -->|"ouvre le site<br/>et l'adresse de santé"| proxy
     controles -->|"signaux"| surveillance
     controles -->|"contrôle"| prod
+    controles -->|"contrôle<br/>les certificats"| proxy
 
     classDef noeud fill:#438dd5,color:#fff,stroke:#2e6295
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
