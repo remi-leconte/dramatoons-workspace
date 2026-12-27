@@ -44,6 +44,7 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 
 ### serveur - emails à l'administrateur
 1. Les emails que le serveur envoie à l'administrateur ne passent pas par le plafond d'envoi. Ils prennent la part du quota partagé que les plafonds du site et du staging laissent libre (« site - plafond d'envoi », règle 1). Raison : fiche de décision [0029](../../../docs/decisions/0029-mises-a-jour-du-serveur.md).
+2. Limite acceptée : rien n'empêche le serveur de dépasser cette part, même s'il envoie d'ordinaire trois emails par jour au plus. S'il la dépasse un jour où le site et le staging atteignent tous les deux leur plafond, le quota est épuisé et des emails de lecteurs peuvent être bloqués jusqu'au lendemain.
 
 ### Limite acceptée commune
 Dans de rares cas (mémoire du serveur saturée), une limite peut être oubliée avant la fin de son attente et laisser partir quelques emails de plus.

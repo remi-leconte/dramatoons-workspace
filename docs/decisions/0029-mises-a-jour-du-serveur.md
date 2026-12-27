@@ -32,7 +32,7 @@ Le serveur écrit à l'administrateur : installation faite ou en échec, mise à
 - Le site est coupé quelques minutes certaines nuits.
 - Le site doit revenir seul après un redémarrage : une version qui ne le sait pas demande de suspendre l'automatique avant d'y revenir.
 - La vérification à la main du pare-feu après un redémarrage, prévue par la fiche [0028](0028-pare-feu-sur-le-serveur.md), est remplacée par cette alerte.
-- Le serveur devient un second expéditeur d'emails, hors du plafond des fiches [0020](0020-limites-contre-l-envoi-massif-d-emails.md) et [0021](0021-file-des-liens-et-limites-des-autres-emails.md). Il n'écrit qu'à l'administrateur, quelques emails par jour au plus, dans la part du quota que les plafonds laissent libre. Ces fiches disaient le plafond juste tant qu'un seul programme envoie les emails : le respect du quota tient maintenant au plafond et au petit nombre d'emails du serveur.
+- Le serveur devient un second expéditeur d'emails, hors du plafond des fiches [0020](0020-limites-contre-l-envoi-massif-d-emails.md) et [0021](0021-file-des-liens-et-limites-des-autres-emails.md). Il n'écrit qu'à l'administrateur, d'ordinaire quelques emails par jour, dans la part du quota que les plafonds laissent libre. Ces fiches disaient le plafond juste tant qu'un seul programme envoie les emails : le respect du quota tient maintenant au plafond et au petit nombre d'emails du serveur, que rien ne limite (limite acceptée : skill `regles-metier`, limites des emails).
 - Une mise à jour fautive s'installe aussi toute seule : la documentation d'exploitation, privée, dit comment la bloquer et remettre le serveur en marche.
 - Un site qui ne revient pas après un redémarrage n'est pas signalé, tant qu'il n'existe pas d'alerte de panne.
 
