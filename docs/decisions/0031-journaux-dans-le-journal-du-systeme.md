@@ -9,7 +9,7 @@ Les journaux des conteneurs n'avaient aucune limite de taille : à la longue, il
 
 Ils contiennent l'adresse internet des visiteurs, une donnée personnelle : leur durée de conservation doit être limitée, et annoncée aux lecteurs. La [CNIL](https://www.cnil.fr/fr/securite-tracer-les-operations) recommande de six mois à un an pour des journaux de sécurité.
 
-Une même visite était notée par le proxy, puis par le serveur web de l'application.
+Une même visite était notée par le proxy, puis par le serveur web de l'application, et une troisième fois par PHP pour un appel à l'API.
 
 ## Critères du choix
 - Les journaux ne peuvent pas remplir le disque.
@@ -34,6 +34,7 @@ La durée annoncée aux lecteurs par la politique de confidentialité est de six
 - Les journaux du site et ceux du serveur se lisent au même endroit, avec le même outil, et partagent les mêmes limites.
 - La limite de taille passe avant la durée : un afflux de visites, même volontaire, peut faire effacer des lignes plus anciennes, traces de sécurité comprises, et empêcher d'en noter certaines.
 - Le format des erreurs de nginx ne se règle pas : une erreur recopie l'adresse complète de la page demandée et la page d'origine, paramètres compris. Une erreur de l'API peut aussi contenir l'adresse demandée, le login ou l'adresse email d'un lecteur.
+- Le renouvellement des certificats garde le détail de ses passages dans ses propres fichiers, hors du journal du système : ils ne contiennent aucune donnée de visiteur, et leur nombre est limité.
 - Allonger la durée demande de changer d'abord la politique de confidentialité.
 - En développement, les accès à l'API ne sont plus notés par nginx.
 
