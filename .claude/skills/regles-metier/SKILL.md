@@ -14,7 +14,7 @@ Ne lire que le fichier correspondant au sujet de la tâche. Quand une règle ren
 | Connexion : tentatives (limites, blocage, messages), refus d'un compte désactivé, changement imposé d'un mot de passe fuité, sessions fermées quand la protection des mots de passe est renforcée | [connexion.md](connexion.md) |
 | Nom d'utilisateur : longueur et caractères permis, compte « Utilisateur supprimé » | [nom-utilisateur.md](nom-utilisateur.md) |
 | Alertes par email après un nouveau mot de passe ou un nouveau login | [alertes.md](alertes.md) |
-| Limites des emails : liens de validation, mot de passe oublié, email de tentative, changements du compte, inscriptions par adresse internet, plafond et ordre d'envoi | [limites-emails.md](limites-emails.md) |
+| Limites des emails : liens de validation, mot de passe oublié, email de tentative, changements du compte, inscriptions par adresse internet, plafond et ordre d'envoi, emails du serveur à l'administrateur | [limites-emails.md](limites-emails.md) |
 | Administration des utilisateurs | [administration-utilisateurs.md](administration-utilisateurs.md) |
 | Extension navigateur | [extension.md](extension.md) |
 

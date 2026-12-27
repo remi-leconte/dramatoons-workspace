@@ -1,6 +1,6 @@
 # Règles métier : limites des emails
 
-Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire envoyer par Dramatoons autant d'emails qu'elle veut à l'adresse de son choix, ni épuiser le quota d'envoi du site, partagé par le site et le staging. Pourquoi ces limites-là : fiches de décision [0020](../../../docs/decisions/0020-limites-contre-l-envoi-massif-d-emails.md) et [0021](../../../docs/decisions/0021-file-des-liens-et-limites-des-autres-emails.md).
+Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire envoyer par Dramatoons autant d'emails qu'elle veut à l'adresse de son choix, ni épuiser le quota d'envoi, partagé par tous les emails de Dramatoons. Pourquoi ces limites-là : fiches de décision [0020](../../../docs/decisions/0020-limites-contre-l-envoi-massif-d-emails.md) et [0021](../../../docs/decisions/0021-file-des-liens-et-limites-des-autres-emails.md).
 
 ### utilisateur - liens de validation par adresse
 1. Une même adresse reçoit au plus 3 liens de validation, puis un de plus toutes les 20 minutes, quelle que soit leur origine (inscription, profil, administrateur, lien redemandé depuis le profil) et quel que soit le nombre de comptes qui l'attendent. Deux adresses qui ne diffèrent que par les majuscules sont la même adresse. Une adresse déjà l'email d'un autre compte, qui ne reçoit jamais de lien, compte dans cette limite et dans celle de tout le site comme une autre, et reçoit le même refus : le site ne révèle pas si une adresse a un compte.
@@ -41,6 +41,9 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 3. Les liens de validation et de mot de passe oublié partent avant tous les autres emails. Sur le site, leurs limites pour tout le site les gardent sous le plafond d'envoi : même pendant une attaque, un lien attend au plus une quarantaine de minutes et arrive encore valable. Limite acceptée : le staging, au plafond plus bas, peut faire attendre ses liens plus longtemps, jusqu'à les livrer expirés.
 4. Limite acceptée : pendant une attaque menée avec beaucoup de comptes à l'adresse validée, les alertes et les avis arrivent en retard tant qu'elle dure, mais aucun n'est perdu ; ils donnent la date et l'heure du changement.
 5. Limite acceptée : un lien demandé au moment même d'un retour à la version précédente du site ne part qu'une fois la version suivante remise en place, souvent expiré : le lecteur le redemande.
+
+### serveur - emails à l'administrateur
+1. Les emails que le serveur envoie à l'administrateur ne passent pas par le plafond d'envoi. Ils s'ajoutent à ceux du site et du staging dans le quota partagé : les plafonds réels sont un peu au-dessous des 250 et 50 annoncés plus haut, ce qui laisse au serveur quelques emails par jour. Raison : fiche de décision [0029](../../../docs/decisions/0029-mises-a-jour-du-serveur.md).
 
 ### Limite acceptée commune
 Dans de rares cas (mémoire du serveur saturée), une limite peut être oubliée avant la fin de son attente et laisser partir quelques emails de plus.
