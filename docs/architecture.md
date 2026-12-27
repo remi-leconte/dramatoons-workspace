@@ -270,6 +270,7 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 ## 9. Risques et limites
 
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
+- **Un seul déploiement à la fois** : un déploiement bloqué retient tous les autres, mise en production et retour arrière compris ; après une longue attente, ils sont refusés, jusqu'à ce que le premier se termine ou soit arrêté à la main ([0033](decisions/0033-un-deploiement-a-la-fois.md)).
 - **Mises à jour automatiques du serveur** : le site est coupé quelques minutes certaines nuits, et une mise à jour fautive s'installe aussi toute seule ([0029](decisions/0029-mises-a-jour-du-serveur.md)) ; un site qui ne revient pas est signalé, mais l'alerte peut n'être lue que le matin.
 - **Surveillance** : si l'un des deux services extérieurs s'arrête, rien ne le signale ([0030](decisions/0030-surveillance-depuis-l-exterieur.md)).
 - **Journaux** : un afflux de visites peut faire effacer ou manquer des lignes, traces de sécurité comprises ([0031](decisions/0031-journaux-dans-le-journal-du-systeme.md)).
