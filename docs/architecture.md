@@ -192,7 +192,7 @@ Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur
 | Données | données de test, recréées à la demande | données de test | données réelles |
 | Version | la branche en cours | la dernière fusion de la release en recette (laquelle : [0001](decisions/0001-livraison-par-version.md), « Conséquences ») | la dernière version livrée |
 
-La recette et la production ont chacune leurs conteneurs, leur base, leur cache et leurs couvertures : rien n'est partagé entre elles, sauf le proxy. Le serveur ne contient pas le code : il ne garde que les réglages et les fichiers nécessaires au lancement des images. Son organisation réelle (comptes, dossiers, réglages) est décrite dans la documentation d'exploitation, privée.
+La recette et la production ont chacune leurs conteneurs, leur base, leur cache et leurs couvertures. Ce qui appartient au serveur lui-même leur est commun, par exemple le proxy, et les images des conteneurs avec leur nettoyage. Pour que ce nettoyage ne gêne pas un autre déploiement, le serveur n'en fait qu'un à la fois, quels que soient la partie du site et l'environnement : les autres attendent ([0033](decisions/0033-un-deploiement-a-la-fois.md)). Le serveur ne contient pas le code : il ne garde que les réglages et les fichiers nécessaires au lancement des images. Son organisation réelle (comptes, dossiers, réglages) est décrite dans la documentation d'exploitation, privée.
 
 ## 6. Chaîne de livraison
 
@@ -223,7 +223,8 @@ Ce schéma vaut pour l'API et le front. Pour en savoir plus :
 - fiche [0027](decisions/0027-relecture-de-la-proposition.md) : relecture de la proposition d'un ticket à risque par un agent indépendant, avant le développement ;
 - fiche [0019](decisions/0019-surveillance-des-failles-hors-des-pr.md) : surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer ;
 - fiche [0022](decisions/0022-actions-epinglees-sur-un-commit.md) : actions des workflows épinglées sur un commit, avec le réglage de GitHub qui l'exige ;
-- fiche [0023](decisions/0023-production-par-l-empreinte-recettee.md) : images déployées par leur empreinte, la production ne reprenant que celle notée par le serveur en recette.
+- fiche [0023](decisions/0023-production-par-l-empreinte-recettee.md) : images déployées par leur empreinte, la production ne reprenant que celle notée par le serveur en recette ;
+- fiche [0033](decisions/0033-un-deploiement-a-la-fois.md) : un seul déploiement à la fois sur le serveur, et ce que cela change à l'ordre de l'API et du front en production.
 
 ## 7. Concepts transverses
 
@@ -269,6 +270,7 @@ Chaque choix est décrit, avec ses options écartées, dans sa fiche de décisio
 ## 9. Risques et limites
 
 - **Un seul serveur** : la recette et la production partagent la même machine et le même proxy ; une panne du serveur arrête les deux, et la reprise suit le plan de reprise d'activité.
+- **Un seul déploiement à la fois** : un déploiement bloqué retient tous les autres, mise en production et retour arrière compris ; après une longue attente, ils sont refusés, jusqu'à ce que le premier se termine ou soit arrêté à la main ([0033](decisions/0033-un-deploiement-a-la-fois.md)).
 - **Mises à jour automatiques du serveur** : le site est coupé quelques minutes certaines nuits, et une mise à jour fautive s'installe aussi toute seule ([0029](decisions/0029-mises-a-jour-du-serveur.md)) ; un site qui ne revient pas est signalé, mais l'alerte peut n'être lue que le matin.
 - **Surveillance** : si l'un des deux services extérieurs s'arrête, rien ne le signale ([0030](decisions/0030-surveillance-depuis-l-exterieur.md)).
 - **Journaux** : un afflux de visites peut faire effacer ou manquer des lignes, traces de sécurité comprises ([0031](decisions/0031-journaux-dans-le-journal-du-systeme.md)).
