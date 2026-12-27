@@ -84,3 +84,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0030](0030-surveillance-depuis-l-exterieur.md) | Surveillance du site et du serveur depuis l'extérieur, par deux services | acceptée |
 | [0031](0031-journaux-dans-le-journal-du-systeme.md) | Journaux du site dans le journal du système, limités en taille et en durée | acceptée |
 | [0032](0032-code-des-liens-apres-le-diese.md) | Code des liens reçus par email après un « # », jamais envoyé avec l'adresse de la page | acceptée |
+| [0033](0033-un-deploiement-a-la-fois.md) | Un seul déploiement à la fois sur le serveur, quels que soient la partie et l'environnement | acceptée |
