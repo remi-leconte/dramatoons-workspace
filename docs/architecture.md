@@ -42,10 +42,10 @@ flowchart TB
     modo -->|"publie, modère"| dramatoons
     lecteur -.->|"lit les webtoons"| plateformes
     dramatoons -.->|"l'extension surligne<br/>les pages visitées"| plateformes
-    dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login,<br/>avis du serveur<br/>à l'administrateur"| emails
+    dramatoons -->|"vérification de l'email,<br/>mot de passe oublié,<br/>avis de changement<br/>et de retrait d'adresse,<br/>email de tentative,<br/>alertes de mot de passe<br/>et de login,<br/>avis du serveur<br/>à l'administrateur,<br/>signal quotidien<br/>à la surveillance"| emails
     dramatoons -->|"début de l'empreinte d'un mot de passe<br/>choisi ou tapé à la connexion"| fuites
     surveillance -->|"ouvre le site et l'adresse<br/>de santé de l'API"| dramatoons
-    dramatoons -->|"signaux du serveur"| surveillance
+    dramatoons -->|"signaux du serveur<br/>(un par email)"| surveillance
     surveillance -.->|"alerte de panne"| modo
     lecteur -.->|"répond à un email du site<br/>(boîte de l'administrateur)"| modo
     dev -->|"tickets, code, validation"| github

@@ -43,7 +43,7 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 5. Limite acceptée : un lien demandé au moment même d'un retour à la version précédente du site ne part qu'une fois la version suivante remise en place, souvent expiré : le lecteur le redemande.
 
 ### serveur - emails du serveur
-1. Les emails que le serveur envoie, à l'administrateur et à la surveillance, ne passent pas par le plafond d'envoi. Ils prennent la part du quota partagé que les plafonds du site et du staging laissent libre (« site - plafond d'envoi », règle 1). Raison : fiches de décision [0029](../../../docs/decisions/0029-mises-a-jour-du-serveur.md) et [0030](../../../docs/decisions/0030-surveillance-depuis-l-exterieur.md).
+1. Tout email que le serveur envoie lui-même, quel que soit son destinataire, échappe au plafond d'envoi. Ces emails prennent la part du quota partagé que les plafonds du site et du staging laissent libre (« site - plafond d'envoi », règle 1). Raison : fiches de décision [0029](../../../docs/decisions/0029-mises-a-jour-du-serveur.md) et [0030](../../../docs/decisions/0030-surveillance-depuis-l-exterieur.md).
 2. Limite acceptée : rien n'empêche le serveur de dépasser cette part, même s'il envoie d'ordinaire quatre emails par jour au plus. S'il la dépasse un jour où le site et le staging atteignent tous les deux leur plafond, le quota est épuisé et des emails de lecteurs peuvent être bloqués jusqu'au lendemain.
 
 ### Limite acceptée commune
