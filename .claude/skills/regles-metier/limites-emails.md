@@ -36,15 +36,15 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 3. Limite acceptée : des lecteurs qui partagent une même adresse internet (box, réseau d'entreprise, accès mobile) partagent cette limite.
 
 ### site - plafond d'envoi
-1. Le site envoie au plus 245 emails par période de 24 heures, et le staging au plus 49, tous emails confondus, sur un quota partagé de 300 ; les 6 qui restent sont pour les emails du serveur à l'administrateur (« serveur - emails à l'administrateur »). Pour le site, jusqu'à 5 d'un coup, puis environ un toutes les 6 minutes. Au-delà, les emails attendent leur tour et partent dès que le plafond le permet : aucun n'est perdu.
+1. Le site envoie au plus 245 emails par période de 24 heures, et le staging au plus 49, tous emails confondus, sur un quota partagé de 300 ; les 6 qui restent sont pour les emails du serveur (« serveur - emails du serveur »). Pour le site, jusqu'à 5 d'un coup, puis environ un toutes les 6 minutes. Au-delà, les emails attendent leur tour et partent dès que le plafond le permet : aucun n'est perdu.
 2. Limite acceptée : lors d'un pic, les emails partent en retard. Un lien reste valable 1 h à partir de la demande : sur le site, il arrive encore valable (règle 3) ; sur le staging, il peut arriver expiré, et le lecteur le redemande.
 3. Les liens de validation et de mot de passe oublié partent avant tous les autres emails. Sur le site, leurs limites pour tout le site les gardent sous le plafond d'envoi : même pendant une attaque, un lien attend au plus une quarantaine de minutes et arrive encore valable. Limite acceptée : le staging, au plafond plus bas, peut faire attendre ses liens plus longtemps, jusqu'à les livrer expirés.
 4. Limite acceptée : pendant une attaque menée avec beaucoup de comptes à l'adresse validée, les alertes et les avis arrivent en retard tant qu'elle dure, mais aucun n'est perdu ; ils donnent la date et l'heure du changement.
 5. Limite acceptée : un lien demandé au moment même d'un retour à la version précédente du site ne part qu'une fois la version suivante remise en place, souvent expiré : le lecteur le redemande.
 
-### serveur - emails à l'administrateur
-1. Les emails que le serveur envoie à l'administrateur ne passent pas par le plafond d'envoi. Ils prennent la part du quota partagé que les plafonds du site et du staging laissent libre (« site - plafond d'envoi », règle 1). Raison : fiche de décision [0029](../../../docs/decisions/0029-mises-a-jour-du-serveur.md).
-2. Limite acceptée : rien n'empêche le serveur de dépasser cette part, même s'il envoie d'ordinaire trois emails par jour au plus. S'il la dépasse un jour où le site et le staging atteignent tous les deux leur plafond, le quota est épuisé et des emails de lecteurs peuvent être bloqués jusqu'au lendemain.
+### serveur - emails du serveur
+1. Les emails que le serveur envoie, à l'administrateur et à la surveillance, ne passent pas par le plafond d'envoi. Ils prennent la part du quota partagé que les plafonds du site et du staging laissent libre (« site - plafond d'envoi », règle 1). Raison : fiches de décision [0029](../../../docs/decisions/0029-mises-a-jour-du-serveur.md) et [0030](../../../docs/decisions/0030-surveillance-depuis-l-exterieur.md).
+2. Limite acceptée : rien n'empêche le serveur de dépasser cette part, même s'il envoie d'ordinaire quatre emails par jour au plus. S'il la dépasse un jour où le site et le staging atteignent tous les deux leur plafond, le quota est épuisé et des emails de lecteurs peuvent être bloqués jusqu'au lendemain.
 
 ### Limite acceptée commune
 Dans de rares cas (mémoire du serveur saturée), une limite peut être oubliée avant la fin de son attente et laisser partir quelques emails de plus.

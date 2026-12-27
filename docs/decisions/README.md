@@ -81,3 +81,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0027](0027-relecture-de-la-proposition.md) | Relecture de la proposition d'un ticket à risque par un agent indépendant, avant le développement | acceptée |
 | [0028](0028-pare-feu-sur-le-serveur.md) | Pare-feu sur le serveur, fermé par défaut | acceptée |
 | [0029](0029-mises-a-jour-du-serveur.md) | Mises à jour du système du serveur installées automatiquement, avec redémarrage de nuit | acceptée |
+| [0030](0030-surveillance-depuis-l-exterieur.md) | Surveillance du site et du serveur depuis l'extérieur, par deux services | acceptée |

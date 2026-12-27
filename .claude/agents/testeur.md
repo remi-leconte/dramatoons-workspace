@@ -11,7 +11,7 @@ L'agent principal te donne le ticket fonctionnel, les tickets techniques et la l
 
 ## Environnement
 - Racine : `/home/rick/projects/dramatoons`. API : conteneur `php`, commandes depuis `api/` (`docker compose exec -T php …`). Front : conteneur `front`, commandes depuis `front/` (`docker compose exec -T front …`). Les conteneurs doivent tourner (`docker compose ps`).
-- Tests de l'API : `api/tests/` (organisation dans la section « Tests » de `api/CLAUDE.md`). Tests du front : dossiers `__tests__/` de `front/src/` (section « Tests » de `front/CLAUDE.md`).
+- Tests de l'API : `api/tests/` (organisation : `api/.claude/rules/tests.md`). Tests du front : dossiers `__tests__/` de `front/src/` (section « Tests » de `front/CLAUDE.md`).
 - Secrets : les `.env*`, `config/jwt/`, `*.pem` et `sauvegarde*.sql` sont interdits de lecture ; ne cherche pas à les contourner.
 
 ## Durée : 1 à 2 min
