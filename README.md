@@ -40,10 +40,10 @@ Chaque dépôt de code a en plus son propre `CLAUDE.md`, pour ce qui ne concerne
 
 La documentation d'exploitation du serveur réel est tenue dans un dépôt privé, `dramatoons-exploitation`, versionné comme les autres :
 
-- **dossier d'exploitation (DEX)** : inventaire du serveur, accès et organisation, déploiement, sauvegardes et restauration, proxy et certificats, commandes courantes, liste des secrets avec leur rangement, VPN de la recette, pare-feu ;
+- **dossier d'exploitation (DEX)** : inventaire du serveur, accès et organisation, déploiement, sauvegardes et restauration, proxy et certificats, commandes courantes, liste des secrets avec leur rangement, VPN de la recette, pare-feu, mises à jour du système ;
 - **plan de reprise d'activité (PRA)** : objectifs de durée d'interruption et de perte de données, scénarios, reconstruction sur un serveur neuf ;
 - **journal des interventions** sur le serveur, et points en attente ;
-- **script de déploiement** et **règles du pare-feu** installés sur le serveur.
+- **script de déploiement**, **règles du pare-feu** et **réglages des mises à jour du système** installés sur le serveur.
 
 Aucun secret n'y est écrit (où ils sont rangés : [dossier d'architecture](docs/architecture.md), « Secrets »).
 
