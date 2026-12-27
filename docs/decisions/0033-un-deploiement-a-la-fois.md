@@ -5,7 +5,7 @@
 - **Tickets** : [dramatoons-workspace#269](https://github.com/remi-leconte/dramatoons-workspace/issues/269), [dramatoons-workspace#270](https://github.com/remi-leconte/dramatoons-workspace/issues/270), [dramatoons-exploitation#88](https://github.com/remi-leconte/dramatoons-exploitation/issues/88)
 
 ## Contexte
-Chaque partie du site se déploie depuis son propre dépôt, en recette et en production, sur le même serveur. Un déploiement n'attendait que ceux de la même partie, dans le même environnement.
+Chaque partie du site se déploie depuis son propre dépôt, en recette et en production, sur le même serveur. Le script de déploiement du serveur ne faisait attendre que les déploiements de la même partie dans le même environnement, quelle que soit leur branche.
 
 Le 27 décembre 2026, un déploiement de l'API en recette a échoué à la réception de son image, pendant que celui du front supprimait les anciennes images. Très probablement, ce nettoyage, qui vise tout le serveur, a effacé des fichiers que l'autre était en train de recevoir. Une mise en production peut croiser de la même façon un déploiement de la recette, qui part seul à chaque fusion.
 
@@ -26,7 +26,7 @@ Le script de déploiement ne laisse passer qu'un déploiement à la fois, quels 
 Un déploiement qui attend l'écrit dans son journal. Si l'attente est trop longue, il est refusé avant d'avoir rien changé.
 
 ## Conséquences
-- Un déploiement de la recette peut retarder une mise en production ou un retour arrière, et les faire refuser s'il reste bloqué. Pour limiter ce risque, les étapes qui dépendent du réseau ont une durée limitée, et la documentation d'exploitation dit comment arrêter un déploiement bloqué.
+- Un déploiement de la recette peut retarder une mise en production ou un retour arrière, et les faire refuser s'il reste bloqué ou dure trop longtemps. Pour limiter ce risque, les étapes qui dépendent du réseau ont une durée limitée, et la documentation d'exploitation dit comment arrêter un déploiement bloqué.
 - L'ordre d'arrivée n'est pas garanti : l'ordre de l'API et du front en production reste à respecter en attendant la fin du premier.
 - Les déploiements durent moins d'une minute en temps normal : l'attente se remarque à peine.
 
