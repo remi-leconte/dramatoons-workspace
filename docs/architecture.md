@@ -192,7 +192,7 @@ Légende : bleu foncé, les personnes ; bleu clair, ce qui tourne sur le serveur
 | Données | données de test, recréées à la demande | données de test | données réelles |
 | Version | la branche en cours | la dernière fusion de la release en recette (laquelle : [0001](decisions/0001-livraison-par-version.md), « Conséquences ») | la dernière version livrée |
 
-La recette et la production ont chacune leurs conteneurs, leur base, leur cache et leurs couvertures : rien n'est partagé entre elles, sauf le proxy. Le serveur ne contient pas le code : il ne garde que les réglages et les fichiers nécessaires au lancement des images. Son organisation réelle (comptes, dossiers, réglages) est décrite dans la documentation d'exploitation, privée.
+La recette et la production ont chacune leurs conteneurs, leur base, leur cache et leurs couvertures : rien n'est partagé entre elles, sauf le proxy. Le serveur ne fait qu'un déploiement à la fois, quels que soient la partie du site et l'environnement : les autres attendent. Le serveur ne contient pas le code : il ne garde que les réglages et les fichiers nécessaires au lancement des images. Son organisation réelle (comptes, dossiers, réglages) est décrite dans la documentation d'exploitation, privée.
 
 ## 6. Chaîne de livraison
 
