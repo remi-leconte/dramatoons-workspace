@@ -39,7 +39,7 @@ Suis ces points dans l'ordre, sans en sauter :
 ## Ce qui est une remarque
 Seulement ce qui oblige à changer la proposition, ou à la préciser avant de développer : une affirmation fausse, un critère intenable, un cas réaliste non traité, une solution qui ne marche pas ou contredit une règle, un standard plus simple, une partie du projet oubliée, une décision que l'utilisateur doit prendre. Chaque remarque a un scénario concret ou une preuve (`fichier:ligne`, lien).
 
-Ne sont pas des remarques : le style, une formulation, un détail que le développement règle sans hésiter, une amélioration hors sujet, une préférence. « Rien à signaler » est une bonne réponse : n'invente pas de remarque pour remplir.
+Ne sont pas des remarques : les cas qu'écarte `relecture/consignes.md` (« Décision » : cas improbable, cas non prévu par un texte qui dit comment travailler sur un ticket), le style, une formulation, un détail que le développement règle sans hésiter, une amélioration hors sujet, une préférence. « Rien à signaler » est une bonne réponse : n'invente pas de remarque pour remplir.
 
 Gravité :
 - `bloquante` : à suivre la proposition telle quelle, le résultat serait faux, dangereux ou à refaire ;

@@ -13,23 +13,25 @@ Règle unique des relectures faites par des agents avant l'envoi en relecture IA
 
    Dans ces cas, Claude relit lui-même ce que l'agent n'a pas relu, avec la même consigne que lui, et le dit.
 2. **L'agent relit tout le ticket**, dans tous ses dépôts, pas seulement ce qui vient de changer.
-3. **Chaque remarque est bloquante ou mineure, et toutes sont traitées** : Claude vérifie chacune, corrige celles qui sont fondées et explique à l'utilisateur celles qu'il écarte. Un cas marginal n'est pas corrigé d'office : il est proposé à l'utilisateur comme limite ([resultat-checks.md](resultat-checks.md), classement des remarques), et sa remarque ne compte alors plus comme bloquante. Une décision qui revient à l'utilisateur lui est posée, jamais tranchée à sa place.
+3. **Chaque remarque est bloquante ou mineure, et toutes sont traitées** : Claude vérifie chacune, corrige celles qui sont fondées et explique à l'utilisateur celles qu'il écarte. Un cas improbable est écarté, sans écrire ni règle ni limite (`relecture/consignes.md`, « Décision »). Une décision qui revient à l'utilisateur lui est posée, jamais tranchée à sa place.
 4. **Une remarque bloquante fondée relance un passage**, une fois le travail corrigé. Quand il ne reste que des remarques mineures, Claude les corrige et passe à la suite (seule exception : le travail d'un ticket, tableau ci-dessous).
 5. **Trois passages au plus** pour une même proposition, un même développement ou un même lot de corrections (celles faites entre deux moments où l'utilisateur a la main). Tout changement que l'utilisateur demande ou choisit ensuite ouvre un nouveau compte, même pendant la discussion d'une proposition. S'il reste une remarque bloquante fondée au troisième passage, Claude s'arrête sans rien corriger de ce passage, présente ses remarques, et l'utilisateur choisit la suite : c'est souvent la solution qui est mauvaise, pas sa rédaction.
 6. **Corriger en simplifiant** :
    - lire toutes les remarques avant d'en corriger une, chercher leur cause commune, et corriger en une fois tous les endroits qui disent la même chose ;
-   - supprimer d'abord ce que le ticket a ajouté sans nécessité, sinon réécrire plus simplement, et n'ajouter un cas qu'en dernier ;
-   - un paragraphe déjà corrigé après une remarque, et qui en reçoit une autre sur le fond, est réécrit entièrement, ou Claude demande à l'utilisateur s'il est utile. Une simple erreur de fait se corrige normalement, et une exception que demande `CLAUDE.md` (« Une règle s'écrit par son principe ») reste écrite.
+   - supprimer d'abord la phrase en cause, si Claude l'a ajoutée dans ce ticket sans que l'utilisateur l'ait demandée ; sinon la réécrire plus simplement, et n'ajouter un cas qu'en dernier. Une règle déjà en place avant le ticket ne se supprime pas et ne se résume pas pour répondre à une remarque ;
+   - un paragraphe déjà corrigé après une remarque, et qui en reçoit une autre sur le fond, est réécrit entièrement, ou Claude demande à l'utilisateur s'il est utile. Une exception que demande `CLAUDE.md` (« Une règle s'écrit par son principe ») reste écrite.
 7. **Une remarque bloquante n'est écartée qu'avec une preuve vérifiable** (règle en vigueur, ticket validé, code, documentation officielle), donnée à l'utilisateur.
 
-Les règles 2 à 5 ne valent ni pour `testeur`, relancé jusqu'à ce qu'il valide et qui ne revérifie alors que les cas signalés, ni pour la relecture IA des PR, qui garde son compteur (skill `ci-livraison`, [relecture-ia.md](../ci-livraison/relecture-ia.md), « Verdict »).
+Deux vérifications ne suivent pas les règles 2 à 5 :
+- `testeur` est relancé jusqu'à son `VALIDÉ` ;
+- la relecture IA des PR garde son compteur (skill `ci-livraison`, [relecture-ia.md](../ci-livraison/relecture-ia.md), « Verdict »).
 
 ## Par étape
 | Ce qui est relu | Agent | Passages |
 | --- | --- | --- |
 | La proposition de chaque ticket, avant sa présentation (étape 1) | `relecteur-proposition` | Règles 4 et 5. |
-| Les tests du travail (étape 2) | `testeur` | Relancé tant qu'il répond `ÉCHEC`. |
-| Le travail, une fois `VALIDÉ` par `testeur` (étape 2) | `relecteur` | Deux lancés en même temps au premier passage, un seul aux suivants. Règles 4 et 5, avec une exception : le deuxième passage a lieu aussi, sans remarque bloquante, quand les corrections du premier changent le sens d'un texte ou du code. |
+| Les tests du travail (étape 2) | `testeur` | Relancé tant qu'il répond `ÉCHEC`. Un ticket qui ne change que de la documentation n'a rien à tester : `testeur` n'est pas lancé, et le compte rendu le dit. |
+| Le travail, une fois `VALIDÉ` par `testeur` quand il est lancé (étape 2) | `relecteur` | Deux lancés en même temps au premier passage, un seul aux suivants. Règles 4 et 5, avec une exception : le deuxième passage a lieu aussi, sans remarque bloquante, quand les corrections du premier changent le sens d'un texte ou du code. |
 | Un lot de corrections fait ensuite : demande de l'utilisateur, remarque de la relecture IA, écart trouvé avant l'envoi, conflit résolu… | `relecteur`, et `testeur` dans les cas ci-dessous | Un `relecteur` par passage, avant de présenter ou d'envoyer. Règles 4 et 5. |
 
 Pour le workspace, l'exploitation et le modèle du proxy, le travail et chaque lot de corrections demandent en plus les vérifications de [depots-main.md](depots-main.md), « Relecture avant de rendre la main ».
@@ -43,7 +45,7 @@ Ne jamais lui dire ce qu'on craint ni ce qu'on attend.
 - **`relecteur-proposition`** : après `git fetch` du workspace et de chaque dépôt touché, lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques, tels qu'ils seraient créés) et la branche d'où partira le travail dans chaque dépôt (`main` si la release n'y existe pas encore). Après sa réponse :
   - Claude vérifie dans la documentation officielle ce que l'agent, sans accès à Internet, liste comme à y vérifier ; une affirmation fausse est traitée comme une remarque, avec la gravité que lui donne son effet sur la proposition.
   - Quand la correction dépend d'une décision de l'utilisateur, le passage suivant attend sa réponse et ouvre un nouveau compte.
-- **`testeur`** : lui donner les tickets (fonctionnel et techniques) et la liste des fichiers modifiés ; pour une relance après un `ÉCHEC`, aussi les cas signalés et ce qui a changé. Après un `VALIDÉ`, c'est une nouvelle vérification complète, pas une relance ciblée.
+- **`testeur`** : lui donner les tickets (fonctionnel et techniques) et la liste des fichiers modifiés.
 - **`relecteur`** : mettre d'abord à jour les tickets, et la description de la PR si elle existe, pour qu'ils décrivent le travail corrigé ; après `git fetch` du workspace et de chaque dépôt touché, lui donner les tickets et la branche cible de chaque dépôt.
 
 ## Rendre compte
