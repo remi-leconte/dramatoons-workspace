@@ -133,7 +133,7 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 
 | Partie | Rôle | Dépôt |
 | --- | --- | --- |
-| Site | Application d'une seule page : catalogue, fiche d'un webtoon, bibliothèque, compte, administration. Il lit l'adresse de l'API au démarrage, pour que la même image serve la recette et la production. | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) |
+| Site | Application d'une seule page : catalogue, fiche d'un webtoon, bibliothèque, compte, administration. Il lit au démarrage ses réglages propres à l'environnement, comme l'adresse de l'API, pour que la même image serve la recette et la production. | [dramatoons-front](https://github.com/remi-leconte/dramatoons-front) |
 | Extension | Surligne les webtoons suivis dans les pages visitées ; seul son arrière-plan appelle l'API. | [dramatoons-browser-extension](https://github.com/remi-leconte/dramatoons-browser-extension) |
 | API | API REST : webtoons, suivis, comptes et rôles. Elle contrôle les droits et la visibilité de chaque opération ; le site ne peut que restreindre davantage ce qu'il affiche. Une adresse publique dit à la surveillance si la base et le cache répondent, sans détail. | [dramatoons-api](https://github.com/remi-leconte/dramatoons-api) |
 | worker | Même image que l'API. Envoie les emails que l'API a mis en file (ceux du serveur et du suivi des erreurs ne passent pas par lui : section 7, « Emails »), les liens de validation et de mot de passe oublié avant les autres, avec de nouveaux essais pendant une panne du service d'envoi. | dramatoons-api |
@@ -142,7 +142,7 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, des emails de tentative et des limites des emails (liens de validation par adresse et pour tout le site, mot de passe oublié et emails de tentative pour tout le site, changements du compte, inscriptions, plafond d'envoi), clés de l'extension déjà utilisées, état des tâches planifiées. | dramatoons-api |
 | Couvertures | Images de couverture envoyées depuis le site, servies directement par le serveur web de l'API. | dramatoons-api |
 | Suivi des erreurs | GlitchTip et sa base : reçoit les erreurs imprévues du site et de l'API, et les copies de session repérées, en recette comme en production, les regroupe et prévient l'administrateur. | documentation d'exploitation, privée |
-| Proxy | Seule entrée depuis Internet : HTTPS, imposé au navigateur, aiguillage vers le site, l'API ou le suivi des erreurs, adresse du visiteur transmise à l'API et au site, pas à la réception des erreurs, recette et interface du suivi des erreurs réservées aux appareils autorisés. | [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) (modèle public) |
+| Proxy | Seule entrée depuis Internet : HTTPS, imposé au navigateur, aiguillage vers le site, l'API ou le suivi des erreurs, adresse du visiteur transmise à l'API, pas à la réception des erreurs, recette et interface du suivi des erreurs réservées aux appareils autorisés. | [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) (modèle public) |
 
 Pourquoi le site et l'API partagent un même domaine : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md). Pourquoi les emails partent en arrière-plan, par le worker : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md).
 
