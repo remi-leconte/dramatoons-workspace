@@ -12,7 +12,7 @@ Deux mesures ont été faites le 2026-12-28 :
 - sur 43 remarques de la relecture IA faites après une première correction, dans sept pull requests de documentation, environ 24 portent sur un texte que les corrections venaient de changer ; les autres étaient là depuis le début ;
 - `relecteur`, relancé sur dix états passés pris juste après une correction (sept tickets), retrouve 8 des 19 remarques du tour suivant, dont 2 des 4 bloquantes ; il les retrouve toutes dans 4 cas sur 10.
 
-Pendant ce ticket, la règle a été appliquée à elle-même, et sa pull request a quand même été bloquée quatre fois. La plupart des remarques bloquantes venaient de phrases ajoutées pour répondre à des cas rares, que les consignes demandaient de chercher, puis de traiter ou d'écrire comme limites, même dans un texte sur la façon de travailler. Chaque phrase ajoutée créait la remarque suivante.
+Pendant ce ticket, la règle a été appliquée à elle-même, et sa pull request a quand même été bloquée plusieurs fois. La plupart des remarques bloquantes venaient de phrases ajoutées pour répondre à des cas rares, que les consignes demandaient de chercher, puis de traiter ou d'écrire comme limites, même dans un texte sur la façon de travailler. Chaque phrase ajoutée créait la remarque suivante.
 
 ## Critères du choix
 - Tout ce que crée une session est relu par un agent qui ne part pas de son contexte.

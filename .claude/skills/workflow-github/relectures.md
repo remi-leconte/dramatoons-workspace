@@ -13,7 +13,7 @@ Règle unique des relectures faites par des agents avant l'envoi en relecture IA
 
    Dans ces cas, Claude relit lui-même ce que l'agent n'a pas relu, avec la même consigne que lui, et le dit.
 2. **L'agent relit tout le ticket**, dans tous ses dépôts, pas seulement ce qui vient de changer.
-3. **Chaque remarque est bloquante ou mineure, et toutes sont traitées** : Claude vérifie chacune, corrige celles qui sont fondées et explique à l'utilisateur celles qu'il écarte. Un cas improbable est écarté, sans écrire ni règle ni limite (`relecture/consignes.md`, « Décision »). Une décision qui revient à l'utilisateur lui est posée, jamais tranchée à sa place.
+3. **Chaque remarque est bloquante ou mineure, et toutes sont traitées** : Claude vérifie chacune, corrige celles qui sont fondées et explique à l'utilisateur celles qu'il écarte. Un cas que `relecture/consignes.md` (« Décision ») écarte n'est ni corrigé, ni écrit comme limite. Une décision qui revient à l'utilisateur lui est posée, jamais tranchée à sa place.
 4. **Une remarque bloquante fondée relance un passage**, une fois le travail corrigé. Quand il ne reste que des remarques mineures, Claude les corrige et passe à la suite (seule exception : le travail d'un ticket, tableau ci-dessous).
 5. **Trois passages au plus** pour une même proposition, un même développement ou un même lot de corrections (celles faites entre deux moments où l'utilisateur a la main). Tout changement que l'utilisateur demande ou choisit ensuite ouvre un nouveau compte, même pendant la discussion d'une proposition. S'il reste une remarque bloquante fondée au troisième passage, Claude s'arrête sans rien corriger de ce passage, présente ses remarques, et l'utilisateur choisit la suite : c'est souvent la solution qui est mauvaise, pas sa rédaction.
 6. **Corriger en simplifiant** :
@@ -22,9 +22,9 @@ Règle unique des relectures faites par des agents avant l'envoi en relecture IA
    - un paragraphe déjà corrigé après une remarque, et qui en reçoit une autre sur le fond, est réécrit entièrement, ou Claude demande à l'utilisateur s'il est utile. Une exception que demande `CLAUDE.md` (« Une règle s'écrit par son principe ») reste écrite.
 7. **Une remarque bloquante n'est écartée qu'avec une preuve vérifiable** (règle en vigueur, ticket validé, code, documentation officielle), donnée à l'utilisateur.
 
-Deux vérifications ne suivent pas les règles 2 à 5 :
-- `testeur` est relancé jusqu'à son `VALIDÉ` ;
-- la relecture IA des PR garde son compteur (skill `ci-livraison`, [relecture-ia.md](../ci-livraison/relecture-ia.md), « Verdict »).
+Deux exceptions :
+- `testeur` ne suit pas les règles 2 à 5 : il est relancé jusqu'à son `VALIDÉ` ;
+- la relecture IA des PR ne suit pas les règles 4 et 5 : elle garde son compteur (skill `ci-livraison`, [relecture-ia.md](../ci-livraison/relecture-ia.md), « Verdict »).
 
 ## Par étape
 | Ce qui est relu | Agent | Passages |
@@ -50,3 +50,5 @@ Ne jamais lui dire ce qu'on craint ni ce qu'on attend.
 
 ## Rendre compte
 Une ligne par passage, dernier compris : « Passage 1 : 2 bloquantes, 5 mineures » (pour deux relecteurs, leurs remarques réunies, sans compter deux fois la même), avec ce qui a été corrigé, puis chaque remarque écartée, avec sa raison (sa preuve si elle est bloquante). Pour une proposition : « Relecture de la proposition, passage 1 : 1 bloquante, 4 mineures ».
+
+Quand une règle est ajoutée ou modifiée, Claude cite à l'utilisateur la phrase exacte qui est écrite et dit, en mots courants, où elle se trouve, au lieu de la décrire.
