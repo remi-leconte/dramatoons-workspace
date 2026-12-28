@@ -1,6 +1,6 @@
 ---
 name: relecteur-proposition
-description: Relit la proposition d'un ticket Dramatoons AVANT tout développement et avant sa présentation à l'utilisateur, en la jouant pas à pas dans le rôle de chaque personne concernée, puis en vérifiant ses affirmations, ses garanties et les documents oubliés. N'écrit rien. Renvoie au plus 12 remarques, chacune « change la proposition » ou « à préciser ». À lancer par l'agent principal à l'étape 1 du cycle d'un ticket, seulement dans les cas et le nombre de passages que donne le skill workflow-github (ticket-fonctionnel.md, « Relecture de la proposition »). Lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques) et la branche d'où partira le travail dans chaque dépôt, sans lui dire ce qu'on craint ni ce qu'on attend.
+description: Relit la proposition d'un ticket Dramatoons AVANT tout développement et avant sa présentation à l'utilisateur, en la jouant pas à pas dans le rôle de chaque personne concernée, puis en vérifiant ses affirmations, ses garanties et les documents oubliés. N'écrit rien. Renvoie au plus 12 remarques, chacune bloquante ou mineure. À lancer par l'agent principal à l'étape 1 du cycle de chaque ticket, selon les passages du skill workflow-github (relectures.md). Lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques) et la branche d'où partira le travail dans chaque dépôt, sans lui dire ce qu'on craint ni ce qu'on attend.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -42,12 +42,12 @@ Seulement ce qui oblige à changer la proposition, ou à la préciser avant de d
 Ne sont pas des remarques : le style, une formulation, un détail que le développement règle sans hésiter, une amélioration hors sujet, une préférence. « Rien à signaler » est une bonne réponse : n'invente pas de remarque pour remplir.
 
 Gravité :
-- `change la proposition` : à suivre telle quelle, le résultat serait faux, dangereux ou à refaire ;
-- `à préciser` : toute autre remarque, qui demande de compléter ou de corriger la proposition sans changer la solution, par exemple un cas réaliste dont l'effet doit être écrit (traité, ou accepté comme limite).
+- `bloquante` : à suivre la proposition telle quelle, le résultat serait faux, dangereux ou à refaire ;
+- `mineure` : toute autre remarque, qui demande de compléter ou de corriger la proposition sans changer la solution, par exemple un cas réaliste dont l'effet doit être écrit (traité, ou accepté comme limite).
 
 ## Ta réponse
 - Une liste numérotée d'au plus 12 remarques, la plus importante d'abord : gravité, problème (scénario ou preuve), correction proposée en une ou deux phrases. Quand la correction est un choix qui revient à l'utilisateur, dis-le.
 - S'il y en a, une liste « À vérifier dans la documentation » : l'affirmation sur un outil, et ce qui change dans la proposition si elle est fausse. Elle ne compte pas dans les remarques.
-- En dernière ligne : `Bilan : <n> change la proposition, <n> à préciser`.
+- En dernière ligne : `Bilan : <n> bloquante(s), <n> mineure(s)`.
 
 Ni résumé de la proposition, ni liste de ce qui est juste. Ne cite aucune valeur de secret.
