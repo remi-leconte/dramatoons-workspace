@@ -15,6 +15,8 @@ Revenir en arrière consiste à redéployer l'image précédente, en recette com
 
 **Surveillance** : une API antérieure à la v2.14.0 n'a pas l'adresse de santé que lit la surveillance extérieure (fiche [0030](../../../docs/decisions/0030-surveillance-depuis-l-exterieur.md)), qui la croirait en panne. Avant d'y revenir en production, suspendre ce contrôle, et le remettre dès que la v2.14.0 ou une suivante est de nouveau en place (marche à suivre, et ce qui reste surveillé pendant ce temps : dépôt privé `exploitation/`, « Surveillance »). Consigne provisoire, à retirer une fois la v2.15.0 en production.
 
+**Suivi des erreurs** : la politique de confidentialité d'un front antérieur à la v2.14.0 n'annonce pas les données envoyées au suivi des erreurs (fiche [0035](../../../docs/decisions/0035-suivi-des-erreurs-installe-par-le-projet.md)). Avant d'y revenir en production, vider `SENTRY_DSN` dans le `.env.local` de l'API de production et recréer ses conteneurs `php`, `worker` et `scheduler` ; la remettre de la même façon dès que la v2.14.0 ou une suivante est de nouveau en place (marche à suivre : dépôt privé `exploitation/`, « Suivi des erreurs »). Consigne provisoire, à retirer une fois la v2.15.0 en production.
+
 ## Recette
 - Dans GitHub, ouvrir le run « Publication » de la fusion juste avant (pour la première fusion d'une release : la dernière de la release précédente) et relancer **seulement** son job « Déploiement recette » (« Re-run this job ») : l'image déjà publiée, celle qui a été recettée, est redéployée. « Re-run all jobs » reconstruirait l'image et déplacerait `release-vX.Y.Z` : à éviter.
 - Au-delà de 30 jours, GitHub ne relance plus le job : lancer à la main sur le serveur le script de déploiement avec le commit voulu.

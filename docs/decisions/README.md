@@ -86,3 +86,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0032](0032-code-des-liens-apres-le-diese.md) | Code des liens reçus par email après un « # », jamais envoyé avec l'adresse de la page | acceptée |
 | [0033](0033-un-deploiement-a-la-fois.md) | Un seul déploiement à la fois sur le serveur, quels que soient la partie et l'environnement | acceptée |
 | [0034](0034-regle-unique-des-relectures-independantes.md) | Une règle unique pour les relectures indépendantes d'un ticket : proposition, travail et corrections | acceptée |
+| [0035](0035-suivi-des-erreurs-installe-par-le-projet.md) | Suivi des erreurs par GlitchTip, installé par le projet | acceptée |
