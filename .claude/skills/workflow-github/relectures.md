@@ -43,10 +43,10 @@ Pour le workspace, l'exploitation et le modèle du proxy, le travail et chaque l
 ## Lancer un agent
 Ne jamais lui dire ce qu'on craint ni ce qu'on attend.
 - **`relecteur-proposition`** : après `git fetch` du workspace et de chaque dépôt touché, lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques, tels qu'ils seraient créés) et la branche d'où partira le travail dans chaque dépôt (`main` si la release n'y existe pas encore). Après sa réponse :
-  - Claude vérifie dans la documentation officielle ce que l'agent, sans accès à Internet, liste comme à y vérifier ; une affirmation fausse est traitée comme une remarque, avec la gravité que lui donne son effet sur la proposition.
+  - Claude vérifie dans la documentation officielle ce que l'agent, sans accès à Internet, liste comme à y vérifier ; une affirmation fausse est traitée comme une remarque.
   - Quand la correction dépend d'une décision de l'utilisateur, le passage suivant attend sa réponse et ouvre un nouveau compte.
 - **`testeur`** : lui donner les tickets (fonctionnel et techniques) et la liste des fichiers modifiés.
-- **`relecteur`** : mettre d'abord à jour les tickets, et la description de la PR si elle existe, pour qu'ils décrivent le travail corrigé ; après `git fetch` du workspace et de chaque dépôt touché, lui donner les tickets et la branche cible de chaque dépôt.
+- **`relecteur`** : avant de le lancer, Claude fait lui-même la comparaison avec le ticket fonctionnel que demande `.claude/agents/relecteur.md` (point 4) ; une règle ou une exception qui serait bloquante est retirée, ou proposée à l'utilisateur. Mettre ensuite à jour les tickets, et la description de la PR si elle existe, pour qu'ils décrivent le travail corrigé ; après `git fetch` du workspace et de chaque dépôt touché, lui donner les tickets et la branche cible de chaque dépôt.
 
 ## Rendre compte
 Une ligne par passage, dernier compris : « Passage 1 : 2 bloquantes, 5 mineures » (pour deux relecteurs, leurs remarques réunies, sans compter deux fois la même), avec ce qui a été corrigé, puis chaque remarque écartée, avec sa raison (sa preuve si elle est bloquante). Pour une proposition : « Relecture de la proposition, passage 1 : 1 bloquante, 4 mineures ».

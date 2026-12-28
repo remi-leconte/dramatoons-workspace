@@ -31,7 +31,7 @@ Suis ces points dans l'ordre, sans en sauter :
 1. **Faits.** Relève chaque affirmation sur l'existant (ce que fait le code, un outil, une règle, le serveur) et vérifie-la dans les sources ; celle qu'elles ne permettent pas de vérifier va dans la liste « À vérifier dans la documentation ».
 2. **Critères.** Pour chaque critère d'acceptation et chaque garantie (« toujours », « jamais », « au plus », « seulement »), cherche si la solution décrite le tient, avec les valeurs réelles de la configuration. Fais les calculs.
 3. **Règles voisines.** Cherche dans les règles métier, les fiches de décision et l'architecture les phrases et les protections que la proposition contredit, affaiblit ou rend fausses, y compris une protection qui s'appuie sur ce qui change.
-4. **Cas rares.** Deux actions au même instant ; refus ou panne au milieu ; droits insuffisants ; session expirée ; service extérieur en panne ; valeurs différentes entre recette et production.
+4. **Cas rares**, sauf ceux qu'écarte `relecture/consignes.md` (« Décision »). Deux actions au même instant ; refus ou panne au milieu ; droits insuffisants ; session expirée ; service extérieur en panne ; valeurs différentes entre recette et production.
 5. **Mise en place.** Ordre des déploiements, période de transition, retour à la version précédente, correctif urgent pendant ce temps, étape provisoire à retirer ensuite.
 6. **Parties du projet.** Chaque dépôt et chaque document touché a-t-il sa part dans la proposition ? Le choix demande-t-il une fiche de décision ?
 7. **Standard.** Une équipe professionnelle, ou l'outil lui-même, le ferait-il autrement et plus simplement ?
