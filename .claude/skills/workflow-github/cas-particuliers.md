@@ -17,7 +17,11 @@ Lire l'erreur du job (`gh run view <run> --log-failed`). Quota de l'abonnement a
 `avant-envoi.py` qui s'arrête avec un code autre que 0 ou 1 (2 : argument invalide ; 3 : `gh` non connecté, GitHub injoignable, ticket introuvable) n'a rien contrôlé, même si sa sortie standard est vide : le message est sur la sortie d'erreur. Claude le dit à l'utilisateur et ne passe pas les PR prêtes avant un contrôle réussi ; avant un push suivant, PR déjà prêtes, il ne pousse pas non plus avant un contrôle réussi, car chaque push relance la relecture IA.
 
 ## Passage d'un agent de relecture en échec
-Quota de l'abonnement atteint, `gh` non connecté (tickets illisibles) ou réponse sans sa ligne de résultat (« Bilan », ou verdict de `testeur`) : le passage ne compte pas. Si un seul des deux relecteurs du premier passage a répondu, seul l'autre est relancé. Claude le dit à l'utilisateur, qui choisit d'attendre ou de continuer, pour une proposition comme pour un travail. S'il continue, ce qui lui est présenté est annoncé comme non relu par l'agent.
+Quota de l'abonnement atteint, `gh` non connecté (tickets illisibles) ou réponse sans sa ligne de résultat (« Bilan », ou verdict de `testeur`) : cet agent n'a rien relu. Claude le dit à l'utilisateur, qui choisit, pour une proposition comme pour un travail :
+- attendre : seul l'agent en échec est relancé, sur le même état du travail ;
+- continuer : ce qui est présenté est annoncé comme non relu par cet agent.
+
+Quand l'autre relecteur du premier passage a répondu, ses remarques restent valables : elles sont traitées après la réponse de l'agent relancé, ou dès que l'utilisateur choisit de continuer.
 
 ## Règle cassée par une fusion
 Une règle `.claude/rules/` peut viser un fichier disparu sans que `pre-commit` ait tourné : deux PR fusionnées sur GitHub (l'une supprime le fichier, l'autre ajoute son chemin à la règle) ou une fusion locale sans conflit. Tout commit du dépôt est alors refusé. Comme pour un dépassement des 18 000 caractères causé par un autre ticket dans un fichier que le ticket en cours touche, Claude propose un ticket dédié, créé aussitôt avec l'accord de l'utilisateur et traité avant le ticket en cours : son commit corrige l'en-tête `paths:`, que le hook laisse donc passer ; jamais `--no-verify`.

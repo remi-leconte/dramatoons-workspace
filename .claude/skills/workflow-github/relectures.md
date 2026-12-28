@@ -34,7 +34,7 @@ Les règles 2 à 5 ne valent ni pour `testeur`, relancé jusqu'à ce qu'il valid
 
 Pour le workspace, l'exploitation et le modèle du proxy, le travail et chaque lot de corrections demandent en plus les vérifications de [depots-main.md](depots-main.md), « Relecture avant de rendre la main ».
 
-**Texte de l'utilisateur** : une règle dont il a lui-même changé le sens est relue avant l'envoi. Une remarque sur son texte lui est présentée ; Claude ne le modifie pas sans son accord.
+**Modification de l'utilisateur** : une règle ou du code dont il a lui-même changé le sens est relu avant l'envoi. Une remarque sur ce qu'il a écrit lui est présentée ; Claude ne le modifie pas sans son accord.
 
 **`testeur` après une correction** : une fois son `VALIDÉ` donné, il n'est relancé que si la correction change ce que fait une règle métier (règle ajoutée ou modifiée, nouveau chemin dans son code) ou modifie plus d'une cinquantaine de lignes de code, tests non compris. Sinon, dès que du code change, Claude lance lui-même vérifications et tests (`composer ci` et `composer test`, `npm run ci` et `npm test`) et vérifie que chaque test ajouté échoue avec l'ancien code (par exemple `git stash push <fichier>`, puis `git stash pop`).
 

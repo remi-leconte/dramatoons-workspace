@@ -40,7 +40,7 @@ Restent vrais des fiches remplacées :
 Le fonctionnement détaillé est dans le skill `workflow-github` (`relectures.md`).
 
 ## Conséquences
-- De trois à sept relectures par ticket jusqu'à la fin du développement quand la solution ne change pas en route, puis une à trois par lot de corrections, d'environ deux à trois minutes chacune sans compter le traitement des remarques, sur le quota de l'abonnement.
+- De trois à sept relectures par ticket jusqu'à la fin du développement tant qu'aucun changement demandé par le développeur n'ouvre un nouveau compte, puis une à trois par lot de corrections, d'environ deux à trois minutes chacune sans compter le traitement des remarques, sur le quota de l'abonnement.
 - Des tours de relecture IA resteront nécessaires : à l'essai, un passage retrouve un peu moins de la moitié des remarques du tour suivant. Il en fait aussi d'autres, environ quatre, à traiter comme les autres.
 - Les corrections des remarques mineures du dernier passage ne sont relues que par la session qui les a faites : c'est ce qui permet de s'arrêter.
 - Quand une relecture est impossible (quota, panne), ou pour un correctif urgent, le développeur choisit d'attendre ou de continuer, même pour une proposition.
