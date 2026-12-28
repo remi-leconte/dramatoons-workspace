@@ -67,8 +67,6 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 
 ### Relecture de la proposition
 Avant de présenter une proposition, Claude la fait relire par l'agent `relecteur-proposition`, quel que soit le ticket : passages, lancement et traitement des remarques dans [relectures.md](relectures.md).
-- Claude vérifie dans la documentation officielle ce que l'agent, sans accès à Internet, liste comme à y vérifier ; une affirmation fausse est traitée comme une remarque, avec la gravité que lui donne son effet sur la proposition.
-- Quand la correction dépend d'une décision de l'utilisateur, le passage suivant attend sa réponse et ouvre un nouveau compte.
 
 ### Proposition validée
 Cette règle vaut pour tous les tickets.

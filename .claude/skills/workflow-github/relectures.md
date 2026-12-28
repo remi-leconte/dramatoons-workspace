@@ -40,7 +40,9 @@ Pour le workspace, l'exploitation et le modèle du proxy, le travail et chaque l
 
 ## Lancer un agent
 Ne jamais lui dire ce qu'on craint ni ce qu'on attend.
-- **`relecteur-proposition`** : après `git fetch` du workspace et de chaque dépôt touché, lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques, tels qu'ils seraient créés) et la branche d'où partira le travail dans chaque dépôt (`main` si la release n'y existe pas encore).
+- **`relecteur-proposition`** : après `git fetch` du workspace et de chaque dépôt touché, lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques, tels qu'ils seraient créés) et la branche d'où partira le travail dans chaque dépôt (`main` si la release n'y existe pas encore). Après sa réponse :
+  - Claude vérifie dans la documentation officielle ce que l'agent, sans accès à Internet, liste comme à y vérifier ; une affirmation fausse est traitée comme une remarque, avec la gravité que lui donne son effet sur la proposition.
+  - Quand la correction dépend d'une décision de l'utilisateur, le passage suivant attend sa réponse et ouvre un nouveau compte.
 - **`testeur`** : lui donner les tickets (fonctionnel et techniques) et la liste des fichiers modifiés ; pour une relance après un `ÉCHEC`, aussi les cas signalés et ce qui a changé. Après un `VALIDÉ`, c'est une nouvelle vérification complète, pas une relance ciblée.
 - **`relecteur`** : mettre d'abord à jour les tickets, et la description de la PR si elle existe, pour qu'ils décrivent le travail corrigé ; après `git fetch` du workspace et de chaque dépôt touché, lui donner les tickets et la branche cible de chaque dépôt.
 
