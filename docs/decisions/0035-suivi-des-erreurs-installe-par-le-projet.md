@@ -22,7 +22,7 @@ Les erreurs du serveur étaient notées dans ses journaux ([0031](0031-journaux-
 - Les journaux seuls.
 
 ## Décision
-GlitchTip, installé sur le serveur du projet. C'est un logiciel libre qui reçoit les erreurs des bibliothèques de Sentry, documentées pour Symfony et pour Vue : le site utilise donc des outils courants, et changer d'outil plus tard ne demanderait que de changer l'adresse d'envoi.
+GlitchTip, installé sur le serveur du projet. C'est un logiciel libre qui reçoit les erreurs des bibliothèques de Sentry, documentées pour Symfony et pour Vue : le site utilise donc des outils courants, et passer plus tard à un autre outil compatible avec ces bibliothèques ne demanderait pas de changer son code, mais de revoir la politique de confidentialité.
 
 Le site n'envoie que les erreurs imprévues et les copies de session repérées. Les refus normaux et les coupures du réseau sont écartés avant l'envoi. Il y joint le numéro du compte et le nom d'utilisateur, pas l'adresse email, l'adresse internet ni ce que le lecteur a saisi. La réception des erreurs est publique, puisque les navigateurs y écrivent, et limitée ; l'interface est réservée aux appareils autorisés, comme la recette ([0005](0005-recette-reservee-aux-appareils-autorises.md)).
 
