@@ -50,5 +50,3 @@ Ne jamais lui dire ce qu'on craint ni ce qu'on attend.
 
 ## Rendre compte
 Une ligne par passage, dernier compris : « Passage 1 : 2 bloquantes, 5 mineures » (pour deux relecteurs, leurs remarques réunies, sans compter deux fois la même), avec ce qui a été corrigé, puis chaque remarque écartée, avec sa raison (sa preuve si elle est bloquante). Pour une proposition : « Relecture de la proposition, passage 1 : 1 bloquante, 4 mineures ».
-
-Quand une règle est ajoutée ou modifiée, Claude cite à l'utilisateur la phrase exacte qui est écrite et dit, en mots courants, où elle se trouve, au lieu de la décrire.
