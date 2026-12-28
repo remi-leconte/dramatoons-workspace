@@ -43,7 +43,7 @@ La documentation d'exploitation du serveur réel est tenue dans un dépôt priv�
 - **dossier d'exploitation (DEX)** : inventaire du serveur, accès et organisation, déploiement, sauvegardes et restauration, proxy et certificats, commandes courantes, liste des secrets avec leur rangement, VPN de la recette, pare-feu, mises à jour du système, surveillance, journaux, suivi des erreurs ;
 - **plan de reprise d'activité (PRA)** : objectifs de durée d'interruption et de perte de données, scénarios, reconstruction sur un serveur neuf ;
 - **journal des interventions** sur le serveur, et points en attente ;
-- **script de déploiement**, **règles du pare-feu**, **réglages des mises à jour du système**, **script de surveillance**, **réglages des journaux** et **suivi des erreurs** installés sur le serveur.
+- **script de déploiement**, **règles du pare-feu**, **réglages des mises à jour du système**, **script de surveillance**, **réglages des journaux** et **fichiers d'installation du suivi des erreurs**, posés sur le serveur.
 
 Aucun secret n'y est écrit (où ils sont rangés : [dossier d'architecture](docs/architecture.md), « Secrets »).
 
