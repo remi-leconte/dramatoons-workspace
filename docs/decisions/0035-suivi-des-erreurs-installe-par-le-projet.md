@@ -36,7 +36,7 @@ Les alertes partent par le service d'envoi existant, avec un accès qui leur est
 - La fiche [0003](0003-sessions-du-site-et-de-l-extension.md) disait qu'une copie de session était notée dans le journal du serveur : l'administrateur en est maintenant aussi averti.
 - La fiche [0005](0005-recette-reservee-aux-appareils-autorises.md) disait que le tunnel ne transporte que la recette : il transporte aussi l'interface du suivi des erreurs.
 - La fiche [0025](0025-https-impose-et-politique-de-contenu.md) disait que la politique de contenu ne reçoit au démarrage que l'adresse de l'API : elle reçoit aussi celle de la réception des erreurs, quand elle est réglée.
-- Le message technique d'une erreur peut contenir une donnée de lecteur et passer par le service d'envoi des emails. La politique de confidentialité du site l'annonce ; revenir à une version qui ne l'annonce pas demande d'arrêter l'envoi des erreurs.
+- Le message technique d'une erreur peut contenir une donnée de lecteur. L'outil ferait de ce message le titre de l'email d'alerte : le site l'envoie donc à part, et l'email ne donne que le type de l'erreur et le lien vers l'outil. La politique de confidentialité du site annonce les données gardées ; revenir à une version qui ne l'annonce pas demande d'arrêter l'envoi des erreurs.
 - N'importe qui peut envoyer de fausses erreurs de page : pendant un envoi massif, de vraies erreurs de page peuvent être refusées ou noyées. La place de l'outil est limitée, pour qu'un tel envoi ne remplisse pas le disque du site : une fois pleine, après une alerte à l'administrateur, l'outil refuse toute nouvelle erreur, celles du serveur comprises.
 - Un bloqueur de publicités peut empêcher l'envoi d'une erreur de page.
 
