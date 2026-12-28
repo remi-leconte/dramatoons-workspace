@@ -1,6 +1,6 @@
 # 0027. Relecture de la proposition d'un ticket à risque par un agent indépendant, avant le développement
 
-- **État** : acceptée
+- **État** : remplacée par [0034](0034-regle-unique-des-relectures-independantes.md)
 - **Date** : 2026-12-26
 - **Tickets** : [dramatoons-workspace#242](https://github.com/remi-leconte/dramatoons-workspace/issues/242), [dramatoons-workspace#243](https://github.com/remi-leconte/dramatoons-workspace/issues/243)
 

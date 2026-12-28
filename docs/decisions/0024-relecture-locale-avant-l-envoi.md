@@ -1,6 +1,6 @@
 # 0024. Relecture locale par des agents indépendants, et contrôles automatiques, avant l'envoi en relecture IA
 
-- **État** : acceptée
+- **État** : remplacée par [0034](0034-regle-unique-des-relectures-independantes.md)
 - **Date** : 2026-12-25
 - **Tickets** : [dramatoons-workspace#226](https://github.com/remi-leconte/dramatoons-workspace/issues/226), [dramatoons-workspace#228](https://github.com/remi-leconte/dramatoons-workspace/issues/228)
 

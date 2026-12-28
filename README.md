@@ -27,7 +27,7 @@ Tout tourne dans Docker, en développement comme en production.
 | [`.claude/skills/ci-livraison/`](.claude/skills/ci-livraison/SKILL.md) | Workflows GitHub Actions des dépôts : vérifications, relecture IA, publication, livraison, retour arrière |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
 | [`.claude/agents/relecteur.md`](.claude/agents/relecteur.md) | Agent qui relit le travail d'un ticket avec les consignes de la relecture IA, avant de le présenter au développeur |
-| [`.claude/agents/relecteur-proposition.md`](.claude/agents/relecteur-proposition.md) | Agent qui relit la proposition d'un ticket à risque avant tout développement |
+| [`.claude/agents/relecteur-proposition.md`](.claude/agents/relecteur-proposition.md) | Agent qui relit la proposition d'un ticket avant tout développement |
 | [`docs/architecture.md`](docs/architecture.md) | Dossier d'architecture technique : vue d'ensemble des parties du projet, de leurs échanges, des environnements, de la livraison et de la sécurité |
 | [`docs/decisions/`](docs/decisions/) | Fiches de décision d'architecture : pourquoi chaque choix a été fait, et les options écartées |
 | [`relecture/consignes.md`](relecture/consignes.md) | Consignes de la relecture IA des pull requests, lancée par GitHub Actions dans chaque dépôt du projet |
@@ -54,8 +54,7 @@ Le développeur décide, Claude Code exécute. Pour en savoir plus :
 - skill [`workflow-github`](.claude/skills/workflow-github/SKILL.md) : le cycle d'un ticket, de sa discussion à sa fusion ;
 - skill [`ci-livraison`](.claude/skills/ci-livraison/SKILL.md) : les vérifications, la relecture IA et les déploiements automatiques ;
 - fiche [0002](docs/decisions/0002-relecture-ia-des-pr.md) : pourquoi chaque pull request est relue par une IA ;
-- fiche [0024](docs/decisions/0024-relecture-locale-avant-l-envoi.md) : pourquoi le travail est relu par des agents indépendants et contrôlé automatiquement avant l'envoi en relecture IA ;
-- fiche [0027](docs/decisions/0027-relecture-de-la-proposition.md) : pourquoi la proposition d'un ticket à risque est relue avant le développement.
+- fiche [0034](docs/decisions/0034-regle-unique-des-relectures-independantes.md) : pourquoi la proposition, le travail et les corrections de chaque ticket sont relus par des agents indépendants, avec une seule règle d'arrêt, et pourquoi des contrôles automatiques précèdent l'envoi en relecture IA.
 
 ## Démarrer
 

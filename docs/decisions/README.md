@@ -75,13 +75,14 @@ L'option retenue, et pourquoi au regard des critères.
 | [0021](0021-file-des-liens-et-limites-des-autres-emails.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte | acceptée |
 | [0022](0022-actions-epinglees-sur-un-commit.md) | Actions des workflows épinglées sur un commit, avec le réglage qui l'exige | acceptée |
 | [0023](0023-production-par-l-empreinte-recettee.md) | Images déployées par leur empreinte, la production reprenant celle notée par le serveur en recette | acceptée |
-| [0024](0024-relecture-locale-avant-l-envoi.md) | Relecture locale par des agents indépendants, et contrôles automatiques, avant l'envoi en relecture IA | acceptée |
+| [0024](0024-relecture-locale-avant-l-envoi.md) | Relecture locale par des agents indépendants, et contrôles automatiques, avant l'envoi en relecture IA | remplacée par [0034](0034-regle-unique-des-relectures-independantes.md) |
 | [0025](0025-https-impose-et-politique-de-contenu.md) | HTTPS imposé au navigateur par le proxy, sans préchargement, et politique de contenu envoyée par le site | acceptée |
 | [0026](0026-deconnexion-de-l-extension.md) | Déconnexion de l'extension : clé renouvelée, puis révoquée sur l'API | acceptée |
-| [0027](0027-relecture-de-la-proposition.md) | Relecture de la proposition d'un ticket à risque par un agent indépendant, avant le développement | acceptée |
+| [0027](0027-relecture-de-la-proposition.md) | Relecture de la proposition d'un ticket à risque par un agent indépendant, avant le développement | remplacée par [0034](0034-regle-unique-des-relectures-independantes.md) |
 | [0028](0028-pare-feu-sur-le-serveur.md) | Pare-feu sur le serveur, fermé par défaut | acceptée |
 | [0029](0029-mises-a-jour-du-serveur.md) | Mises à jour du système du serveur installées automatiquement, avec redémarrage de nuit | acceptée |
 | [0030](0030-surveillance-depuis-l-exterieur.md) | Surveillance du site et du serveur depuis l'extérieur, par deux services | acceptée |
 | [0031](0031-journaux-dans-le-journal-du-systeme.md) | Journaux du site dans le journal du système, limités en taille et en durée | acceptée |
 | [0032](0032-code-des-liens-apres-le-diese.md) | Code des liens reçus par email après un « # », jamais envoyé avec l'adresse de la page | acceptée |
 | [0033](0033-un-deploiement-a-la-fois.md) | Un seul déploiement à la fois sur le serveur, quels que soient la partie et l'environnement | acceptée |
+| [0034](0034-regle-unique-des-relectures-independantes.md) | Une règle unique pour les relectures indépendantes d'un ticket : proposition, travail et corrections | acceptée |

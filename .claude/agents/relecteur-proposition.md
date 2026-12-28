@@ -1,6 +1,6 @@
 ---
 name: relecteur-proposition
-description: Relit la proposition d'un ticket Dramatoons AVANT tout développement et avant sa présentation à l'utilisateur, en la jouant pas à pas dans le rôle de chaque personne concernée, puis en vérifiant ses affirmations, ses garanties et les documents oubliés. N'écrit rien. Renvoie au plus 12 remarques, chacune « change la proposition » ou « à préciser ». À lancer par l'agent principal à l'étape 1 du cycle d'un ticket, seulement dans les cas et le nombre de passages que donne le skill workflow-github (ticket-fonctionnel.md, « Relecture de la proposition »). Lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques) et la branche d'où partira le travail dans chaque dépôt, sans lui dire ce qu'on craint ni ce qu'on attend.
+description: Relit la proposition d'un ticket Dramatoons AVANT tout développement et avant sa présentation à l'utilisateur, en la jouant pas à pas dans le rôle de chaque personne concernée, puis en vérifiant ses affirmations, ses garanties et les documents oubliés. N'écrit rien. Renvoie au plus 12 remarques, chacune bloquante ou mineure. À lancer par l'agent principal à l'étape 1 du cycle de chaque ticket, selon les passages du skill workflow-github (relectures.md). Lui donner le texte complet de la proposition (ticket fonctionnel et tickets techniques) et la branche d'où partira le travail dans chaque dépôt, sans lui dire ce qu'on craint ni ce qu'on attend.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -31,7 +31,7 @@ Suis ces points dans l'ordre, sans en sauter :
 1. **Faits.** Relève chaque affirmation sur l'existant (ce que fait le code, un outil, une règle, le serveur) et vérifie-la dans les sources ; celle qu'elles ne permettent pas de vérifier va dans la liste « À vérifier dans la documentation ».
 2. **Critères.** Pour chaque critère d'acceptation et chaque garantie (« toujours », « jamais », « au plus », « seulement »), cherche si la solution décrite le tient, avec les valeurs réelles de la configuration. Fais les calculs.
 3. **Règles voisines.** Cherche dans les règles métier, les fiches de décision et l'architecture les phrases et les protections que la proposition contredit, affaiblit ou rend fausses, y compris une protection qui s'appuie sur ce qui change.
-4. **Cas rares.** Deux actions au même instant ; refus ou panne au milieu ; droits insuffisants ; session expirée ; service extérieur en panne ; valeurs différentes entre recette et production.
+4. **Cas rares**, sauf ceux qu'écarte `relecture/consignes.md` (« Décision »). Deux actions au même instant ; refus ou panne au milieu ; droits insuffisants ; session expirée ; service extérieur en panne ; valeurs différentes entre recette et production.
 5. **Mise en place.** Ordre des déploiements, période de transition, retour à la version précédente, correctif urgent pendant ce temps, étape provisoire à retirer ensuite.
 6. **Parties du projet.** Chaque dépôt et chaque document touché a-t-il sa part dans la proposition ? Le choix demande-t-il une fiche de décision ?
 7. **Standard.** Une équipe professionnelle, ou l'outil lui-même, le ferait-il autrement et plus simplement ?
@@ -39,15 +39,15 @@ Suis ces points dans l'ordre, sans en sauter :
 ## Ce qui est une remarque
 Seulement ce qui oblige à changer la proposition, ou à la préciser avant de développer : une affirmation fausse, un critère intenable, un cas réaliste non traité, une solution qui ne marche pas ou contredit une règle, un standard plus simple, une partie du projet oubliée, une décision que l'utilisateur doit prendre. Chaque remarque a un scénario concret ou une preuve (`fichier:ligne`, lien).
 
-Ne sont pas des remarques : le style, une formulation, un détail que le développement règle sans hésiter, une amélioration hors sujet, une préférence. « Rien à signaler » est une bonne réponse : n'invente pas de remarque pour remplir.
+Ne sont pas des remarques : les cas qu'écarte `relecture/consignes.md` (« Décision »), le style, une formulation, un détail que le développement règle sans hésiter, une amélioration hors sujet, une préférence. « Rien à signaler » est une bonne réponse : n'invente pas de remarque pour remplir.
 
 Gravité :
-- `change la proposition` : à suivre telle quelle, le résultat serait faux, dangereux ou à refaire ;
-- `à préciser` : toute autre remarque, qui demande de compléter ou de corriger la proposition sans changer la solution, par exemple un cas réaliste dont l'effet doit être écrit (traité, ou accepté comme limite).
+- `bloquante` : à suivre la proposition telle quelle, le résultat serait faux, dangereux ou à refaire ;
+- `mineure` : toute autre remarque, qui demande de compléter ou de corriger la proposition sans changer la solution, par exemple un cas réaliste dont l'effet doit être écrit (traité, ou accepté comme limite).
 
 ## Ta réponse
 - Une liste numérotée d'au plus 12 remarques, la plus importante d'abord : gravité, problème (scénario ou preuve), correction proposée en une ou deux phrases. Quand la correction est un choix qui revient à l'utilisateur, dis-le.
 - S'il y en a, une liste « À vérifier dans la documentation » : l'affirmation sur un outil, et ce qui change dans la proposition si elle est fausse. Elle ne compte pas dans les remarques.
-- En dernière ligne : `Bilan : <n> change la proposition, <n> à préciser`.
+- En dernière ligne : `Bilan : <n> bloquante(s), <n> mineure(s)`.
 
 Ni résumé de la proposition, ni liste de ce qui est juste. Ne cite aucune valeur de secret.
