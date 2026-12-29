@@ -44,7 +44,8 @@ En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://
 Résumé seulement : **charger le skill `regles-metier` dès qu'une tâche y touche** (tableau ci-dessus).
 - un visiteur non connecté ne voit aucun webtoon ;
 - un webtoon créé est dépublié ; seuls les modérateurs/administrateurs le publient ou le dépublient ;
-- un webtoon dépublié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs/administrateurs via l'administration.
+- un webtoon dépublié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs/administrateurs via l'administration ;
+- la personne connectée à un compte est traitée comme l'utilisateur de ce compte, qu'elle en soit ou non le propriétaire.
 
 ## Modèle de données
 - **User** : `login` (identifiant de connexion), `email` (toujours une adresse validée, fiche 0015), `pendingEmail` (adresse en attente de validation), `roles`, `verified` (non enregistré : dit si `email` est rempli), `publish` (compte actif), `lastLogin`.
