@@ -72,7 +72,7 @@ L'option retenue, et pourquoi au regard des critères.
 | [0018](0018-regles-des-mots-de-passe-et-changement-impose.md) | Règles d'un nouveau mot de passe, et changement imposé d'un mot de passe fuité repéré à la connexion | acceptée |
 | [0019](0019-surveillance-des-failles-hors-des-pr.md) | Surveillance des failles des composants, hors des contrôles des tickets et sans rien bloquer | acceptée |
 | [0020](0020-limites-contre-l-envoi-massif-d-emails.md) | Limites contre l'envoi massif d'emails : par adresse email, par adresse internet, pour tout le site, et plafond de l'envoi | acceptée |
-| [0021](0021-file-des-liens-et-limites-des-autres-emails.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte | acceptée |
+| [0021](0021-file-des-liens-et-limites-des-autres-emails.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte | remplacée par [0036](0036-changement-impose-dans-la-limite-des-changements.md) |
 | [0022](0022-actions-epinglees-sur-un-commit.md) | Actions des workflows épinglées sur un commit, avec le réglage qui l'exige | acceptée |
 | [0023](0023-production-par-l-empreinte-recettee.md) | Images déployées par leur empreinte, la production reprenant celle notée par le serveur en recette | acceptée |
 | [0024](0024-relecture-locale-avant-l-envoi.md) | Relecture locale par des agents indépendants, et contrôles automatiques, avant l'envoi en relecture IA | remplacée par [0034](0034-regle-unique-des-relectures-independantes.md) |
@@ -87,3 +87,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0033](0033-un-deploiement-a-la-fois.md) | Un seul déploiement à la fois sur le serveur, quels que soient la partie et l'environnement | acceptée |
 | [0034](0034-regle-unique-des-relectures-independantes.md) | Une règle unique pour les relectures indépendantes d'un ticket : proposition, travail et corrections | acceptée |
 | [0035](0035-suivi-des-erreurs-installe-par-le-projet.md) | Suivi des erreurs par GlitchTip, installé par le projet | acceptée |
+| [0036](0036-changement-impose-dans-la-limite-des-changements.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte, changement imposé d'un mot de passe fuité compris | acceptée |

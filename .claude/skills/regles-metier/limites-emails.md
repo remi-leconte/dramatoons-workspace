@@ -1,6 +1,6 @@
 # Règles métier : limites des emails
 
-Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire envoyer par Dramatoons autant d'emails qu'elle veut à l'adresse de son choix, ni épuiser le quota d'envoi, partagé par tous les emails de Dramatoons. Pourquoi ces limites-là : fiches de décision [0020](../../../docs/decisions/0020-limites-contre-l-envoi-massif-d-emails.md) et [0021](../../../docs/decisions/0021-file-des-liens-et-limites-des-autres-emails.md).
+Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire envoyer par Dramatoons autant d'emails qu'elle veut à l'adresse de son choix, ni épuiser le quota d'envoi, partagé par tous les emails de Dramatoons. Pourquoi ces limites-là : fiches de décision [0020](../../../docs/decisions/0020-limites-contre-l-envoi-massif-d-emails.md) et [0036](../../../docs/decisions/0036-changement-impose-dans-la-limite-des-changements.md).
 
 ### utilisateur - liens de validation par adresse
 1. Une même adresse reçoit au plus 3 liens de validation, puis un de plus toutes les 20 minutes, quelle que soit leur origine (inscription, profil, administrateur, lien redemandé depuis le profil) et quel que soit le nombre de comptes qui l'attendent. Deux adresses qui ne diffèrent que par les majuscules sont la même adresse. Une adresse déjà l'email d'un autre compte, qui ne reçoit jamais de lien, compte dans cette limite et dans celle de tout le site comme une autre, et reçoit le même refus : le site ne révèle pas si une adresse a un compte.
@@ -25,9 +25,9 @@ Pourquoi ces limites : qu'une personne mal intentionnée ne puisse pas faire env
 3. Limite acceptée : pendant une attaque, un titulaire dont l'adresse est saisie par un autre compte peut ne pas être prévenu.
 
 ### utilisateur - changements du compte
-1. Un utilisateur enregistre au plus 5 changements de son mot de passe, de son login ou de son email (ajout, changement ou retrait) par heure depuis son profil. Un enregistrement compte pour un, même s'il change plusieurs de ces champs. Un changement refusé pour une autre raison, quelle qu'elle soit, ne compte pas. Limite acceptée : un changement refusé parce que le login a été pris au même instant par une autre requête, ou perdu à cause d'une panne à l'enregistrement, compte quand même.
-2. Au-delà, rien n'est enregistré, aucun email ne part, et le profil affiche « Trop de modifications de votre compte. Réessayez dans N minutes. » (mêmes variantes que ci-dessus) ; le refus se lève seul à la fin de l'attente.
-3. Ne sont pas limités et ne comptent pas : les changements faits par un administrateur sur le compte d'un autre, le nouveau mot de passe choisi par le lien de mot de passe oublié et celui imposé à la connexion quand l'actuel a fuité.
+1. Un utilisateur enregistre au plus 5 changements de son mot de passe, de son login ou de son email (ajout, changement ou retrait) par heure, tous comptés ensemble, quelle que soit la page où il les fait. Un enregistrement compte pour un, même s'il change plusieurs de ces champs. Un changement refusé pour une autre raison, quelle qu'elle soit, ne compte pas. Limite acceptée : un changement refusé parce que le login a été pris au même instant par une autre requête, ou perdu à cause d'une panne à l'enregistrement, compte quand même.
+2. Au-delà, rien n'est enregistré, aucun email ne part, et la page où il est refusé affiche « Trop de modifications de votre compte. Réessayez dans N minutes. » (mêmes variantes que ci-dessus) ; le refus se lève seul à la fin de l'attente.
+3. Seules exceptions, ni limitées ni comptées : les changements faits par un administrateur sur le compte d'un autre, le nouveau mot de passe choisi par le lien de mot de passe oublié, la validation d'une adresse par son lien et l'annulation d'une adresse en attente.
 4. C'est le changement qui est limité, jamais son alerte ou son avis : chaque changement accepté envoie toujours le sien (alertes.md).
 
 ### utilisateur - inscriptions par adresse internet
