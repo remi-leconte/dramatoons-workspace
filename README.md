@@ -22,7 +22,7 @@ Tout tourne dans Docker, en développement comme en production.
 | Fichier | Rôle |
 | --- | --- |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions générales lues par Claude Code : composants, modèle de données, résumé des règles métier |
-| [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension |
+| [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier détaillées : visibilité des webtoons, publication, suivis, rôles, extension |
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/skills/ci-livraison/`](.claude/skills/ci-livraison/SKILL.md) | Workflows GitHub Actions des dépôts : vérifications, relecture IA, publication, livraison, retour arrière |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
