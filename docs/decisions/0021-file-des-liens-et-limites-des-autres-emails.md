@@ -1,6 +1,6 @@
 # 0021. File des liens, et limites des autres emails qu'on peut faire partir en grand nombre
 
-- **État** : acceptée
+- **État** : remplacée par [0036](0036-changement-impose-dans-la-limite-des-changements.md)
 - **Date** : 2026-12-23
 - **Tickets** : [dramatoons-workspace#205](https://github.com/remi-leconte/dramatoons-workspace/issues/205), [dramatoons-api#258](https://github.com/remi-leconte/dramatoons-api/issues/258), [dramatoons-front#273](https://github.com/remi-leconte/dramatoons-front/issues/273), [dramatoons-workspace#212](https://github.com/remi-leconte/dramatoons-workspace/issues/212)
 
