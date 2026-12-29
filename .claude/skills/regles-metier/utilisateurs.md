@@ -16,6 +16,7 @@
 10. Un nouveau mot de passe ou un nouveau login envoie un email d'alerte à l'email du compte : alertes.md.
 11. Longueur et caractères permis du login : nom-utilisateur.md.
 12. Adresses email acceptées : adresse-email.md.
+13. La personne connectée à un compte est traitée comme l'utilisateur de ce compte, qu'elle en soit ou non le propriétaire.
 
 ### utilisateur - vérification de l'email
 1. Une adresse saisie, à l'inscription, dans le profil ou par un administrateur, ne devient l'email du compte qu'à l'ouverture du lien de vérification, valable 1 h, qui lui est envoyé (sauf à une adresse déjà validée par un autre compte : voir plus bas) ; jusque-là, elle est « en attente de validation » et ne reçoit que ce lien. L'email d'un compte est donc toujours une adresse validée (pourquoi : fiche de décision 0015).

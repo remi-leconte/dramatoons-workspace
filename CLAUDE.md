@@ -16,7 +16,7 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 | --- | --- | --- |
 | Skill `workflow-github` | cycle d'un ticket (discussion, développement sans commit, relecture par l'utilisateur, « je valide le ticket xxx », fusion), branches, commits, PR, statuts, releases, hotfix | dès qu'on discute d'un ticket, avant de modifier un fichier d'un des dépôts, racine comprise (jamais sans ticket), et avant toute action git ou GitHub |
 | Skill `ci-livraison` | workflows GitHub Actions des dépôts : CI, relecture IA, publication, livraison, retour arrière ; réglages des serveurs | avant de toucher à un workflow, un Dockerfile ou un compose de production, de livrer ou de revenir en arrière |
-| Skill `regles-metier` | règles métier détaillées : droits, visibilité, publication, suivis, comptes, extension | avant toute conception, modification, relecture ou test touchant aux droits, à la visibilité, à la publication ou aux suivis |
+| Skill `regles-metier` | règles métier complètes : droits, visibilité, publication, suivis, comptes, extension | avant toute conception, modification, relecture ou test touchant aux droits, à la visibilité, à la publication ou aux suivis |
 | `docs/architecture.md` | vue d'ensemble : parties du projet, échanges, environnements, sécurité | pour situer une partie, et quand un ticket change une partie, un échange ou une protection |
 | `docs/decisions/` | pourquoi chaque choix d'architecture a été fait, et les options écartées ; son `README.md` dit quand et comment écrire une fiche | avant de faire un choix d'architecture ou d'en remettre un en cause |
 | `relecture/consignes.md` | ce que vérifie la relecture IA, la gravité des remarques, dans quel fichier écrire une règle, une convention ou une limite | avant de relire son propre travail, de traiter une remarque ou d'ajouter de la documentation |
@@ -44,9 +44,8 @@ En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://
 Résumé seulement : **charger le skill `regles-metier` dès qu'une tâche y touche** (tableau ci-dessus).
 - un visiteur non connecté ne voit aucun webtoon ;
 - un webtoon créé est dépublié ; seuls les modérateurs/administrateurs le publient ou le dépublient ;
-- un webtoon dépublié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs/administrateurs via l'administration.
-
-Règle écrite ici seulement : la personne connectée à un compte est traitée comme l'utilisateur de ce compte, qu'elle en soit ou non le propriétaire.
+- un webtoon dépublié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs/administrateurs via l'administration ;
+- la personne connectée à un compte est traitée comme l'utilisateur de ce compte, qu'elle en soit ou non le propriétaire.
 
 ## Modèle de données
 - **User** : `login` (identifiant de connexion), `email` (toujours une adresse validée, fiche 0015), `pendingEmail` (adresse en attente de validation), `roles`, `verified` (non enregistré : dit si `email` est rempli), `publish` (compte actif), `lastLogin`.
