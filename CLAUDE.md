@@ -40,6 +40,8 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 
 **Dès qu'une erreur est gérée, quelle que soit la façon, ce que la personne fait ensuite sur le site ou dans l'extension ne se cherche pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite de données ou à la perte de ce qui était déjà enregistré : il est toujours signalé.
 
+**Tant qu'une action est en cours, le bouton d'une action qui en a besoin est grisé**, sur le site comme dans l'extension, jusqu'à ce que la première se termine, même par un échec ; pendant ce temps, l'action n'est ni mise en attente, ni possible au clavier. Un champ qui s'enregistre tout seul reste utilisable pendant un enregistrement, comme les boutons qui changent sa valeur, et son changement part une fois cet enregistrement réussi. Toute autre commande qui lance une action compte comme un bouton (par exemple l'envoi d'un fichier ou l'interrupteur de l'extension). Cette règle vaut pour ce qu'un ticket ajoute ou modifie : un comportement plus ancien qui s'en écarte n'est pas une remarque tant qu'un ticket ne le change pas.
+
 **Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
 
 En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.
