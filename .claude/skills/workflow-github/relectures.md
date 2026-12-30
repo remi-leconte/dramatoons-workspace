@@ -1,6 +1,6 @@
 # Relectures indépendantes
 
-Règle unique des relectures faites par des agents avant l'envoi en relecture IA : quand en lancer une, sur quoi, et quand s'arrêter. Pourquoi : fiche [0034](../../../docs/decisions/0034-regle-unique-des-relectures-independantes.md).
+Règle unique des relectures faites par des agents avant l'envoi en relecture IA : quand en lancer une, sur quoi, et quand s'arrêter. Pourquoi : fiche [0037](../../../docs/decisions/0037-relectures-sans-la-suite-d-une-erreur-geree.md).
 
 ## Règles générales
 1. **Tout ce qui est créé pour un ticket est relu par un agent indépendant** : proposition, code, test, documentation, correction. Seuls ces cas y échappent :

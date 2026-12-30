@@ -38,6 +38,8 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 
 **Un cas improbable ne se propose pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket ni dans aucun texte du projet. Il se juge au cas par cas, d'après l'usage réel, jamais d'après une liste. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite ou à une perte de données : il est toujours signalé.
 
+**Dès qu'une erreur est gérée, quelle que soit la façon, ce que la personne fait ensuite sur le site ou dans l'extension ne se cherche pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite de données ou à la perte de ce qui était déjà enregistré : il est toujours signalé.
+
 **Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
 
 En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.

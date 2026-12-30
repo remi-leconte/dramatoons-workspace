@@ -30,7 +30,7 @@ Applique `relecture/consignes.md` (étapes 1 et 3 à 5, et « Décision ») à l
    - deux requêtes ou deux exécutions au même instant (contrainte unique, 409, verrous) ;
    - majuscules et écritures équivalentes ;
    - deux clics rapprochés, ou une action relancée deux fois ;
-   - après un refus ou une erreur : dans quel état restent la personne, sa session, l'objet en mémoire et les données ? Peut-elle en sortir seule ?
+   - après un refus ou une erreur : dans quel état restent la personne, sa session, l'objet en mémoire et les données ?
    - retour à la version précédente (données, files, images, migrations, ancien script) ;
    - panne d'un service extérieur au milieu de l'opération ;
    - compte sans email ;

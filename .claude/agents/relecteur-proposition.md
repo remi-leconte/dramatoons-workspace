@@ -24,7 +24,7 @@ Ne commente pas le texte : fais comme si la proposition était déjà en place, 
 - le mainteneur, le jour de la mise en place, les jours qui suivent, lors d'un correctif urgent, lors d'un retour à la version précédente, puis six mois plus tard ;
 - la recette et la production, avec leurs réglages différents et ce qu'elles partagent.
 
-Un rôle que le ticket ne concerne pas se passe. Une remarque naît d'un scénario qui finit mal, ou dont la proposition ne dit pas la fin.
+Un rôle que le ticket ne concerne pas se passe, comme un scénario qu'écarte `relecture/consignes.md` (« Décision »). Une remarque naît d'un scénario qui finit mal, ou dont la proposition ne dit pas la fin.
 
 ## Second temps : vérifier point par point
 Suis ces points dans l'ordre, sans en sauter :
