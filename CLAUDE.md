@@ -36,6 +36,8 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 - Un ticket réécrit par son principe chaque liste ouverte qu'il **touche** : il modifie la règle qui la contient (la phrase, ou seulement la partie entre deux points-virgules quand une phrase enchaîne plusieurs règles), ou il crée un cas de sa famille, même si rien d'autre ne change dans ce fichier, et quel que soit le dépôt. Les autres listes restent telles quelles, même dans la même phrase ou le même paragraphe, et une fiche de décision acceptée ne se réécrit jamais.
 - La réécriture garde le sens de la règle : un cas oublié dans la liste, auquel la règle s'applique déjà dans le code, est couvert ; un cas qui y échappe s'écrit comme exception. Marche à suivre (recherche des listes, vérification dans le code, annonce) : `ticket-fonctionnel.md` du skill `workflow-github`, « Dans le cycle d'un ticket ».
 
+**Un cas improbable ne se propose pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket ni dans aucun texte du projet. Il se juge au cas par cas, d'après l'usage réel, jamais d'après une liste. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite ou à une perte de données : il est toujours signalé.
+
 **Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
 
 En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.

@@ -30,4 +30,4 @@ assignees: ''
 - [ ] <étape> -->
 
 ## Limites acceptées
-<!-- En termes métier. Section retirée s'il n'y en a pas. -->
+<!-- En termes métier, jamais pour un cas improbable (CLAUDE.md, « Un cas improbable »). Section retirée s'il n'y en a pas. -->

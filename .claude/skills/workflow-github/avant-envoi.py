@@ -52,7 +52,6 @@ def gh(*arguments: str, tolerer_erreurs: bool = False) -> str:
 
 def sous_tickets(numero: str) -> tuple[list[tuple[str, int, str | None]], int]:
     """(dépôt, numéro, champ Release du projet) de chaque sous-ticket lisible, et le nombre de sous-tickets non lisibles."""
-    # Au-delà de 50 sous-tickets, ceux qui ne sont pas lus sont annoncés comme non lisibles.
     requete = (
         f'{{repository(owner:"{PROPRIETAIRE}",name:"dramatoons-workspace"){{issue(number:{numero})'
         "{subIssuesSummary{total} subIssues(first:50){nodes{number repository{name} projectItems(first:10){nodes"
