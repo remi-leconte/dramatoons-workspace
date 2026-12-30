@@ -54,7 +54,7 @@ Le développeur décide, Claude Code exécute. Pour en savoir plus :
 - skill [`workflow-github`](.claude/skills/workflow-github/SKILL.md) : le cycle d'un ticket, de sa discussion à sa fusion ;
 - skill [`ci-livraison`](.claude/skills/ci-livraison/SKILL.md) : les vérifications, la relecture IA et les déploiements automatiques ;
 - fiche [0002](docs/decisions/0002-relecture-ia-des-pr.md) : pourquoi chaque pull request est relue par une IA ;
-- fiche [0034](docs/decisions/0034-regle-unique-des-relectures-independantes.md) : pourquoi la proposition, le travail et les corrections de chaque ticket sont relus par des agents indépendants, avec une seule règle d'arrêt, et pourquoi des contrôles automatiques précèdent l'envoi en relecture IA.
+- fiche [0037](docs/decisions/0037-relectures-sans-la-suite-d-une-erreur-geree.md) : pourquoi la proposition, le travail et les corrections de chaque ticket sont relus par des agents indépendants, avec une seule règle d'arrêt, et pourquoi des contrôles automatiques précèdent l'envoi en relecture IA.
 
 ## Démarrer
 

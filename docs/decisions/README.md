@@ -85,6 +85,7 @@ L'option retenue, et pourquoi au regard des critères.
 | [0031](0031-journaux-dans-le-journal-du-systeme.md) | Journaux du site dans le journal du système, limités en taille et en durée | acceptée |
 | [0032](0032-code-des-liens-apres-le-diese.md) | Code des liens reçus par email après un « # », jamais envoyé avec l'adresse de la page | acceptée |
 | [0033](0033-un-deploiement-a-la-fois.md) | Un seul déploiement à la fois sur le serveur, quels que soient la partie et l'environnement | acceptée |
-| [0034](0034-regle-unique-des-relectures-independantes.md) | Une règle unique pour les relectures indépendantes d'un ticket : proposition, travail et corrections | acceptée |
+| [0034](0034-regle-unique-des-relectures-independantes.md) | Une règle unique pour les relectures indépendantes d'un ticket : proposition, travail et corrections | remplacée par [0037](0037-relectures-sans-la-suite-d-une-erreur-geree.md) |
 | [0035](0035-suivi-des-erreurs-installe-par-le-projet.md) | Suivi des erreurs par GlitchTip, installé par le projet | acceptée |
 | [0036](0036-changement-impose-dans-la-limite-des-changements.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte, changement imposé d'un mot de passe fuité compris | acceptée |
+| [0037](0037-relectures-sans-la-suite-d-une-erreur-geree.md) | Une règle unique pour les relectures indépendantes d'un ticket, sans la suite d'une erreur gérée | acceptée |

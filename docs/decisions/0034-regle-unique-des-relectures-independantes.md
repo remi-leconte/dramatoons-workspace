@@ -1,6 +1,6 @@
 # 0034. Une règle unique pour les relectures indépendantes d'un ticket : proposition, travail et corrections
 
-- **État** : acceptée
+- **État** : remplacée par [0037](0037-relectures-sans-la-suite-d-une-erreur-geree.md)
 - **Date** : 2026-12-28
 - **Tickets** : [dramatoons-workspace#272](https://github.com/remi-leconte/dramatoons-workspace/issues/272), [dramatoons-workspace#274](https://github.com/remi-leconte/dramatoons-workspace/issues/274)
 - **Remplace** : [0024](0024-relecture-locale-avant-l-envoi.md) et [0027](0027-relecture-de-la-proposition.md)
