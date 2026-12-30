@@ -38,6 +38,7 @@
 ### utilisateur - mot de passe oublié
 1. L'utilisateur saisit son email et reçoit un lien, valable 1 h, pour choisir un nouveau mot de passe. Si l'email est inconnu, ou n'est qu'une adresse en attente, le site ne le signale pas et n'envoie rien. Un compte sans email ne peut donc pas récupérer son mot de passe. Un nouveau mot de passe annule l'adresse en attente (« vérification de l'email » 1). Nombre de liens limité : limites-emails.md.
    - Un lien ne sert qu'une fois : choisir un nouveau mot de passe, par le lien, depuis le profil ou à la connexion, rend inutilisables tous les liens déjà envoyés au compte. Un retrait de l'email, par l'utilisateur ou par un administrateur, ou la validation d'une nouvelle adresse, aussi : un lien envoyé à l'ancienne adresse ne permet plus de prendre le compte.
+   - Un lien qui n'est pas valable affiche au visiteur, dès son ouverture, à la place du formulaire, « Ce lien a expiré ou n'est plus valable. » et « Demander un nouveau lien ». Ouvrir un lien ne l'use pas ; il est vérifié de nouveau au choix du mot de passe, avec le même affichage s'il n'est plus valable. Si une panne empêche la vérification à l'ouverture, le formulaire s'affiche.
 2. Le nouveau mot de passe suit les règles de « compte » 9.
 3. Le lien de mot de passe oublié et le lien de vérification de l'email sont indépendants : chacun ne sert qu'à son usage, et demander l'un n'invalide pas l'autre.
 
