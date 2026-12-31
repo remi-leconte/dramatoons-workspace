@@ -15,7 +15,7 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 | Document | Ce qu'on y trouve | Quand l'ouvrir |
 | --- | --- | --- |
 | Skill `workflow-github` | cycle d'un ticket (discussion, développement sans commit, relecture par l'utilisateur, « je valide le ticket xxx », fusion), branches, commits, PR, statuts, releases, hotfix | dès qu'on discute d'un ticket, avant de modifier un fichier d'un des dépôts, racine comprise (jamais sans ticket), et avant toute action git ou GitHub |
-| Skill `ci-livraison` | workflows GitHub Actions des dépôts : CI, relecture IA, publication, livraison, retour arrière ; réglages des serveurs | avant de toucher à un workflow, un Dockerfile ou un compose de production, de livrer ou de revenir en arrière |
+| Skill `ci-livraison` | workflows GitHub Actions des dépôts : CI, relecture IA, publication, livraison, retour arrière ; failles des composants ; réglages des serveurs | avant de toucher à un workflow, un Dockerfile ou un compose de production, de livrer, de revenir en arrière ou de traiter une faille d'un composant |
 | Skill `regles-metier` | règles métier complètes : droits, visibilité, publication, suivis, comptes, extension | avant toute conception, modification, relecture ou test touchant aux droits, à la visibilité, à la publication ou aux suivis |
 | `docs/architecture.md` | vue d'ensemble : parties du projet, échanges, environnements, sécurité | pour situer une partie, et quand un ticket change une partie, un échange ou une protection |
 | `docs/decisions/` | pourquoi chaque choix d'architecture a été fait, et les options écartées ; son `README.md` dit quand et comment écrire une fiche | avant de faire un choix d'architecture ou d'en remettre un en cause |
