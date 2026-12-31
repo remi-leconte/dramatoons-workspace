@@ -58,9 +58,9 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 - **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne éventuelle dans `pr-liees-manquantes.txt` n'est pas une remarque (`relecture/consignes.md`).
 
 ### Présenter la discussion
-- **Un message pour chaque temps de la discussion**, en mots simples et sans trop de texte, pour quelqu'un qui n'a pas le ticket en tête. Quand le ticket traite de plusieurs sujets, chacun a sa partie. Seule une question dont dépend la suite a son propre message ([SKILL.md](SKILL.md), « Règles de base »).
+- **Un message pour chaque temps de la discussion**, en mots simples et sans trop de texte, pour quelqu'un qui n'a pas le ticket en tête. Quand le ticket traite de plusieurs sujets, chacun a sa partie dans ce message. En dehors de ces deux messages, une question dont dépend la suite se pose à part ([SKILL.md](SKILL.md), « Règles de base »).
 - **Proposition** : Claude donne en phrases claires et courtes ce qu'il propose de changer et pourquoi, puis les décisions à prendre. Il ne présente pas à l'utilisateur la nouvelle version du ticket (ni critères rédigés, ni recette, ni texte complet) : celui-ci ne la lit pas.
-- **Rester sur le sujet du ticket** : un cas voisin se règle dans le ticket technique sans être présenté à l'utilisateur, sauf s'il change le périmètre du ticket, ce que voit une personne sur le site ou dans l'extension, une règle, la sécurité ou les données, ou s'il demande une décision de sa part.
+- **Rester sur le sujet du ticket** : un cas voisin est présenté à l'utilisateur s'il change ce que celui-ci valide (par exemple le périmètre du ticket, ce que voit une personne, une règle, la sécurité ou les données) ou s'il demande une décision de sa part. Sinon, il se règle dans le ticket technique sans lui être présenté.
 - **Cas en dehors d'une nouvelle règle** : Claude dit à l'utilisateur ce que cette exception change concrètement.
 - **Taille des fichiers chargés en entier** : Claude ne propose pas une formulation plus courte à cause de la limite de caractères ; un dépassement se traite à l'étape 4 ([SKILL.md](SKILL.md)).
 
