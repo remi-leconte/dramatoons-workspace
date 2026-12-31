@@ -58,12 +58,11 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 - **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne éventuelle dans `pr-liees-manquantes.txt` n'est pas une remarque (`relecture/consignes.md`).
 
 ### Présenter la discussion
-- **Un message pour chaque temps de la discussion**, en mots simples et sans trop de texte, pour quelqu'un qui n'a pas le ticket en tête. Quand le ticket traite de plusieurs sujets, chacun a sa partie. Seule une question dont dépend la suite a son propre message (dernier point).
+- **Un message pour chaque temps de la discussion**, en mots simples et sans trop de texte, pour quelqu'un qui n'a pas le ticket en tête. Quand le ticket traite de plusieurs sujets, chacun a sa partie. Seule une question dont dépend la suite a son propre message ([SKILL.md](SKILL.md), « Règles de base »).
 - **Proposition** : Claude donne en phrases claires et courtes ce qu'il propose de changer et pourquoi, puis les décisions à prendre. Il ne présente pas à l'utilisateur la nouvelle version du ticket (ni critères rédigés, ni recette, ni texte complet) : celui-ci ne la lit pas.
 - **Rester sur le sujet du ticket** : un cas voisin se règle dans le ticket technique sans être présenté à l'utilisateur, sauf s'il demande une décision de sa part.
 - **Cas en dehors d'une nouvelle règle** : Claude dit à l'utilisateur ce que cette exception change concrètement.
 - **Taille des fichiers chargés en entier** : Claude ne propose pas une formulation plus courte à cause de la limite de caractères ; un dépassement se traite à l'étape 4 ([SKILL.md](SKILL.md)).
-- **Question dont dépend la suite** (limite à ajouter au ticket, réécriture d'une branche…), pendant la discussion comme dans la suite du cycle : elle se pose seule, avant la demande de validation, et pas en dernière ligne d'un long compte rendu. Si l'utilisateur répond « je valide » sans y répondre, Claude ne la tranche pas seul : il la repose brièvement, en disant ce qui se passe sans réponse.
 
 ### Comparer aux pratiques professionnelles
 À l'étape 1 (« Chercher la solution »), Claude se demande comment une équipe professionnelle traite le problème du ticket, dans tous les domaines : code, données, environnements, exploitation, façon de travailler.
