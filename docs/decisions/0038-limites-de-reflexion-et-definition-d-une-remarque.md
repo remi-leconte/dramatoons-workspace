@@ -13,7 +13,7 @@ Enfin, les relectures revenaient sur une question déjà tranchée par une règl
 Cette fiche reprend la décision de la 0037 et ne change que ces trois points.
 
 ## Critères du choix
-- Ceux de la 0037, sauf un : elle ne relâchait rien sur la sécurité. Une limite peut maintenant écarter un sujet de sécurité, à condition de le dire clairement.
+- Ceux de la 0037, sauf un : elle ne relâchait rien sur la sécurité ni sur les données enregistrées. Une limite peut maintenant écarter un sujet de sécurité, de fuite ou de perte de données, à condition de le dire clairement.
 - Une limite s'ajoute à un seul endroit, et vaut aussitôt pour toutes les relectures.
 - Une remarque s'appuie sur une règle ou sur un problème réel.
 
