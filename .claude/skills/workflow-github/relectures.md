@@ -29,7 +29,7 @@ Deux exceptions :
 ## Par étape
 | Ce qui est relu | Agent | Passages |
 | --- | --- | --- |
-| La proposition de chaque ticket, avant sa présentation (étape 1) | `relecteur-proposition` | Règles 4 et 5. |
+| La proposition de chaque ticket, avant sa présentation (étape 1, « Chercher la solution ») | `relecteur-proposition` | Règles 4 et 5. |
 | Les tests du travail (étape 2) | `testeur` | Relancé tant qu'il répond `ÉCHEC`. Un ticket qui ne change que de la documentation n'a rien à tester : `testeur` n'est pas lancé, et le compte rendu le dit. |
 | Le travail, une fois `VALIDÉ` par `testeur` quand il est lancé (étape 2) | `relecteur` | Deux lancés en même temps au premier passage, un seul aux suivants. Règles 4 et 5, avec une exception : le deuxième passage a lieu aussi, sans remarque bloquante, quand les corrections du premier changent le sens d'un texte ou du code. |
 | Un lot de corrections fait ensuite : demande de l'utilisateur, remarque de la relecture IA, écart trouvé avant l'envoi, conflit résolu… | `relecteur`, et `testeur` dans les cas ci-dessous | Un `relecteur` par passage, avant de présenter ou d'envoyer. Règles 4 et 5. |

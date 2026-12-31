@@ -38,7 +38,7 @@ Champ à plusieurs valeurs du projet, rempli par Claude à la création du ticke
 - **Limites acceptées** : dites en termes métier, jamais pour un cas improbable ni pour ce que la personne fait après une erreur gérée (`CLAUDE.md` du workspace, « Un cas improbable » et « Dès qu'une erreur est gérée ») ; leur détail technique reste dans le ticket technique.
 
 ## Taille d'un ticket
-Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coûteuses. Trois signaux (pas des limites : l'utilisateur décide) font proposer un découpage à l'étape 1 :
+Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coûteuses. Trois signaux (pas des limites : l'utilisateur décide) font proposer un découpage à l'étape 1 (« Chercher la solution ») :
 - **plus d'un domaine** du tableau ci-dessous, sauf un second domaine qui ne fait qu'utiliser le premier (le front qui appelle l'endpoint créé dans le même ticket) ;
 - **plus de 5 ou 6 règles métier** ajoutées ou modifiées ;
 - **plus d'environ 300 lignes modifiées dans des fichiers existants**, tests non compris (un fichier nouveau ne compte pas, mais au-delà d'environ 300 lignes c'est aussi à discuter).
@@ -51,14 +51,22 @@ Plus un ticket est gros, plus les rondes de relecture IA sont nombreuses et coû
 | Tous | CI et workflows ; déploiement |
 
 ## Dans le cycle d'un ticket
-- **Étape 1** : Claude propose d'abord le ticket fonctionnel, puis les tickets techniques qui le réalisent, dans la conversation ; l'utilisateur valide les deux. Claude cherche dans tous les dépôts les listes ouvertes que le ticket touchera (`CLAUDE.md` du workspace, « Une règle s'écrit par son principe ») ; un dépôt où il y en a une a son sous-ticket.
+- **Étape 1**, « Chercher la solution » : Claude propose d'abord le ticket fonctionnel, puis les tickets techniques qui le réalisent, dans la conversation ; l'utilisateur valide ce que les deux changeront, présenté selon « Présenter la discussion » ci-dessous, et non leur texte. Claude cherche dans tous les dépôts les listes ouvertes que le ticket touchera (`CLAUDE.md` du workspace, « Une règle s'écrit par son principe ») ; un dépôt où il y en a une a son sous-ticket.
 - **Étape 2** : Claude crée le ticket fonctionnel, puis les tickets techniques rattachés. Il donne à `testeur` et à `relecteur` le ticket fonctionnel et les tickets techniques : pour `testeur`, chaque critère d'acceptation que le diff touche est un cas à couvrir ; `relecteur` vérifie que tout ce que les tickets annoncent est fait, et que tout ce qui est fait est annoncé.
 - **Réécriture d'une liste ouverte, ou ajout de « seuls… » à une liste limitée** (étape 2) : avant de le faire, Claude cherche dans le code les cas de la famille absents de la liste ; un doute, ou un écart entre la règle et le code, se signale à l'utilisateur. La réécriture, les cas oubliés qu'elle couvre désormais et la mention « seuls… » ajoutée à une liste limitée s'annoncent dans le ticket technique et la description de la PR.
 - **Étape 4** : le ticket fonctionnel est relu contre le diff, comme les tickets techniques : un critère changé en route y est corrigé. Un critère qui crée ou change une règle métier met à jour le skill `regles-metier` dans le ticket technique.
 - **Relecture IA** : le workflow rassemble le ticket fonctionnel (parent du ticket de la PR) et tous ses tickets techniques. Le ticket fonctionnel n'a jamais de PR : sa ligne éventuelle dans `pr-liees-manquantes.txt` n'est pas une remarque (`relecture/consignes.md`).
 
+### Présenter la discussion
+- **Un message pour chaque temps de la discussion**, en mots simples et sans trop de texte, pour quelqu'un qui n'a pas le ticket en tête. Quand le ticket traite de plusieurs sujets, chacun a sa partie. Seule une question dont dépend la suite a son propre message (dernier point).
+- **Proposition** : Claude donne en phrases claires et courtes ce qu'il propose de changer et pourquoi, puis les décisions à prendre. Il ne présente pas à l'utilisateur la nouvelle version du ticket (ni critères rédigés, ni recette, ni texte complet) : celui-ci ne la lit pas.
+- **Rester sur le sujet du ticket** : un cas voisin se règle dans le ticket technique sans être présenté à l'utilisateur, sauf s'il demande une décision de sa part.
+- **Cas en dehors d'une nouvelle règle** : Claude dit à l'utilisateur ce que cette exception change concrètement.
+- **Taille des fichiers chargés en entier** : Claude ne propose pas une formulation plus courte à cause de la limite de caractères ; un dépassement se traite à l'étape 4 ([SKILL.md](SKILL.md)).
+- **Question dont dépend la suite** (limite à ajouter au ticket, réécriture d'une branche…), pendant la discussion comme dans la suite du cycle : elle se pose seule, avant la demande de validation, et pas en dernière ligne d'un long compte rendu. Si l'utilisateur répond « je valide » sans y répondre, Claude ne la tranche pas seul : il la repose brièvement, en disant ce qui se passe sans réponse.
+
 ### Comparer aux pratiques professionnelles
-À l'étape 1, Claude se demande comment une équipe professionnelle traite le problème du ticket, dans tous les domaines : code, données, environnements, exploitation, façon de travailler.
+À l'étape 1 (« Chercher la solution »), Claude se demande comment une équipe professionnelle traite le problème du ticket, dans tous les domaines : code, données, environnements, exploitation, façon de travailler.
 - **Le projet suit déjà la pratique** : une phrase le dit, sans plus.
 - **Le projet s'en écarte** : la pratique est présentée en premier, comparée à ce que fait le projet et avec son coût, même si elle remet en cause le ticket ou l'existant. L'utilisateur choisit.
 - **Source** : une pratique qui change la recommandation est vérifiée dans une source reconnue (documentation officielle, ouvrage ou site de référence), citée avec son lien, jamais donnée de mémoire ; si aucune n'est trouvée, Claude le dit.
