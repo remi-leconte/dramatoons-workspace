@@ -65,7 +65,7 @@ for regle in filter(None, git("ls-files", "--cached", "-z", "--", ".claude/rules
             erreurs.append(f"{regle} vise « {motif} », qui ne correspond à aucun fichier")
 
 if erreurs:
-    print("Commit refusé (skill workflow-github, « Branches, commits et PR ») :", file=sys.stderr)
+    print("Commit refusé (skill workflow-github, « Commit ou envoi refusé par un hook ») :", file=sys.stderr)
     for erreur in erreurs:
         print(f"  - {erreur}", file=sys.stderr)
     print(

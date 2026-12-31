@@ -30,4 +30,4 @@ assignees: ''
 - [ ] <étape> -->
 
 ## Limites acceptées
-<!-- En termes métier, jamais pour un cas improbable ni pour ce que la personne fait après une erreur gérée (CLAUDE.md, « Un cas improbable » et « Dès qu'une erreur est gérée »). Section retirée s'il n'y en a pas. -->
+<!-- En termes métier, jamais pour ce qu'écarte une limite de réflexion (CLAUDE.md, « Limites de réflexion »). Section retirée s'il n'y en a pas. -->
