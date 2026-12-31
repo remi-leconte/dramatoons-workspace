@@ -21,7 +21,7 @@ Tout tourne dans Docker, en développement comme en production.
 
 | Fichier | Rôle |
 | --- | --- |
-| [`CLAUDE.md`](CLAUDE.md) | Instructions générales lues par Claude Code : composants, modèle de données, résumé des règles métier |
+| [`CLAUDE.md`](CLAUDE.md) | Instructions générales lues par Claude Code : composants, règles générales, limites de réflexion, résumé des règles métier, modèle de données |
 | [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension |
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/skills/ci-livraison/`](.claude/skills/ci-livraison/SKILL.md) | Workflows GitHub Actions des dépôts : vérifications, relecture IA, publication, livraison, retour arrière |
@@ -54,7 +54,7 @@ Le développeur décide, Claude Code exécute. Pour en savoir plus :
 - skill [`workflow-github`](.claude/skills/workflow-github/SKILL.md) : le cycle d'un ticket, de sa discussion à sa fusion ;
 - skill [`ci-livraison`](.claude/skills/ci-livraison/SKILL.md) : les vérifications, la relecture IA et les déploiements automatiques ;
 - fiche [0002](docs/decisions/0002-relecture-ia-des-pr.md) : pourquoi chaque pull request est relue par une IA ;
-- fiche [0037](docs/decisions/0037-relectures-sans-la-suite-d-une-erreur-geree.md) : pourquoi la proposition, le travail et les corrections de chaque ticket sont relus par des agents indépendants, avec une seule règle d'arrêt, et pourquoi des contrôles automatiques précèdent l'envoi en relecture IA.
+- fiche [0038](docs/decisions/0038-limites-de-reflexion-et-definition-d-une-remarque.md) : pourquoi la proposition, le travail et les corrections de chaque ticket sont relus par des agents indépendants, avec une seule règle d'arrêt, et pourquoi des contrôles automatiques précèdent l'envoi en relecture IA.
 
 ## Démarrer
 

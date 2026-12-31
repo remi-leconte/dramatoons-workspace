@@ -1,6 +1,6 @@
 # Relectures indépendantes
 
-Règle unique des relectures faites par des agents avant l'envoi en relecture IA : quand en lancer une, sur quoi, et quand s'arrêter. Pourquoi : fiche [0037](../../../docs/decisions/0037-relectures-sans-la-suite-d-une-erreur-geree.md).
+Règle unique des relectures faites par des agents avant l'envoi en relecture IA : quand en lancer une, sur quoi, et quand s'arrêter. Pourquoi : fiche [0038](../../../docs/decisions/0038-limites-de-reflexion-et-definition-d-une-remarque.md).
 
 ## Règles générales
 1. **Tout ce qui est créé pour un ticket est relu par un agent indépendant** : proposition, code, test, documentation, correction. Seuls ces cas y échappent :
@@ -13,7 +13,7 @@ Règle unique des relectures faites par des agents avant l'envoi en relecture IA
 
    Dans ces cas, Claude relit lui-même ce que l'agent n'a pas relu, avec la même consigne que lui, et le dit.
 2. **L'agent relit tout le ticket**, dans tous ses dépôts, pas seulement ce qui vient de changer.
-3. **Chaque remarque est bloquante ou mineure, et toutes sont traitées** : Claude vérifie chacune, corrige celles qui sont fondées et explique à l'utilisateur celles qu'il écarte. Un cas que `relecture/consignes.md` (« Décision ») écarte n'est ni corrigé, ni écrit comme limite. Une décision qui revient à l'utilisateur lui est posée, jamais tranchée à sa place.
+3. **Chaque remarque est bloquante ou mineure, et toutes sont traitées** : Claude vérifie chacune, corrige celles qui sont fondées et explique à l'utilisateur celles qu'il écarte. Un cas que `relecture/consignes.md` (« Décision ») écarte n'est ni corrigé, ni écrit comme limite ; de même pour un cas qu'écarte une limite de réflexion acceptée dans le ticket ([regles-et-limites.md](regles-et-limites.md)). Une décision qui revient à l'utilisateur lui est posée, jamais tranchée à sa place.
 4. **Une remarque bloquante fondée relance un passage**, une fois le travail corrigé. Quand il ne reste que des remarques mineures, Claude les corrige et passe à la suite (seule exception : le travail d'un ticket, tableau ci-dessous).
 5. **Trois passages au plus** pour une même proposition, un même développement ou un même lot de corrections (celles faites entre deux moments où l'utilisateur a la main). Tout changement que l'utilisateur demande ou choisit ensuite ouvre un nouveau compte, même pendant la discussion d'une proposition. S'il reste une remarque bloquante fondée au troisième passage, Claude s'arrête sans rien corriger de ce passage, présente ses remarques, et l'utilisateur choisit la suite : c'est souvent la solution qui est mauvaise, pas sa rédaction.
 6. **Corriger en simplifiant** :

@@ -1,0 +1,25 @@
+# Règles générales et limites de réflexion
+
+Comment s'appuyer, dans un ticket, sur les règles générales et les limites de réflexion, et comment en ajouter. Leur définition et leur texte sont dans le `CLAUDE.md` du workspace, « Règles générales » et « Limites de réflexion ». Écrire une règle ou une limite n'est jamais obligatoire.
+
+## Pour chaque demande d'un ticket
+À l'étape 1 (« Chercher la solution »), Claude rattache chaque demande du ticket à l'un de ces quatre cas, et le dit dans la proposition :
+- **une règle ou une limite existe déjà** : il l'applique et dit laquelle ;
+- **il n'y en a pas, mais la question reviendra** : il propose une règle courte, prise dans une source reconnue ([ticket-fonctionnel.md](ticket-fonctionnel.md), « Comparer aux pratiques professionnelles ») ; sans source, il dit que la règle vient du projet ;
+- **l'utilisateur trouve que la réflexion va trop loin** : Claude lui propose une limite courte ;
+- **la demande est propre au ticket** : elle est traitée sans règle.
+
+## Pendant le développement
+Une question qui apparaît suit la même démarche : la règle ou la limite existante, sinon une pratique professionnelle reconnue, dont Claude tire une règle si elle resservira. Il n'interrompt l'utilisateur que dans ces cas :
+- ni règle, ni limite, ni pratique reconnue n'y répond ;
+- le choix change ce que voient les lecteurs, une règle du site ou le périmètre du ticket ;
+- une procédure se révèle trop compliquée ([SKILL.md](SKILL.md), étape 2).
+
+Sinon, la nouvelle règle est présentée dans une partie à part du compte rendu, qui dit que « je valide le ticket xxx » l'accepte aussi.
+
+## Accepter et enregistrer
+- **Accord** : une règle est acceptée avec la proposition ou le compte rendu qui la présente. Une limite demande toujours un accord séparé, car elle fait taire les relectures : « je valide » ne suffit pas.
+- **Dans le ticket en cours** : une fois acceptée, et pas avant, la règle ou la limite est écrite dans le ticket fonctionnel, avec la mention « acceptée le <date> », et s'applique à ce ticket.
+- **Petit ticket** : elle est ensuite enregistrée dans le `CLAUDE.md` du workspace par un ticket séparé, qui réunit toutes celles nées du même ticket. L'accord sur la règle ou la limite vaut accord pour le créer. Il est créé avant que le ticket en cours passe en `In QA`, et traité juste après lui.
+- **Seule exception à cet ordre** : la relecture IA bloque sur un point que la nouvelle limite écarte ([resultat-checks.md](resultat-checks.md), « Un check rouge »).
+- **Amélioration cherchée après un retour bloquant**, à la demande de l'utilisateur : elle suit le ticket permanent workspace#276, pas ce fichier.

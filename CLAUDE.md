@@ -19,9 +19,16 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 | Skill `regles-metier` | règles métier complètes : droits, visibilité, publication, suivis, comptes, extension | avant toute conception, modification, relecture ou test touchant aux droits, à la visibilité, à la publication ou aux suivis |
 | `docs/architecture.md` | vue d'ensemble : parties du projet, échanges, environnements, sécurité | pour situer une partie, et quand un ticket change une partie, un échange ou une protection |
 | `docs/decisions/` | pourquoi chaque choix d'architecture a été fait, et les options écartées ; son `README.md` dit quand et comment écrire une fiche | avant de faire un choix d'architecture ou d'en remettre un en cause |
-| `relecture/consignes.md` | ce que vérifie la relecture IA, la gravité des remarques, dans quel fichier écrire une règle, une convention ou une limite | avant de relire son propre travail, de traiter une remarque ou d'ajouter de la documentation |
+| `relecture/consignes.md` | ce que vérifie la relecture IA, la gravité des remarques, dans quel fichier écrire une convention ou une limite acceptée | avant de relire son propre travail, de traiter une remarque ou d'ajouter de la documentation |
 | `exploitation/` (privé ; commencer par son `README.md`) | le serveur réel : exploitation, sauvegardes, secrets, reprise, journal | pour toute question sur le serveur ; ne rien en recopier dans un dépôt public |
 | `CLAUDE.md` et `.claude/rules/` de chaque dépôt | son code : commandes, organisation, conventions, pièges | avant de travailler dans ce dépôt |
+
+**Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
+
+En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.
+
+## Règles générales
+Une règle dit comment faire. Elle est générale si son idée peut servir dans un autre projet, quels que soient ses mots ; sinon, c'est une règle du site, à sa place dans le tableau ci-dessus. Quand s'appuyer sur ces règles et comment en ajouter une : skill `workflow-github`, `regles-et-limites.md`.
 
 **Une information à un seul endroit** : elle s'écrit dans le document dont c'est le sujet. Les autres y renvoient par un lien qui dit ce qu'on y trouve, sans la recopier ni la résumer ; ici, le renvoi dit aussi quand ouvrir le document. Une valeur écrite dans une commande ou un bloc à copier n'est pas une recopie, car cette commande ou ce bloc doit fonctionner tel quel. Une interdiction importante peut être rappelée en clair à côté du lien. Exceptions : le résumé des règles métier ci-dessous, gardé parce qu'il est chargé à chaque session, et les fiches de décision acceptées, qui ne se réécrivent pas.
 
@@ -36,22 +43,26 @@ Ouvrir le document **avant** d'agir, dans les cas de la dernière colonne (un sk
 - Un ticket réécrit par son principe chaque liste ouverte qu'il **touche** : il modifie la règle qui la contient (la phrase, ou seulement la partie entre deux points-virgules quand une phrase enchaîne plusieurs règles), ou il crée un cas de sa famille, même si rien d'autre ne change dans ce fichier, et quel que soit le dépôt. Les autres listes restent telles quelles, même dans la même phrase ou le même paragraphe, et une fiche de décision acceptée ne se réécrit jamais.
 - La réécriture garde le sens de la règle : un cas oublié dans la liste, auquel la règle s'applique déjà dans le code, est couvert ; un cas qui y échappe s'écrit comme exception. Marche à suivre (recherche des listes, vérification dans le code, annonce) : `ticket-fonctionnel.md` du skill `workflow-github`, « Dans le cycle d'un ticket ».
 
+**Tant qu'une action est en cours, le bouton d'une action qui en a besoin est grisé**, sur le site comme dans l'extension, jusqu'à ce que la première se termine, même par un échec ; pendant ce temps, l'action n'est ni mise en attente, ni possible au clavier. Un champ qui s'enregistre tout seul reste utilisable pendant un enregistrement, comme les boutons qui changent sa valeur, et son changement part une fois cet enregistrement réussi. Toute autre commande qui lance une action compte comme un bouton (par exemple l'envoi d'un fichier ou l'interrupteur de l'extension). Cette règle vaut pour ce qu'un ticket ajoute ou modifie : un comportement plus ancien qui s'en écarte n'est pas une remarque tant qu'un ticket ne le change pas.
+
+**Une action grave sur un compte redemande le mot de passe actuel** : toute action qui permet de prendre un compte, de le supprimer ou d'en bloquer l'accès ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#require-re-authentication-for-sensitive-features)). Son application au site et ses exceptions : skill `regles-metier`, `utilisateurs.md` (« mot de passe oublié » et « profil »), `connexion.md` (« mot de passe fuité ») et `administration-utilisateurs.md`.
+
+## Limites de réflexion
+Une limite dit où arrêter de réfléchir : ce qu'elle écarte ne se cherche pas et ne se signale pas, à aucune étape d'un ticket, relectures comprises. L'utilisateur seul en décide. Elle n'écarte un sujet de sécurité, de fuite ou de perte de données que si elle le dit clairement.
+
 **Un cas improbable ne se propose pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket ni dans aucun texte du projet. Il se juge au cas par cas, d'après l'usage réel, jamais d'après une liste. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite ou à une perte de données : il est toujours signalé.
 
 **Dès qu'une erreur est gérée, quelle que soit la façon, ce que la personne fait ensuite sur le site ou dans l'extension ne se cherche pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite de données ou à la perte de ce qui était déjà enregistré : il est toujours signalé.
 
-**Tant qu'une action est en cours, le bouton d'une action qui en a besoin est grisé**, sur le site comme dans l'extension, jusqu'à ce que la première se termine, même par un échec ; pendant ce temps, l'action n'est ni mise en attente, ni possible au clavier. Un champ qui s'enregistre tout seul reste utilisable pendant un enregistrement, comme les boutons qui changent sa valeur, et son changement part une fois cet enregistrement réussi. Toute autre commande qui lance une action compte comme un bouton (par exemple l'envoi d'un fichier ou l'interrupteur de l'extension). Cette règle vaut pour ce qu'un ticket ajoute ou modifie : un comportement plus ancien qui s'en écarte n'est pas une remarque tant qu'un ticket ne le change pas.
+**Un cas qu'un texte sur la façon de travailler sur un ticket ne prévoit pas ne se signale pas**, sauf s'il touche à la sécurité ou à une perte de données. Les textes sur les données, les procédures du serveur, la mise en production, un hotfix ou un retour arrière ne sont pas concernés.
 
-**Après un résumé de la conversation** : un skill marqué tronqué (« skill content truncated ») se relit en entier (`Read` sur son `SKILL.md`) avant de continuer, pour ne pas appliquer de mémoire les règles coupées.
-
-En dev : le front répond sur `http://dramatoons.local:5173`, l'API sur `http://dramatoons.local:8081` (même nom d'hôte, sinon le navigateur n'envoie pas le cookie de session du site). Le réseau Docker externe `global_proxy_network` doit exister.
+**La question « et si la personne connectée n'était pas le propriétaire du compte ? » ne se pose pas**, à aucune étape d'un ticket, même pour la sécurité (règle métier : `utilisateurs.md` du skill `regles-metier`, « compte » 13). Restent signalés une action qui ne respecte pas la règle « Une action grave sur un compte », une protection existante retirée ou affaiblie, et ce qui permet de voler une session ou un mot de passe ; ce qu'une personne déjà connectée peut faire ensuite ne l'est que dans les deux premiers cas.
 
 ## Règles métier
 Résumé seulement : **charger le skill `regles-metier` dès qu'une tâche y touche** (tableau ci-dessus).
 - un visiteur non connecté ne voit aucun webtoon ;
 - un webtoon créé est dépublié ; seuls les modérateurs/administrateurs le publient ou le dépublient ;
-- un webtoon dépublié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs/administrateurs via l'administration ;
-- la personne connectée à un compte est traitée comme l'utilisateur de ce compte, qu'elle en soit ou non le propriétaire.
+- un webtoon dépublié n'est visible que de son créateur, de ceux qui le suivaient avant sa dépublication, et des modérateurs/administrateurs via l'administration.
 
 ## Modèle de données
 - **User** : `login` (identifiant de connexion), `email` (toujours une adresse validée, fiche 0015), `pendingEmail` (adresse en attente de validation), `roles`, `verified` (non enregistré : dit si `email` est rempli), `publish` (compte actif), `lastLogin`.

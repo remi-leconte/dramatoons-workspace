@@ -1,6 +1,6 @@
 # 0037. Une règle unique pour les relectures indépendantes d'un ticket, sans la suite d'une erreur gérée
 
-- **État** : acceptée
+- **État** : remplacée par [0038](0038-limites-de-reflexion-et-definition-d-une-remarque.md)
 - **Date** : 2026-12-30
 - **Tickets** : [dramatoons-workspace#299](https://github.com/remi-leconte/dramatoons-workspace/issues/299), [dramatoons-workspace#301](https://github.com/remi-leconte/dramatoons-workspace/issues/301)
 - **Remplace** : [0034](0034-regle-unique-des-relectures-independantes.md)
