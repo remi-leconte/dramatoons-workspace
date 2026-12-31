@@ -47,6 +47,8 @@ Une règle dit comment faire. Elle est générale si son idée peut servir dans 
 
 **Une action grave sur un compte redemande le mot de passe actuel** : toute action faite depuis une session ouverte, qui permet de prendre un compte, de le supprimer ou d'en bloquer l'accès ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#require-re-authentication-for-sensitive-features)). Son application au site et ses exceptions : skill `regles-metier`, `utilisateurs.md` (« profil ») et `administration-utilisateurs.md`.
 
+**Un ticket ne contient que ce que l'utilisateur a demandé ou accepté.** Rien qui change la demande n'y est ajouté sans son accord, par exemple une exception ou un cas particulier. Un ajout jugé nécessaire lui est présenté à part, comme un ajout, avec sa raison, et n'est écrit qu'après son accord.
+
 ## Limites de réflexion
 Une limite dit où arrêter de réfléchir : ce qu'elle écarte ne se cherche pas et ne se signale pas, à aucune étape d'un ticket, relectures comprises. L'utilisateur seul en décide. Elle n'écarte un sujet de sécurité, de fuite ou de perte de données que si elle le dit clairement.
 
