@@ -29,7 +29,7 @@ Pour la relecture IA des pull requests :
 ## Décision
 Les limites de réflexion sont tenues dans une seule partie du `CLAUDE.md` du workspace, et toutes les relectures les suivent, relecture IA comprise. Une limite n'écarte un sujet de sécurité, de fuite ou de perte de données que si elle le dit clairement. En ajouter une ne demande pas de nouvelle fiche.
 
-Une limite le fait dès maintenant : la question sur le propriétaire du compte ne se pose plus. En échange, une règle générale demande le mot de passe actuel avant toute action grave sur un compte, et une action qui ne la respecte pas reste signalée.
+Une limite le fait dès maintenant : la question sur le propriétaire du compte ne se pose plus. En échange, une règle générale demande le mot de passe actuel avant toute action grave sur un compte faite depuis une session ouverte, et une action qui ne la respecte pas reste signalée.
 
 Pour la relecture d'un travail, une remarque cite une règle écrite non respectée ou signale un problème réel (définition : `relecture/consignes.md`, « Décision ») ; une préférence n'est pas renvoyée. C'est la pratique du [guide de relecture de Google](https://google.github.io/eng-practices/review/reviewer/standard.html), où les faits passent avant les préférences. La relecture d'une proposition garde sa propre liste, car elle juge une idée et non un travail fini.
 
@@ -44,9 +44,9 @@ Le reste de la décision de la 0037 est repris :
 Le fonctionnement détaillé est dans le skill `workflow-github` (`relectures.md` et `regles-et-limites.md`).
 
 ## Conséquences
-- Moins de remarques sans utilité, et pas de désaccord entre les agents et la relecture IA sur ce qui en est une.
+- Moins de remarques sans utilité, et moins de désaccords entre les agents et la relecture IA sur ce qui en est une.
 - Une limite mal écrite ferait taire toutes les relectures à la fois : chacune demande un accord séparé du développeur.
-- Ce que peut faire une personne devant une session restée ouverte n'est plus étudié en dehors des actions graves sur le compte.
+- Ce que peut faire une personne devant une session restée ouverte n'est plus étudié, sauf pour une action grave sur le compte ou une protection existante retirée ou affaiblie.
 - Une bonne idée qui ne s'appuie sur aucune règle n'est plus renvoyée.
 - Les autres conséquences de la 0037 restent vraies.
 
