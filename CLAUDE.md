@@ -5,7 +5,7 @@ Site de suivi de lecture de webtoons (BD en ligne). Prod : `dramatoons.ovh`, API
 ## Composants
 - `api/` : Symfony + API Platform, MariaDB, Redis, tout en Docker. PHP n'est PAS installé sur l'hôte.
 - `front/` : Vue 3 + TypeScript, en Docker également.
-- `extension/` : extension navigateur commune à Firefox et aux navigateurs Chromium (`dramatoons-highlighter`, à partir de la version 2.5.0, alignée sur celle du site), en cours de création. Elle utilise `GET /webtoons?mode=ext`.
+- `extension/` : extension navigateur commune à Firefox et aux navigateurs Chromium (`dramatoons-highlighter`, version alignée sur celle du site), en cours de création. Elle utilise `GET /webtoons?mode=ext`.
 
 La racine est le dépôt `remi-leconte/dramatoons-workspace` : il ne contient que ce qui est commun (`CLAUDE.md`, `.claude/skills/`, `.claude/agents/`, `relecture/`, `clone-all.sh`…) et porte les tickets fonctionnels. Les 3 dossiers ci-dessus sont des dépôts git indépendants (`dramatoons-api`, `dramatoons-front`, `dramatoons-browser-extension`), comme `exploitation/` (`dramatoons-exploitation`, privé : documentation du serveur) et `proxy/` (`skeleton-reverse-proxy`, modèle public du proxy), tous ignorés par le dépôt racine : un changement se commite dans le dépôt du dossier concerné, pas à la racine. `clone-all.sh` les clone au bon endroit sur un nouveau poste.
 
@@ -47,6 +47,14 @@ Une règle dit comment faire. Elle est générale si son idée peut servir dans 
 
 **Une action grave sur un compte redemande le mot de passe actuel** : toute action faite depuis une session ouverte, qui permet de prendre un compte, de le supprimer ou d'en bloquer l'accès ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#require-re-authentication-for-sensitive-features)). Son application au site et ses exceptions : skill `regles-metier`, `utilisateurs.md` (« profil ») et `administration-utilisateurs.md`.
 
+**Un ancien fonctionnement est retiré dès qu'il ne sert plus, même pour remettre la version précédente** (ce qu'est cette version, en production et en recette : fiche [0008](docs/decisions/0008-retour-a-la-version-precedente.md)).
+- Un changement tient en une seule version, sauf si revenir à la version précédente ferait perdre des données ou casserait quelque chose que la personne ne peut pas refaire elle-même. La version précédente doit toujours fonctionner avec les données enregistrées.
+- La documentation d'un fonctionnement est retirée par le ticket qui retire ce fonctionnement.
+- Si l'ancien fonctionnement ne sert plus, même pour remettre la version précédente, le ticket qui le remplace le retire. Sinon, un ticket de retrait est créé en même temps, dans la version qui suit celle où le nouveau commence à servir.
+- Seule une consigne qui décrit un geste pour revenir à la version précédente reste plus longtemps. Son ticket de retrait est créé en même temps qu'elle, deux versions plus tard : la version qui rend la consigne inutile est alors en production.
+- La documentation ne parle que de la version en place et de la précédente. Elle ne cite la précédente que si le site s'en sert encore, ou si y revenir demande un geste précis. Une phrase qui peut rester vraie pour toutes les versions s'écrit sans citer de version.
+- L'historique n'est pas concerné, par exemple les fiches de décision et le journal du serveur.
+
 **Un ticket ne contient que ce que l'utilisateur a demandé ou accepté.** Rien qui change la demande n'y est ajouté sans son accord, par exemple une exception ou un cas particulier. Un ajout jugé nécessaire lui est présenté à part, comme un ajout, avec sa raison, et n'est écrit qu'après son accord.
 
 ## Limites de réflexion
@@ -57,6 +65,8 @@ Une limite dit où arrêter de réfléchir : ce qu'elle écarte ne se cherche pa
 **Dès qu'une erreur est gérée, quelle que soit la façon, ce que la personne fait ensuite sur le site ou dans l'extension ne se cherche pas, ne se signale pas, ne se traite pas et ne s'écrit pas comme limite**, à aucune étape d'un ticket. Cette règle ne vaut jamais pour un cas qui touche à la sécurité, à une fuite de données ou à la perte de ce qui était déjà enregistré : il est toujours signalé.
 
 **Un cas qu'un texte sur la façon de travailler sur un ticket ne prévoit pas ne se signale pas**, sauf s'il touche à la sécurité ou à une perte de données. Les textes sur les données, les procédures du serveur, la mise en production, un hotfix ou un retour arrière ne sont pas concernés.
+
+**Un retour ou une restauration vers une version plus ancienne que la précédente ne se cherche pas, ne se signale pas et ne s'écrit pas**, à aucune étape d'un ticket, même pour la sécurité ou une perte de données.
 
 **La question « et si la personne connectée n'était pas le propriétaire du compte ? » ne se pose pas**, à aucune étape d'un ticket, même pour la sécurité (règle métier : `utilisateurs.md` du skill `regles-metier`, « compte » 13). Restent signalés une action qui ne respecte pas la règle « Une action grave sur un compte », une protection existante retirée ou affaiblie, et ce qui permet de voler une session ou un mot de passe ; ce qu'une personne déjà connectée peut faire ensuite ne l'est que dans les deux premiers cas.
 
