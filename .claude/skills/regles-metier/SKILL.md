@@ -9,7 +9,7 @@ Ne lire que le fichier correspondant au sujet de la tâche. Quand une règle ren
 
 | Sujet | Fichier |
 | --- | --- |
-| Webtoons : création, visibilité (bibliothèque, catalogue, recherche, administration), publication, modification/suppression, suivis | [webtoons.md](webtoons.md) |
+| Webtoons : création, visibilité (bibliothèque, catalogue, recherche, administration), publication, modification/suppression, couverture (envoi, retrait et blocage à la demande d'un ayant droit), suivis | [webtoons.md](webtoons.md) |
 | Utilisateurs : comptes, rôles, données visibles | [utilisateurs.md](utilisateurs.md) |
 | Connexion : tentatives (limites, blocage, messages), refus d'un compte désactivé, changement imposé d'un mot de passe fuité, sessions fermées quand la protection des mots de passe est renforcée | [connexion.md](connexion.md) |
 | Nom d'utilisateur : longueur et caractères permis, login libéré, compte « Utilisateur supprimé » | [nom-utilisateur.md](nom-utilisateur.md) |
