@@ -24,7 +24,7 @@ Les mentions légales et la FAQ promettent à un ayant droit que la couverture d
 ## Décision
 L'envoi de toute couverture est bloqué sur le webtoon, et l'image est effacée. Les couvertures officielles d'une œuvre appartiennent en général au même ayant droit : c'est l'œuvre qu'il faut protéger, pas un fichier. C'est aussi ce que fait Wikipédia, qui [protège une page contre l'envoi ou la recréation](https://en.wikipedia.org/wiki/Wikipedia:Protection_policy), protection que seul un administrateur lève.
 
-Un second webtoon qui a un titre en commun n'est pas bloqué, mais signalé au modérateur, seul à pouvoir publier.
+Un second webtoon qui a un titre en commun n'est pas bloqué, mais signalé aux modérateurs et aux administrateurs, seuls à pouvoir publier.
 
 ## Conséquences
 - Aucune couverture n'est possible sur ce webtoon tant qu'un administrateur n'a pas levé le blocage, même une image libre de droits.

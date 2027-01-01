@@ -9,7 +9,7 @@
    - Retirer la note, l'état et le bookmark (bookmark à 0 ou vide) supprime l'entrée webtoonUser : il n'existe jamais d'entrée webtoonUser vide. C'est le front qui envoie alors la suppression : l'API refuse (422) de vider un suivi.
 4. Un utilisateur non connecté n'a accès à aucun webtoon.
 5. Un webtoon peut être visible via : l'onglet bibliothèque, l'onglet catalogue, l'administration, les extensions navigateurs et la barre de recherche principale du site dans l'entête.
-6. Dans ces règles, « modifier/supprimer un webtoon » porte sur la table webtoon (y compris sa couverture, champ image) et ses titres (webtoonTitle). Le suivi (webtoonUser) n'en fait pas partie.
+6. Dans ces règles, « modifier/supprimer un webtoon » porte sur la table webtoon (y compris sa couverture, champ image) et ses titres (webtoonTitle). Le suivi (webtoonUser) n'en fait pas partie. Le blocage de la couverture non plus : qui peut bloquer et débloquer est dit dans « couverture retirée à la demande d'un ayant droit » 1 et 3.
 7. Le créateur d'un webtoon est l'utilisateur qui l'a créé. Personne ne peut créer un webtoon au nom d'un autre, ni le réattribuer ou le donner à quelqu'un d'autre. Seule exception : la suppression d'un compte (voir les règles utilisateurs).
 8. La couverture d'un webtoon est une image JPEG de 1 Mo (1 000 000 octets) au maximum. Tout autre fichier est refusé, comme tout envoi vers un webtoon dont la couverture est bloquée (voir « couverture retirée à la demande d'un ayant droit »).
 ### webtoon - administration
@@ -31,7 +31,7 @@
 ### webtoon - couverture retirée à la demande d'un ayant droit
 Les mentions légales et la FAQ promettent ce retrait ; le webtoon reste sur le site.
 1. Seuls un modérateur ou un administrateur peuvent retirer et bloquer la couverture d'un webtoon, depuis sa fiche d'administration, même s'il n'en a pas. L'image est effacée du serveur ; si elle ne peut pas l'être, rien ne change et la fiche le dit.
-2. Le blocage porte sur le webtoon, pas sur l'image : tant qu'il dure, personne ne peut envoyer de couverture à ce webtoon, quels que soient son rôle et l'image. Ceux qui peuvent le modifier voient, à la place de l'envoi, la date et la raison du retrait.
+2. Le blocage porte sur le webtoon, pas sur l'image : tant qu'il dure, personne ne peut envoyer de couverture à ce webtoon, quels que soient son rôle et l'image. Seuls ceux qui peuvent le modifier voient, à la place de l'envoi, la date et la raison du retrait.
 3. Seul un administrateur peut lever le blocage. L'ancienne image ne revient pas.
 4. Seul un administrateur peut supprimer un webtoon bloqué, car le supprimer effacerait le blocage. Exception : la suppression du compte de son créateur (voir utilisateurs.md).
 5. Quand deux webtoons ont un titre en commun (principal ou secondaire, sans tenir compte des majuscules ni des accents) et qu'un seul est bloqué, la fiche d'administration de chacun le signale, avec un lien vers l'autre. Ce n'est qu'un avertissement : deux œuvres peuvent porter le même titre, et c'est le modérateur qui juge. Limite acceptée : un second webtoon de la même œuvre sans titre en commun n'est pas signalé.
