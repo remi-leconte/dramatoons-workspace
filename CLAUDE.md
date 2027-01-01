@@ -83,7 +83,8 @@ Résumé seulement : **charger le skill `regles-metier` dès qu'une tâche y tou
 - **Webtoon** :
   - `title` (WebtoonTitle principal), `secondaryTitles` ;
   - `status` (`ongoing` | `completed`), `publish` (visible de tous), `creator` (User) ;
-  - `image` (nom du fichier de couverture, unique à chaque envoi ; `null` tant qu'aucune couverture n'a été envoyée) ;
+  - `image` (nom du fichier de couverture, unique à chaque envoi ; `null` sans couverture) ;
+  - `coverBlockedAt` : date du retrait de la couverture à la demande d'un ayant droit ; tant qu'elle est remplie, aucune couverture ne peut être envoyée ;
   - `averageRating` et `readersCount`, dénormalisés et recalculés à chaque écriture d'un WebtoonUser.
 - **WebtoonTitle** : un titre (principal ou alternatif) rattaché à un webtoon.
 - **WebtoonUser** : le suivi d'un webtoon par un lecteur, unique par couple (`reader`, `webtoon`).

@@ -90,3 +90,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0036](0036-changement-impose-dans-la-limite-des-changements.md) | File des liens lue en premier, limites pour tout le site du mot de passe oublié et de l'email de tentative, limite des changements par compte, changement imposé d'un mot de passe fuité compris | acceptée |
 | [0037](0037-relectures-sans-la-suite-d-une-erreur-geree.md) | Une règle unique pour les relectures indépendantes d'un ticket, sans la suite d'une erreur gérée | remplacée par [0038](0038-limites-de-reflexion-et-definition-d-une-remarque.md) |
 | [0038](0038-limites-de-reflexion-et-definition-d-une-remarque.md) | Une règle unique pour les relectures indépendantes d'un ticket, avec les limites de réflexion et la définition d'une remarque | acceptée |
+| [0039](0039-couverture-bloquee-sur-le-webtoon.md) | Couverture retirée à la demande d'un ayant droit : bloquée sur le webtoon, plutôt qu'une image interdite | acceptée |
