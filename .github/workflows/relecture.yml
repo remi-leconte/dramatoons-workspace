@@ -156,6 +156,7 @@ jobs:
               exit 0
             fi
           else
+            echo "Ticket #$numero_courant de $depot_courant sans ticket fonctionnel parent : à créer, ou la branche porte le numéro du ticket fonctionnel au lieu de celui du ticket technique" >"$dossier/tickets.txt"
             principal=$courant
           fi
           # Le commentaire d'une relecture d'un dépôt public est public : il ne doit rien citer d'un dépôt privé
@@ -186,7 +187,7 @@ jobs:
 
           # Le ticket fonctionnel, dans le workspace, n'a jamais de PR, même quand la PR relue est dans le workspace
           fonctionnel=
-          if [[ $principal != "$courant" && $(jq -r .repository.name <<<"$principal") == dramatoons-workspace ]]; then
+          if [[ $(jq -r .repository.name <<<"$principal") == dramatoons-workspace ]]; then
             fonctionnel="dramatoons-workspace $(jq -r .number <<<"$principal")"
           fi
 
