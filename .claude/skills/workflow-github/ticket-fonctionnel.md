@@ -87,6 +87,3 @@ Le ticket fonctionnel suit les mêmes statuts que ses tickets techniques ([SKILL
 - `In QA` : posé par Claude, quand il a vérifié que tous ses tickets techniques y sont ;
 - `Ready to Deploy` ou `Rework` : posé par l'utilisateur, selon le résultat de la recette (seul le `Rework` dû à un check rouge, sur un ticket déjà passé par la recette, est posé par Claude) ;
 - `Done` : posé par Claude, quand tous ses tickets techniques y sont, et après la confirmation de l'utilisateur pour un critère qui ne se vérifie qu'en production.
-
-## Ancien fonctionnement
-Un ticket créé avant ce fonctionnement (ticket principal dans `dramatoons-front`, sous-tickets dans les autres dépôts, pas de ticket fonctionnel) le garde jusqu'à sa fin : l'utilisateur y recette le ticket principal, Claude reporte sur ses sous-tickets, et le ticket principal n'est jamais plus avancé que le moins avancé d'entre eux.
