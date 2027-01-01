@@ -33,8 +33,8 @@ Une règle dit comment faire. Elle est générale si son idée peut servir dans 
 **Une information à un seul endroit** : elle s'écrit dans le document dont c'est le sujet. Les autres y renvoient par un lien qui dit ce qu'on y trouve, sans la recopier ni la résumer ; ici, le renvoi dit aussi quand ouvrir le document. Une valeur écrite dans une commande ou un bloc à copier n'est pas une recopie, car cette commande ou ce bloc doit fonctionner tel quel. Une interdiction importante peut être rappelée en clair à côté du lien. Exceptions : le résumé des règles métier ci-dessous, gardé parce qu'il est chargé à chaque session, et les fiches de décision acceptées, qui ne se réécrivent pas.
 
 **Une règle s'écrit par son principe**, dans les règles métier comme dans la documentation technique : une règle qui vaut pour tous les cas d'une famille dit ce qui les réunit (« tout essai qui vérifie le mot de passe actuel compte »), sans les énumérer, pour rester vraie quand un cas s'ajoute.
-- Une **liste ouverte** est une énumération qui tient lieu de règle, et qui devient fausse quand un cas s'ajoute. Seules ces cinq listes n'en sont pas et restent :
-  - une liste volontairement limitée, qui dit qu'elle est complète (« seuls… ») ; si elle ne le dit pas encore, le ticket qui la touche l'y ajoute au lieu de la réécrire ; une liste dont un cas absent est déjà traité par le code comme les autres n'est pas limitée, mais ouverte ;
+- Une **liste ouverte** est une énumération qui tient lieu de règle, et qui devient fausse quand un cas s'ajoute. Seuls ces cinq cas n'en sont pas et restent :
+  - une phrase qui exclut ce qu'elle ne cite pas : elle le dit toujours avec un mot comme « seuls » ;
   - une liste qui dit de chaque cas quelque chose qui lui est propre (son message, son comportement, son rôle) ;
   - des exemples annoncés comme tels à côté du principe (« par exemple », « … »), qui ne se complètent pas quand un cas s'ajoute ;
   - une énumération qui décrit sans fixer de règle (sommaire, inventaire), qui reçoit chaque nouveau cas ;
