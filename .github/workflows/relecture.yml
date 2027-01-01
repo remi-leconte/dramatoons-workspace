@@ -141,7 +141,7 @@ jobs:
             fi
           }
 
-          # Le ticket principal et ses sous-tickets : les PR d'un même ticket se relisent ensemble
+          # Le ticket fonctionnel et ses sous-tickets : les PR d'un même ticket se relisent ensemble
           numero_courant=${BASH_REMATCH[1]}
           depot_courant=${GITHUB_REPOSITORY#*/}
           courant=$(ticket "$depot_courant" "$numero_courant")
@@ -152,7 +152,7 @@ jobs:
           if [[ $(jq -r '.parent // empty' <<<"$courant") ]]; then
             principal=$(ticket "$(jq -r .parent.repository.name <<<"$courant")" "$(jq -r .parent.number <<<"$courant")")
             if [[ $principal == null ]]; then
-              echo "Ticket principal du #$numero_courant introuvable" >"$dossier/tickets.txt"
+              echo "Ticket fonctionnel du #$numero_courant introuvable" >"$dossier/tickets.txt"
               exit 0
             fi
           else
@@ -188,6 +188,8 @@ jobs:
           fonctionnel=
           if [[ $principal != "$courant" && $(jq -r .repository.name <<<"$principal") == dramatoons-workspace ]]; then
             fonctionnel="dramatoons-workspace $(jq -r .number <<<"$principal")"
+          else
+            echo "Ticket #$numero_courant de $depot_courant sans ticket fonctionnel (parent dans dramatoons-workspace) : à créer, ou la branche porte le numéro du ticket fonctionnel au lieu de celui du ticket technique" >"$dossier/tickets.txt"
           fi
 
           # Les PR ouvertes des autres tickets : l'API et le front livrent par release, et ont toujours la même version ;
