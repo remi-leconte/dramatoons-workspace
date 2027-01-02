@@ -1,6 +1,6 @@
 ---
 name: regles-metier
-description: Règles métier de Dramatoons (droits, visibilité, publication des webtoons, suivis, rôles utilisateur/modo/admin, extension navigateur, mesure de la fréquentation). À charger avant de concevoir, modifier, tester ou relire du code qui touche à un comportement décrit par une règle métier (par exemple un droit d'accès, la visibilité, ce que la mesure de la fréquentation compte), ou pour répondre à une question sur ce que tel rôle peut voir ou faire.
+description: Règles métier de Dramatoons (droits, visibilité, publication des webtoons, suivis, rôles utilisateur/modo/admin, extension navigateur, mesure de la fréquentation). À charger avant de concevoir, modifier, tester ou relire du code qui touche à un comportement décrit par une règle métier (par exemple un droit d'accès, la visibilité, ce que la mesure de la fréquentation compte), ou pour répondre à une question sur un tel comportement (par exemple ce que tel rôle peut voir ou faire).
 ---
 
 # Règles métier de Dramatoons
