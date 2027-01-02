@@ -91,3 +91,4 @@ L'option retenue, et pourquoi au regard des critères.
 | [0037](0037-relectures-sans-la-suite-d-une-erreur-geree.md) | Une règle unique pour les relectures indépendantes d'un ticket, sans la suite d'une erreur gérée | remplacée par [0038](0038-limites-de-reflexion-et-definition-d-une-remarque.md) |
 | [0038](0038-limites-de-reflexion-et-definition-d-une-remarque.md) | Une règle unique pour les relectures indépendantes d'un ticket, avec les limites de réflexion et la définition d'une remarque | acceptée |
 | [0039](0039-couverture-bloquee-sur-le-webtoon.md) | Couverture retirée à la demande d'un ayant droit : bloquée sur le webtoon, plutôt qu'une image interdite | acceptée |
+| [0040](0040-mesure-de-la-frequentation.md) | Mesure de la fréquentation par GoatCounter, installé par le projet, avec les visites et les contenus séparés | acceptée |

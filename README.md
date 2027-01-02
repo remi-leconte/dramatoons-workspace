@@ -22,7 +22,7 @@ Tout tourne dans Docker, en développement comme en production.
 | Fichier | Rôle |
 | --- | --- |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions générales lues par Claude Code : composants, règles générales, limites de réflexion, résumé des règles métier, modèle de données |
-| [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension |
+| [`.claude/skills/regles-metier/`](.claude/skills/regles-metier/) | Règles métier complètes : visibilité des webtoons, publication, suivis, rôles, extension, mesure de la fréquentation |
 | [`.claude/skills/workflow-github/`](.claude/skills/workflow-github/SKILL.md) | Workflow git et GitHub : branches, tickets, pull requests, recette, livraison, hotfix |
 | [`.claude/skills/ci-livraison/`](.claude/skills/ci-livraison/SKILL.md) | Workflows GitHub Actions des dépôts : vérifications, relecture IA, publication, livraison, retour arrière |
 | [`.claude/agents/testeur.md`](.claude/agents/testeur.md) | Agent qui vérifie qu'un ticket est couvert par des tests et que ces tests passent |
@@ -40,10 +40,10 @@ Chaque dépôt de code a en plus son propre `CLAUDE.md`, pour ce qui ne concerne
 
 La documentation d'exploitation du serveur réel est tenue dans un dépôt privé, `dramatoons-exploitation`, versionné comme les autres :
 
-- **dossier d'exploitation (DEX)** : inventaire du serveur, accès et organisation, déploiement, sauvegardes et restauration, proxy et certificats, commandes courantes, liste des secrets avec leur rangement, VPN de la recette, pare-feu, mises à jour du système, surveillance, journaux, suivi des erreurs ;
+- **dossier d'exploitation (DEX)** : inventaire du serveur, accès et organisation, déploiement, sauvegardes et restauration, proxy et certificats, commandes courantes, liste des secrets avec leur rangement, VPN de la recette, pare-feu, mises à jour du système, surveillance, journaux, suivi des erreurs, statistiques ;
 - **plan de reprise d'activité (PRA)** : objectifs de durée d'interruption et de perte de données, scénarios, reconstruction sur un serveur neuf ;
 - **journal des interventions** sur le serveur, et points en attente ;
-- **script de déploiement**, **règles du pare-feu**, **réglages des mises à jour du système**, **script de surveillance**, **réglages des journaux** et **fichiers d'installation du suivi des erreurs**, posés sur le serveur.
+- **script de déploiement**, **règles du pare-feu**, **réglages des mises à jour du système**, **script de surveillance**, **réglages des journaux** et **fichiers d'installation du suivi des erreurs et des statistiques**, posés sur le serveur.
 
 Aucun secret n'y est écrit (où ils sont rangés : [dossier d'architecture](docs/architecture.md), « Secrets »).
 
