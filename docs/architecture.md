@@ -95,7 +95,10 @@ flowchart TB
         erreursbase[("PostgreSQL<br/>erreurs reçues")]
     end
 
-    goatcounter["GoatCounter<br/>statistiques, interface"]
+    subgraph statistiquesc["Statistiques"]
+        goatcounter["GoatCounter<br/>réception, interface"]
+        statistiquesbase[("SQLite<br/>statistiques")]
+    end
 
     emails["Service d'envoi des emails"]
     fuites["Have I Been Pwned"]
@@ -124,12 +127,13 @@ flowchart TB
     glitchtip -->|"alertes"| emails
     page -->|"visites, pages,<br/>webtoons ouverts"| proxy
     proxy -->|"visites et contenus séparés,<br/>adresse raccourcie ; interface"| goatcounter
+    goatcounter --> statistiquesbase
 
     classDef conteneur fill:#438dd5,color:#fff,stroke:#2e6295
     classDef donnees fill:#2e6295,color:#fff,stroke:#1d4060
     classDef externe fill:#999,color:#fff,stroke:#6b6b6b
     class page,ext,proxy,frontnginx,apinginx,php,worker,scheduler,glitchtip,goatcounter conteneur
-    class mariadb,redis,couv,erreursbase donnees
+    class mariadb,redis,couv,erreursbase,statistiquesbase donnees
     class emails,fuites,surveillance externe
 ```
 
@@ -146,7 +150,7 @@ Légende : bleu clair, ce qui exécute du code ; bleu foncé, ce qui garde des d
 | Redis | Sessions du site, cache des listes de webtoons, compteurs de tentatives de connexion, des emails de tentative et des limites des emails (liens de validation par adresse et pour tout le site, mot de passe oublié et emails de tentative pour tout le site, changements du compte, inscriptions, plafond d'envoi), clés de l'extension déjà utilisées, état des tâches planifiées. | dramatoons-api |
 | Couvertures | Images de couverture envoyées depuis le site, servies directement par le serveur web de l'API. | dramatoons-api |
 | Suivi des erreurs | GlitchTip et sa base : reçoit les erreurs imprévues du site et de l'API, et les copies de session repérées, en recette comme en production, les regroupe et prévient l'administrateur. | documentation d'exploitation, privée |
-| Statistiques | GoatCounter : compte les visites du site, les pages et les webtoons ouverts, en recette comme en production, et les présente à l'administrateur. | documentation d'exploitation, privée |
+| Statistiques | GoatCounter et sa base : compte les visites du site, les pages et les webtoons ouverts, en recette comme en production, garde ces nombres et quelques données techniques ([0040](decisions/0040-mesure-de-la-frequentation.md)), et les présente à l'administrateur. | documentation d'exploitation, privée |
 | Proxy | Seule entrée depuis Internet : HTTPS, imposé au navigateur, aiguillage vers le site, l'API, le suivi des erreurs ou les statistiques, adresse du visiteur transmise à l'API, pas à la réception des erreurs, et raccourcie pour les statistiques, recette, interface du suivi des erreurs et pages des statistiques réservées aux appareils autorisés. | [skeleton-reverse-proxy](https://github.com/remi-leconte/skeleton-reverse-proxy) (modèle public) |
 
 Pourquoi le site et l'API partagent un même domaine : [0003](decisions/0003-sessions-du-site-et-de-l-extension.md). Pourquoi les emails partent en arrière-plan, par le worker : [0016](decisions/0016-envoi-des-emails-en-arriere-plan.md).
