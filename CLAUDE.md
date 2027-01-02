@@ -47,6 +47,8 @@ Une règle dit comment faire. Elle est générale si son idée peut servir dans 
 
 **Un échec se dit à l'écran, près de ce qui a échoué** : quand une action ou un chargement demandé par la personne échoue, un message le dit, et l'écran ne présente jamais un contenu vide ou ancien comme s'il était le résultat demandé. Exception : une règle métier qui prévoit de ne rien afficher. Cette règle vaut pour ce qu'un ticket ajoute ou modifie.
 
+**Une demande de confirmation dit ce que l'action va entraîner, et le bouton qui confirme nomme l'action.**
+
 **Une action grave sur un compte redemande le mot de passe actuel** : toute action faite depuis une session ouverte, qui permet de prendre un compte, de le supprimer ou d'en bloquer l'accès ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#require-re-authentication-for-sensitive-features)). Son application au site et ses exceptions : skill `regles-metier`, `utilisateurs.md` (« profil ») et `administration-utilisateurs.md`.
 
 **Un ancien fonctionnement est retiré dès qu'il ne sert plus, même pour remettre la version précédente** (ce qu'est cette version, en production et en recette : fiche [0008](docs/decisions/0008-retour-a-la-version-precedente.md)).
