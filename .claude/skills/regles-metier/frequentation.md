@@ -17,7 +17,7 @@ Le site compte ses visites, sans cookie ni bandeau. Pourquoi ces choix, et pourq
 4. Depuis une page des règles 1 et 2, rien n'est envoyé, même un webtoon ouvert par la recherche rapide.
 5. L'extension.
 6. Les robots connus.
-7. L'accueil affiché à la place de la bibliothèque ou du catalogue quand le lecteur est déconnecté : il n'est pas venu le voir. Après une déconnexion depuis une autre page, l'accueil est compté.
+7. L'accueil affiché quand la session se termine sur la bibliothèque ou le catalogue, par exemple par une déconnexion : le lecteur n'est pas venu le voir. Après une déconnexion depuis une autre page, l'accueil est compté.
 ### fréquentation - refus
 1. Toute personne, avec ou sans compte, peut refuser d'être comptée, puis revenir sur ce choix, par un bouton de la politique de confidentialité. Après un refus, le site n'envoie plus rien.
 2. Le navigateur retient ce choix, que la personne soit connectée ou non, jusqu'à ce que les données du site soient effacées, par elle ou par lui. Il est à refaire sur chaque navigateur.
