@@ -18,7 +18,7 @@ Une question qui apparaît suit la même démarche : la règle ou la limite exis
 Sinon, la nouvelle règle est présentée dans une partie à part du compte rendu, qui dit que « je valide le ticket xxx » l'accepte aussi.
 
 ## Après un retour bloquant de la relecture IA
-Pour chaque remarque que la relecture IA d'une PR classe `bloquante`, Claude cherche, sans attendre que l'utilisateur le demande, ce qui éviterait ce type d'erreur dans les tickets suivants, en plus de corriger le problème relevé.
+Pour chaque remarque que la relecture IA d'une PR classe `bloquante`, Claude cherche, sans attendre que l'utilisateur le demande, ce qui éviterait ce type d'erreur dans les tickets suivants, en plus de corriger le problème relevé. L'étude de chaque remarque bloquante est faite avant de poser une question à l'utilisateur, et elle est donnée avec cette question.
 1. **La relecture a-t-elle raison ?** Si elle a tort, la suite de la recherche porte sur son erreur à elle (par exemple une phrase ambiguë ou une précision manquante).
 2. **Une règle existait-elle déjà ?** Claude cherche si le retour répond à une règle générale.
 3. **Pourquoi cette erreur ?** Claude cherche pourquoi elle a été faite, et pourquoi ni lui ni les agents de relecture ne l'ont vue avant.
@@ -29,7 +29,7 @@ Pour chaque remarque que la relecture IA d'une PR classe `bloquante`, Claude che
 
 ## Accepter et enregistrer
 Cette partie ne vaut que pour une règle générale, une limite de réflexion, ou un autre changement de la façon de travailler né d'un retour bloquant.
-- **Accord** : une règle ou un autre changement est accepté avec la proposition ou le compte rendu qui le présente. Une limite demande toujours un accord séparé, car elle fait taire les relectures : « je valide » ne suffit pas.
+- **Accord** : une règle ou un autre changement est accepté avec la proposition ou le compte rendu qui le présente, sauf un compte rendu qui pose une question ([resultat-checks.md](resultat-checks.md), « Un check rouge », étape 3). Une limite demande toujours un accord séparé, car elle fait taire les relectures : « je valide » ne suffit pas.
 - **Dans le ticket en cours** : une fois acceptée, et pas avant, la règle ou la limite est écrite dans le ticket fonctionnel, avec la mention « acceptée le <date> », et s'applique à ce ticket. Un autre changement ne s'applique qu'une fois son petit ticket fusionné.
 - **Petit ticket** : une règle ou une limite est ensuite enregistrée dans le `CLAUDE.md` du workspace, un autre changement dans le document dont c'est le sujet, par un ticket séparé qui réunit tout ce qui est né du même ticket. L'accord sur la règle, la limite ou le changement vaut accord pour le créer. Il est créé avant que le ticket en cours passe en `In QA`, et traité juste après lui.
 - **Seule exception à cet ordre** : la relecture IA bloque sur un point que la nouvelle limite écarte ([resultat-checks.md](resultat-checks.md), « Un check rouge »).
